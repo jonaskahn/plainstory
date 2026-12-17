@@ -16,9 +16,10 @@ the team builds from them, and task statuses come back from the tracker only whe
 asks (ps-ship status sync).
 
 Depth (`../ps-start/scripts/workspace.py governance get`): `light` (sign-off optional) =
-discover, clear features, the owner's accept; `full`, or any depth with `signoff: required`, =
-adds the independent review (a delivery and a quality reviewer, plus the lenses each feature calls
-for; skipped only with a recorded reason).
+discover, clear features, one critic reviewer, the owner's accept; `full`, or any depth with
+`signoff: required`, = the full independent review (a delivery and a quality reviewer, plus the
+lenses and personas each feature calls for). At either depth a review is skipped only with a
+recorded reason.
 
 Work model (`_shared/references/chain.md`): feature → tasks. Write features one
 **group** at a time (the folder `features/<group>/`). Deliver them by **milestone** (when it ships:
@@ -140,17 +141,20 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
      Not clear → ask now, or back to Discover.
 6. **Review.** No feature named → every row of `graph.py board --station review --format
    json`. Machine gates first: `_shared/scripts/ps_lint.py --gate review` and DoR; a failing
-   gate sends the item back to step 5. `depth: light` (sign-off optional): show purpose,
-   criteria and hash, then ask for the yes below. `depth: full`, or `signoff: required`
-   (`references/debate.md`): pick up to three lenses from
-   the idea and the feature, and say why (`scripts/debate.py lenses` is a hint);
-   `debate.py brief` and `start --lens <name>`…; run delivery, quality and each lens as separate
-   subagents given only the brief; answer each row as the author (`accepted` → fix,
-   `rebutted` → evidence, `open` → Q); one round, then `seal` and `check`. Show `scripts/debate.py pack`, then ask
+   gate sends the item back to step 5. Then the independent review (`references/debate.md`);
+   `debate.py` reads the depth and briefs the core reviewers: delivery and quality at `depth:
+   full` or `signoff: required`, one critic at `depth: light`. Pick up to three lenses and up to
+   two personas (`persona:<role>`, someone from the idea brief's People, walking the criteria in
+   their real usage context), and say why in a line each (`scripts/debate.py lenses` is a hint
+   and lists the People); at light depth add them only when the feature plainly needs them.
+   `debate.py brief` and `start --lens <name>`…; run each reviewer as a separate subagent given
+   only the brief; answer each row as the author (`accepted` → fix, `rebutted` → evidence,
+   `open` → Q); give each reviewer its rebutted blockers and majors once (`debate.py
+   rebuttals`) to reply `withdrawn` or `holds`; then `seal` and `check`. Show `scripts/debate.py pack`, then ask
    once for the batch: "Finalize FEAT-001 (hash …)? — yes / send back with notes / answer
    Q-…". On the yes: `scripts/review.py accept --draft <file> --scope-id <S> --manifest <m>
-   --hash <hash shown> --by human|agent|both` (unless light with sign-off optional, it refuses
-   without a passing debate, or `--skip-debate "<reason>"`). `signoff: required`: `verify`, then `promote`. A
+   --hash <hash shown> --by human|agent|both` (it refuses without a passing debate, at light
+   depth too, unless `--skip-debate "<reason>"`). `signoff: required`: `verify`, then `promote`. A
    changed draft after the accept opens a fresh round; the old hash never carries over.
 7. **Tasks.** Gate: `_shared/scripts/chain.py gate tasks --feat FEAT-NNN`. Current milestone
    first. Write all ready features in one `batch.py --round tasks` run. Format:
@@ -238,7 +242,7 @@ around it (`handoff.md`, "Hand back").
 | Drawing (chip says needs or check) | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md |
 | Source provenance, original bytes | scripts/provenance.py --help |
 | Diagram render and embed; PNG twins for the tracker (`render_diagram.py png`, exit 3 = ask) | scripts/render_diagram.py --help; scripts/embed_diagram.py --help; references/illustration-need.md (Embedding) |
-| Debate roles, lenses picked per feature, rounds, severity, independence | references/debate.md |
+| Debate roles, lenses and personas picked per feature, the reviewer's reply, rounds, severity, independence | references/debate.md |
 | Formal sign-off evidence | references/approval-evidence.md |
 | Gate table by sign-off mode | _shared/references/governance.md |
 | A step above is unclear or a script errors | the phase's file: discover/shape references/procedure.md; intake references/ingest-procedure.md; as-is references/analyze-procedure.md; features and tasks references/feature-procedure.md; review references/review-procedure.md |

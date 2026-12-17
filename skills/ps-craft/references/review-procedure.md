@@ -11,12 +11,13 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    "Several features" below for all of them; with a single item, review it directly. Naming a
    feature reviews only that one.
 1. Resolve scope and identify the current draft. Run review lint and DoR, then follow
-   the clarity gate (`references/clarity-gate.md`). At `depth: full`, run
-   `references/debate.md`: brief independent reviewers, record findings and author responses,
-   seal fixes against the current hash and check the debate; only an explicit
-   `--skip-debate "<reason>"` records an exception. At `depth: light` with optional sign-off
-   there is no debate: show the feature's purpose, criteria and hash and ask for the yes. Under
-   full depth, show `scripts/debate.py pack` with the feature and current hash. Under optional
+   the clarity gate (`references/clarity-gate.md`). Run `references/debate.md` at every
+   depth: brief independent reviewers (delivery and quality at `depth: full`, one critic at
+   `depth: light` with optional sign-off, plus any lenses and personas), record findings and
+   author responses, take each reviewer's one reply to its rebutted blockers and majors, seal
+   fixes against the current hash and check the debate; only an explicit
+   `--skip-debate "<reason>"` records an exception. Show `scripts/debate.py pack` with the
+   feature and current hash. Under optional
    sign-off, ask "Finalize FEAT-001 (hash …)?" and run `scripts/review.py accept --draft <file>
    --scope-id <S> --manifest <m> --hash <hash shown> --by human` only on the owner's yes
    (`--by both` when you checked it and they agreed; `--by agent` only when you decided alone,
