@@ -4,6 +4,7 @@ export const THEMES = ['light', 'dark', 'system'] as const;
 export const ACCENTS = ['graphite', 'red', 'orange', 'amber', 'green', 'teal', 'cyan', 'blue', 'rose'] as const;
 export const DENSITIES = ['comfortable', 'compact'] as const;
 export const LIST_VIEWS = ['cards', 'table'] as const;
+export const FEATURE_VIEWS = ['map', 'details'] as const;
 
 export interface Prefs {
   theme: (typeof THEMES)[number];
@@ -16,10 +17,12 @@ export interface Prefs {
   previewWidth: number;
   /** How a feature's criteria or its tasks are laid out in the preview. */
   listView: (typeof LIST_VIEWS)[number];
+  /** A feature page opens on its map or on its detail cards. */
+  featureView: (typeof FEATURE_VIEWS)[number];
 }
 
 const KEY = 'plainstory-';
-export const DEFAULTS: Prefs = { theme: 'system', accent: 'graphite', density: 'comfortable', folded: false, previewPinned: false, previewWidth: 0, listView: 'cards' };
+export const DEFAULTS: Prefs = { theme: 'system', accent: 'graphite', density: 'comfortable', folded: false, previewPinned: false, previewWidth: 0, listView: 'cards', featureView: 'map' };
 /** The preview is half the screen until the user drags it; 0 stands for that. */
 export const PREVIEW_WIDTH = { min: 380, share: 0.85 };
 
@@ -49,6 +52,7 @@ export function loadPrefs(): Prefs {
     previewPinned: read('previewPinned') === '1',
     previewWidth: clampWidth(Number(read('previewWidth'))),
     listView: pick(LIST_VIEWS, read('listView'), DEFAULTS.listView),
+    featureView: pick(FEATURE_VIEWS, read('featureView'), DEFAULTS.featureView),
   };
 }
 

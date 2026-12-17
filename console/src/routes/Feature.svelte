@@ -5,11 +5,13 @@
   import Icon from '../components/Icon.svelte';
   import Ident from '../components/Ident.svelte';
   import LiveMark from '../components/LiveMark.svelte';
+  import MindMap from '../components/MindMap.svelte';
   import Mk from '../components/Mk.svelte';
   import NextStep from '../components/NextStep.svelte';
   import State from '../components/State.svelte';
   import { app } from '../lib/data/store.svelte';
   import { docUrl } from '../lib/markdown/links';
+  import { featureMap } from '../lib/mindmap';
   import { age, CR_STAGE_WORD, historyOf, MOOD_WORD, STAGE_INDEX, STAGES, type Criterion, type Feature, type Task } from '../lib/model';
   import { preview } from '../lib/preview.svelte';
   import { href } from '../lib/router';
@@ -17,6 +19,7 @@
   import { kindWords } from '../lib/vocabulary';
 
   let { id }: { id: string } = $props();
+  const view = $derived(app.prefs.featureView);
   const m = $derived(app.model);
   const f = $derived(m.byId.get(id) as Feature | undefined);
   const project = $derived(m.project);
@@ -71,6 +74,16 @@
       {#if f.row.trackerUpdate}<p>The feature changed after it was published: its tracker item needs an update (ps-ship).</p>{/if}
     </div></div>
   {/if}
+  <div class="row-flex mb-sm">
+    <div class="seg" role="group" aria-label="Show this feature as">
+      <button type="button" aria-pressed={view === 'map'} onclick={() => app.setPref('featureView', 'map')}><Icon name="tree" size="sm" />Map</button>
+      <button type="button" aria-pressed={view === 'details'} onclick={() => app.setPref('featureView', 'details')}><Icon name="list" size="sm" />Details</button>
+    </div>
+    <span class="sub">{view === 'map' ? 'Everything linked to this feature, around it. Press an item for its details.' : 'Criteria, tasks and history in full.'}</span>
+  </div>
+  {#if view === 'map'}
+  <MindMap tree={featureMap(app.model, app.graph, f)} />
+  {:else}
   <div class="fgrid">
     <div class="pile">
       <div class="card pad-md">
@@ -181,4 +194,5 @@
       {/if}
     </div>
   </div>
+  {/if}
 {/if}
