@@ -48,7 +48,10 @@ replays them.
 `src/lib/model.ts` turns the data files into what every screen reads: the project and its groups
 in work order, features with their station, state, waits and missing links, criteria, tasks, records, and the
 decisions that wait on a person. `tests/model.test.ts` runs it on the `trace` golden project and
-on the demo data. `src/lib/listkit.ts` is the search, filters, sort and pages every list shares.
+on the demo data. `src/lib/mindmap.ts` turns one feature into the map on its page (the feature in
+the middle, a branch per kind of linked item, two-sided layout, pan and zoom) and the project into
+the map on Home (the project, its groups, and each feature tagged with its milestone); `tests/mindmap.test.ts`
+checks what each branch holds and that nothing overlaps. `src/lib/listkit.ts` is the search, filters, sort and pages every list shares.
 `src/lib/vocabulary.ts` names every kind and relation in plain words, and
 `tests/vocabulary.test.ts` fails when a short form reaches a screen.
 
