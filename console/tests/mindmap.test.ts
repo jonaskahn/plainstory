@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { loadAll } from '../src/lib/data/loader';
 import { graphIndex } from '../src/lib/data/selectors';
-import { allClosed, allOpen, BRANCHES, clampZoom, curve, defaultOpen, featureMap, fit, layout, reveal, toggle, ZOOM, zoomAt, type MapNode } from '../src/lib/mindmap';
+import { allClosed, allOpen, balance, BRANCHES, clampZoom, curve, defaultOpen, featureMap, fit, layout, reveal, projectMap, toggle, ZOOM, zoomAt, type MapNode } from '../src/lib/mindmap';
 import { buildModel, type Feature } from '../src/lib/model';
 import { read, serve, serveDemo } from './golden';
 
@@ -143,6 +143,69 @@ describe('the map of every demo feature', async () => {
     expect(ids(branch(featureMap(m, g, waiting), 'depends'))).toEqual(waiting.waits.map((w) => w.id));
     const needed = m.features.find((f) => f.neededBy.length)!;
     expect(ids(branch(featureMap(m, g, needed), 'neededBy'))).toEqual(needed.neededBy);
+  });
+});
+
+describe('the map of the whole project', async () => {
+  const loaded = await loadAll('./data/', serveDemo());
+  const m = buildModel(loaded);
+  const root = projectMap(m);
+
+  it('puts the project in the middle and a branch for each group in work order', () => {
+    expect(root.role).toBe('root');
+    expect(root.title).toBe(m.project?.name);
+    expect(root.note).toContain(`${m.features.length} feature`);
+    const groups = root.children.map((c) => c.title);
+    expect(new Set(groups)).toEqual(new Set(m.features.map((f) => f.group)));
+    const known = groups.filter((g) => m.groupNames.includes(g));
+    expect(known).toEqual(m.groupNames.filter((g) => known.includes(g)));
+    for (const b of root.children) expect(b.role).toBe('branch');
+  });
+
+  it('hangs every feature under its group with its milestone as a tag and its status in words', () => {
+    const placed = root.children.flatMap((b) => b.children.map((c) => ({ group: b.title, c })));
+    expect(placed.map((p) => p.c.id).sort()).toEqual(m.features.map((f) => f.id).sort());
+    for (const { group, c } of placed) {
+      const f = m.byId.get(c.id!) as Feature;
+      expect(f.group).toBe(group);
+      expect(c.tag).toBe(f.row.milestone ? `Milestone ${f.row.milestone}` : 'No milestone');
+      expect(c.mark).toBe(f.mood);
+      expect(c.note).toContain(' · ');
+    }
+    // The demo has no milestones yet; with one set, the tag names it and its features lead the group.
+    const f = m.features.find((x) => m.features.filter((y) => y.group === x.group).length > 1)!;
+    const before = f.row.milestone;
+    f.row.milestone = 'M1';
+    try {
+      const group = projectMap(m).children.find((b) => b.title === f.group)!;
+      expect(group.children[0].id).toBe(f.id);
+      expect(group.children[0].tag).toBe('Milestone M1');
+    } finally {
+      f.row.milestone = before;
+    }
+  });
+
+  it('balances the groups over both sides and lays them out without overlaps', () => {
+    if (root.children.length > 1) expect(new Set(root.children.map((c) => c.side))).toEqual(new Set([1, -1]));
+    const laid = layout(root, allOpen(root));
+    for (const a of laid.nodes) {
+      for (const b of laid.nodes) {
+        if (a === b) continue;
+        const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
+        expect(apart, `${a.node.key} and ${b.node.key}`).toBe(true);
+      }
+    }
+    // A tagged feature takes a taller box for its tag.
+    const tagged = laid.nodes.find((p) => p.node.tag && p.node.role === 'item')!;
+    expect(tagged.h).toBeGreaterThan(56);
+  });
+
+  it('splits groups so each side holds about as many features, keeping their order', () => {
+    expect(balance([])).toBe(0);
+    expect(balance([4])).toBe(1);
+    expect(balance([3, 3])).toBe(1);
+    expect(balance([1, 1, 4])).toBe(2);
+    expect(balance([5, 1, 1, 1, 1])).toBe(1);
   });
 });
 

@@ -3,7 +3,7 @@
 // Built from the model and the link graph only; the screen decides nothing here. The layout is a
 // plain two-sided tree: the "what to build" branches go right, the "what shapes it" branches left.
 
-import { CR_STAGE_WORD, MOOD_WORD, type Criterion, type Feature, type Model, type Rec, type Task } from './model';
+import { CR_STAGE_WORD, MOOD_WORD, STAGE_NAME, type Criterion, type Feature, type Model, type Rec, type Task } from './model';
 import { natural } from './order';
 import type { GraphIndex } from './query/engine';
 import { label } from './status';
@@ -175,6 +175,52 @@ export function featureMap(m: Model, graph: GraphIndex, f: Feature): MapNode {
     children.push({ key, role: 'branch', id: null, kind: spec.key, title: spec.title, icon: spec.icon, mark: null, note: items.length ? String(items.length) : spec.none, side: spec.side, children: items });
   }
   return { key: root, role: 'root', id: f.id, kind: 'feat', title: f.title, icon: 'features', mark: f.mood, note: MOOD_WORD[f.mood], side: 1, children };
+}
+
+// ---------------------------------------------------------------- the whole project
+
+/**
+ * Where to split groups between the two sides: the first `k` go right, the rest left, with `k`
+ * picked so both sides hold about as many features. Work order reads top to bottom on each side.
+ */
+export function balance(sizes: number[]): number {
+  if (sizes.length < 2) return sizes.length;
+  const total = sizes.reduce((a, b) => a + b, 0);
+  let best = 1;
+  let gap = Infinity;
+  let right = 0;
+  for (let k = 1; k < sizes.length; k++) {
+    right += sizes[k - 1];
+    const d = Math.abs(right - (total - right));
+    if (d < gap) {
+      gap = d;
+      best = k;
+    }
+  }
+  return best;
+}
+
+/**
+ * The project as a mind map: the project in the middle, a branch for each group in work order,
+ * and each group's features on it with their stage, how they stand and their milestone as a tag.
+ */
+export function projectMap(m: Model): MapNode {
+  const root = 'project';
+  const byGroup = new Map<string, Feature[]>();
+  for (const f of m.features) byGroup.set(f.group, [...(byGroup.get(f.group) ?? []), f]);
+  const order = [...m.groupNames.filter((g) => byGroup.has(g)), ...[...byGroup.keys()].filter((g) => !m.groupNames.includes(g)).sort(natural)];
+  const split = balance(order.map((g) => byGroup.get(g)!.length));
+  const children = order.map((g, i): MapNode => {
+    const side: 1 | -1 = i < split ? 1 : -1;
+    const key = `${root}/${g}`;
+    // Features with a milestone first, by milestone; then the rest, each by ID.
+    const feats = [...byGroup.get(g)!].sort((a, b) => Number(!a.row.milestone) - Number(!b.row.milestone) || natural(a.row.milestone ?? '', b.row.milestone ?? '') || natural(a.id, b.id));
+    const items = feats.map((f) => ({ ...item(key, f.id, 'feat', f.title, 'features', side, f.mood, `${STAGE_NAME[f.stage]} · ${MOOD_WORD[f.mood]}`), tag: f.row.milestone ? `Milestone ${f.row.milestone}` : 'No milestone' }));
+    const current = m.project?.current === g;
+    return { key, role: 'branch', id: null, kind: 'group', title: g, icon: 'folder', mark: null, note: String(items.length), side, tag: current ? 'Working now' : null, children: items };
+  });
+  const n = m.features.length;
+  return { key: root, role: 'root', id: null, kind: 'project', title: m.project?.name || 'This project', icon: 'home', mark: null, note: `${n} feature${n === 1 ? '' : 's'} in ${order.length} group${order.length === 1 ? '' : 's'}`, side: 1, children };
 }
 
 // ---------------------------------------------------------------- open and closed

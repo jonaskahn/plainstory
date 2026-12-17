@@ -68,6 +68,9 @@
 }
 .mm-node.branch .mm-tag { flex: none; max-inline-size: 7.5rem; }
 
+/* The project map on Home, under the stages. */
+.home-map { margin-block-start: var(--space-lg); }
+
 /* What needs a person stands out by shape and word; the edge only adds to it. */
 .mm-node.item:has(.st.wait) .mm-body, .mm-node.item:has(.st.gap) .mm-body { border-inline-start: 3px solid var(--color-warn); }
 .mm-node.item:has(.st.block) .mm-body { border-inline-start: 3px solid var(--color-danger); }

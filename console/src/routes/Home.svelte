@@ -5,9 +5,11 @@
   import DecisionCard from '../components/DecisionCard.svelte';
   import Icon from '../components/Icon.svelte';
   import Ident from '../components/Ident.svelte';
+  import MindMap from '../components/MindMap.svelte';
   import Mk from '../components/Mk.svelte';
   import StaleBanner from '../components/StaleBanner.svelte';
   import { app } from '../lib/data/store.svelte';
+  import { projectMap } from '../lib/mindmap';
   import { agentActive, STAGES, type Task } from '../lib/model';
   import { move } from '../lib/motion';
   import { natural } from '../lib/order';
@@ -104,6 +106,12 @@
     {/each}
   </ol>
 </section>
+
+{#if feats.length}
+  <div class="home-map">
+    <MindMap tree={projectMap(m)} label="Map of the project: its groups and their features" />
+  </div>
+{/if}
 
 <div class="home-grid">
   <div>
