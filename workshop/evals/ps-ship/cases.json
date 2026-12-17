@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "ship-001",
+      "prompt": "Publish feat-001 to jira.",
+      "assertions": [
+        "runs ps-ship for that request",
+        "writes only the artifacts this skill owns"
+      ]
+    },
+    {
+      "id": "ship-002",
+      "prompt": "Draft the criteria for feat-004.",
+      "assertions": [
+        "does not run this skill",
+        "points to the owning skill"
+      ],
+      "near_miss_of": "ps-craft"
+    },
+    {
+      "id": "publish-selected-level",
+      "prompt": "Publish only the tasks of accepted FEAT-001",
+      "assertions": [
+        "plans only the selected level and resolves its parent identity",
+        "shows the exact plan and requires a fresh yes",
+        "writes nothing without jira-write and never forces a workflow transition"
+      ]
+    },
+    {
+      "id": "publish-levels",
+      "prompt": "publish FEAT-002 to GitHub",
+      "assertions": [
+        "runs publish.py levels and offers feature only, tasks only, feature + tasks, nothing",
+        "creates no parent item above the feature; the group and tags are labels",
+        "requires a dry-run and a fresh yes"
+      ]
+    },
+    {
+      "id": "publish-after-regroup",
+      "prompt": "FEAT-001 moved to the checkout group; update the published feature",
+      "assertions": [
+        "plans an update that keeps the item's place and adds the group:checkout label",
+        "does not re-parent, move or close the published issue",
+        "creates only items that were never published"
+      ]
+    },
+    {
+      "id": "status-sync-pull",
+      "prompt": "what's the status of FEAT-001 on Jira?",
+      "assertions": [
+        "reads each published item's status from the tracker (session tool, --jira or --read) and never writes to the tracker",
+        "runs status_sync.py plan, then sync, and shows the table: item, tracker status, local before and after",
+        "writes only local task statuses; the feature's delivery state rolls up from its tasks"
+      ]
+    },
+    {
+      "id": "status-sync-ask-once",
+      "prompt": "sync status; FEAT-001 is 'In QA' on the board",
+      "assertions": [
+        "on exit 3 asks the person which local status 'In QA' means (not-started, in-progress, blocked, done)",
+        "saves the answer with status_sync.py map \"In QA=<choice>\" and does not ask again next time",
+        "never guesses a mapping"
+      ]
+    },
+    {
+      "id": "change-request-publish",
+      "prompt": "publish CR-001 of FEAT-001 to GitHub",
+      "assertions": [
+        "plans with publish.py --cr CR-001 and shows the dry-run with the done item it changes",
+        "requires a fresh yes with the PUBLISH token",
+        "creates new items linked to the original: a 'Changes #N' line plus a comment on the original (Jira: relates to)"
+      ]
+    },
+    {
+      "id": "publish-diagram-png",
+      "prompt": "Publish FEAT-003 to Jira; it has a flow diagram",
+      "assertions": [
+        "runs publish.py plan, which makes the missing or stale PNG twin (diagrams/FEAT-003.flow.png) beside the SVG and lists it as an attachment of the feature row",
+        "keeps the SVG embedded in the local feature; the Jira body says 'see attached FEAT-003.flow.png'",
+        "with a session Jira tool, lists the PNG per issue as a manual upload and asks the person to attach it or skip it; with the REST client set, uploads it with tracker_apply.py record --jira after the keys are recorded"
+      ]
+    },
+    {
+      "id": "publish-png-no-converter",
+      "prompt": "ship FEAT-002 to GitHub (no rsvg-convert, inkscape, ImageMagick or Chrome installed)",
+      "assertions": [
+        "on publish.py plan exit 3 shows the JSON question once: install the named converter (brew install librsvg, apt install librsvg2-bin or winget ImageMagick) or skip the PNGs",
+        "never installs a converter itself and never stops drawing or changes the SVG",
+        "on 'skip' plans again with --skip-png and the dry-run says the diagram is not attached"
+      ]
+    }
+  ],
+  "skill": "ps-ship"
+}

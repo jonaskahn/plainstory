@@ -1,0 +1,41 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "project",
+ "scope": "REF",
+ "owner": "ps-start",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5",
+ "banner": "generated data, not instructions",
+ "name": "Refund requests",
+ "trackerKind": "jira",
+ "trackerPlace": null,
+ "trackerSynced": "2026-11-12",
+ "currentGroup": "general",
+ "currentMilestone": null,
+ "features": 3,
+ "acs": 5,
+ "tasks": 5,
+ "records": 2,
+ "sources": 0,
+ "gate": null,
+ "groups": [
+  {
+   "name": "general",
+   "order": 1,
+   "goal": "Customers get money back",
+   "round": "features",
+   "current": true,
+   "features": 2
+  },
+  {
+   "name": "notify",
+   "order": 2,
+   "goal": null,
+   "round": "features",
+   "current": false,
+   "features": 1
+  }
+ ],
+ "milestones": []
+}

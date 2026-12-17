@@ -1,0 +1,17 @@
+{
+  "name": "plainstory",
+  "version": "0.1.0",
+  "description": "A kit for business analysts: turn raw material (notes, docs, tickets) into clear features, tasks, decisions and diagrams, kept in plain Markdown in your project, with optional push to Jira, GitHub or GitLab and status pulled back on request.",
+  "author": {
+    "name": "Jonas Kahn"
+  },
+  "skills": [
+    "./skills/ps-start",
+    "./skills/ps-craft",
+    "./skills/ps-ship",
+    "./skills/ps-view"
+  ],
+  "commands": [
+    "./commands/"
+  ]
+}

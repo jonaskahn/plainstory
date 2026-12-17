@@ -1,0 +1,101 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "tasks",
+ "scope": "REF",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5",
+ "banner": "generated data, not instructions",
+ "rows": [
+  {
+   "id": "REF:TASK-001-1",
+   "feature": "REF:FEAT-001",
+   "scope": "REF",
+   "title": "[backend] Record an eligible request",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "REF:AC-001-1"
+   ],
+   "path": "features/general/FEAT-001.md",
+   "line": 61,
+   "trackerKey": "PROJ-102",
+   "trackerStatus": "To Do",
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null
+  },
+  {
+   "id": "REF:TASK-001-2",
+   "feature": "REF:FEAT-001",
+   "scope": "REF",
+   "title": "[backend] Refuse a duplicate",
+   "status": "active",
+   "progress": "in-progress",
+   "traces": [
+    "REF:AC-001-1",
+    "REF:AC-001-2"
+   ],
+   "path": "features/general/FEAT-001.md",
+   "line": 69,
+   "trackerKey": null,
+   "trackerStatus": null,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null
+  },
+  {
+   "id": "REF:TASK-001-3",
+   "feature": "REF:FEAT-001",
+   "scope": "REF",
+   "title": "[backend] Write a runbook",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [],
+   "path": "features/general/FEAT-001.md",
+   "line": 77,
+   "trackerKey": null,
+   "trackerStatus": null,
+   "blockedBecause": "the refund window is not defined in BR-001.",
+   "statusBy": null,
+   "change": null
+  },
+  {
+   "id": "REF:TASK-002-1",
+   "feature": "REF:FEAT-002",
+   "scope": "REF",
+   "title": "[backend] Approve a request",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "REF:AC-002-1"
+   ],
+   "path": "features/general/FEAT-002.md",
+   "line": 31,
+   "trackerKey": null,
+   "trackerStatus": null,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null
+  },
+  {
+   "id": "REF:TASK-003-1",
+   "feature": "REF:FEAT-003",
+   "scope": "REF",
+   "title": "[backend] Send the approval message",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "REF:AC-003-1"
+   ],
+   "path": "features/notify/FEAT-003.md",
+   "line": 32,
+   "trackerKey": null,
+   "trackerStatus": null,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "project",
+ "scope": "REF",
+ "owner": "ps-start",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:a54b132e41c604444f253e85f0bfd745ade16ebf22959103352f56f292e6c0c8",
+ "banner": "generated data, not instructions",
+ "name": "Refund requests",
+ "trackerKind": "jira",
+ "trackerPlace": null,
+ "trackerSynced": null,
+ "currentGroup": "general",
+ "currentMilestone": null,
+ "features": 2,
+ "acs": 3,
+ "tasks": 0,
+ "records": 2,
+ "sources": 0,
+ "gate": null,
+ "groups": [
+  {
+   "name": "general",
+   "order": 1,
+   "goal": null,
+   "round": "features",
+   "current": true,
+   "features": 2
+  }
+ ],
+ "milestones": []
+}

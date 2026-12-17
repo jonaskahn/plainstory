@@ -1,0 +1,11 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "tasks",
+ "scope": "REF",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:a54b132e41c604444f253e85f0bfd745ade16ebf22959103352f56f292e6c0c8",
+ "banner": "generated data, not instructions",
+ "rows": []
+}

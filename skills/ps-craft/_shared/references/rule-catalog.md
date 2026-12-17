@@ -1,0 +1,74 @@
+# Rule catalog
+
+`_shared/scripts/ps_lint.py` checks decidable contracts only; wording quality stays a human
+judgment. A finding prints `path:line: L-NNN message`. Pick the gate by what must be true next.
+
+## Gates
+
+| Gate | Exit | Blocks when |
+| --- | --- | --- |
+| `draft` | 10 | Shape or measurable rules fail. |
+| `review` | 20 | The accept path or DoR fails (default); formal sign-off applies when required. |
+| `publish` | 30 | The publish contract fails. |
+
+Exit 0 pass; 2 usage or unexpected checker failure. No network.
+
+## Rule families
+
+| Family | Rules |
+| --- | --- |
+| Front matter and identity | L-004 references resolve to definitions, reservations or tombstones; L-001/L-002 name and ID grammar; L-003 duplicate ID; L-016 invalid status; L-043 scope, Tracker key, https, refs |
+| Names | L-054 `title` and `aliases` required (warning on an immutable snapshot); L-055 placeholder title, including a reserved feature with no Title in the registry; L-046 a title over 100 characters (a warning only; any wording is fine) |
+| Citations and amendments | L-057 a citation names a missing, blank or changed line (weak or superseded source is a warning); L-062 a feature has a proposed amendment (review gate); L-083 an open business question (stage `spec`, blocking or not) names a feature (review gate; a `stage: dev` question is left for the build team) |
+| Shape | L-063 the INVEST table of an idea brief is malformed or hides a fail or unknown without a Reason |
+| Illustration | L-064 a feature needs an illustration and has no picture and no dismissal (warning, review gate); L-070 a picture of the feature is not embedded in its feature, or an embedded image is missing (warning, review gate); L-065 a diagram cites a withdrawn or missing ID (warning, review gate) |
+| Visual references | L-066 an `assets:` ID is unregistered or not cited in Context or UI/UX (error, review gate); L-067 a mockup, link or image registered for the feature is missing from `assets:` (warning, review gate) |
+| Legacy names | L-056 a legacy ID (manifest `legacy_id_pattern`) in a body is not an alias of any artifact |
+| Records and folders | L-058 unknown top-level folder (warning); L-059 a question without `affects`; L-060 a decision without decider and evidence; L-061 decider not in the manifest approvers (both a warning when sign-off is optional, an error when required) |
+| Graph and order | L-048 task trace; L-049 graph stale or missing; L-050 a dependency breaks the work order (later group, missing feature, cycle; across projects: an unknown project, a feature with no feature, a cycle through any project); L-053 absolute registry path |
+| Acceptance criteria | L-006 at least two active criteria; L-005 BO reference; L-007 Given/When/Then order; L-008 observable literal; L-014 clarification markers; L-017 numbered AC heading |
+| Business rules and NFRs | L-010 metric, threshold, condition; L-011 worked example; L-012 UI states; L-013 exclusions with reason |
+| Wording and leakage | L-009 vague word, ambiguous pronoun, unqualified "secure"; L-015 implementation choice; L-024 lone-side borders in a diagram |
+| Publish contract | L-018 open questions resolved; L-037; L-045 (met by a fresh accept when sign-off is optional) |
+| Snapshot and drift | L-038 snapshot sections; L-039 contract checks; L-041/L-042 published draft changed without a CR; L-044 Jira status mapping |
+| Compiled content | L-071 source coverage; L-072 safe resolving relative links; L-074 no template filler; L-075 Then must differ from Given; L-077 front matter/body consistency and no stored derived Jira fields; L-078 reasoned None with searched source span for compiled features |
+| Catalogue and delivery | L-080 actor/screen bundling and oversized-criteria warning; L-085 a built (`done`) feature edited in place: a change to it is a nested CR inside it (`record.py change`); L-086 an accepted nested change request (`changes/CR-NNN.md`, `feat: FEAT-NNN`) still holds: its Delta rows name real criteria, each delta criterion is complete, Must not change lists criteria the Delta leaves alone, and its body is the one that was accepted; L-087 a doc's metadata `brief` says in two sentences at most what the doc does, in the writer's own words (not copied from the body), and is current with the body: a feature warns when it has none, a brief that breaks the shape is an error, a stale one warns (`recap.py brief`) |
+
+Never weaken a rule, word list or threshold to pass a report. Record a waiver only where
+the gate supports one.
+
+These readings follow from the rules above, not from a relaxed word list:
+
+- A listed word carrying a number is a threshold or a count, not a hedge: `at most 150 ms`,
+  `any of the 3 levels`, `all 4 steps`. The remedy — actor, threshold, condition — is already
+  in the sentence, so L-009 does not fire; a bare count word still does.
+- A relative link inside an imported snapshot is evidence of what the source said. L-072
+  reports it once per snapshot, never once per link.
+- A `## Map` row may name a folder as well as a file: the mockups sit together under
+  `screens/images/`, and the map is where a reader is told so. The folder row is valid when the
+  folder exists and is never a "does not list" finding, because a folder is not a document.
+
+## L-009 vague words
+
+Matched exactly, case-insensitive, at word boundaries, in Goal, Acceptance criteria and
+Business rules. A hit means: replace with actor, threshold and condition, or drop the
+hedge. The word is not forbidden elsewhere. List (mirrors `BANNED` in ps_lint.py):
+
+fast, quick, slow, efficient, responsive, scalable, robust, reliable, flexible, modern,
+seamless, user-friendly, intuitive, easy, simple, straightforward, clean, nice, some,
+many, few, several, most, various, a lot, minimal, large, small, soon, asap, quickly,
+real-time, near real-time, immediately, periodically, should, may, might, could,
+ideally, preferably, where possible, if possible, as appropriate, as needed, where
+applicable, etc., and so on, and/or, tbd, tbc, appropriate, adequate, reasonable,
+sufficient, best practice, industry standard, state of the art, compliant, handle
+errors gracefully, all, always, never, every, any, ensure, 100%, support, handle,
+manage, process, provide, allow, enable, optimize, improve, enhance, minimize, maximize.
+
+## L-015 implementation terms
+
+Matched in Goal, Acceptance criteria, Business rules and BO/BR records (mirrors `IMPL` in
+ps_lint.py): sql, endpoint, microservice, kafka, redis, react, database table, json,
+http 500.
+
+Fix: move the choice to design notes and restate the rule as actor + observable outcome.
+Requirements say what the actor needs; design owns how.

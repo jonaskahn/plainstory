@@ -1,0 +1,108 @@
+# architecture-delta
+
+## Best for
+
+Structural change with a change ledger.
+
+## Not this type
+
+Use a table for attribute-only changes.
+
+## Layout and meaning
+
+Before and after share one layout. Each card states added, removed, changed or unchanged by glyph and word, and the change list names every edit.
+Meaning comes from labels, shape, relationships and source IDs, not decoration.
+Compare the complete source values below the figure before hand-off.
+
+## Complexity budget
+
+At most 9 items, fourteen connections where applicable, two focal source-linked cards.
+Split by business boundary rather than shrink labels. The paragraph gate still
+refuses fewer than five items and one actor; never invent an actor to bypass it.
+
+## JSON additions
+
+Common contract: references/style.md. The input below is illustrative and shows every
+required field. Source order is kept unless a calendar or parent relation sets position.
+Resolve omitted observations; never replace them with policy. Unknown fields are rejected.
+
+```json
+{
+  "type": "architecture-delta",
+  "title": "Refund example \u00b7 architecture-delta",
+  "actors": [
+    "Customer",
+    "Reviewer"
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Request",
+      "spec_ids": [
+        "BR-001"
+      ],
+      "status": "unchanged"
+    },
+    {
+      "id": "n2",
+      "label": "Policy",
+      "spec_ids": [],
+      "status": "added"
+    },
+    {
+      "id": "n3",
+      "label": "Decision",
+      "spec_ids": [],
+      "status": "changed",
+      "before_label": "Manual decision",
+      "after_label": "Evidence-backed decision"
+    },
+    {
+      "id": "n4",
+      "label": "Settlement",
+      "spec_ids": [],
+      "status": "removed"
+    },
+    {
+      "id": "n5",
+      "label": "Notice",
+      "spec_ids": [],
+      "status": "unchanged"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "label": "supplies evidence"
+    }
+  ],
+  "changes": [
+    "Add policy review endpoint",
+    "Retire legacy settlement handoff"
+  ]
+}
+```
+
+## Output
+
+Shell: `assets/architecture-delta.html`. Run and checks: `style.md`.
+
+## Anti-patterns
+
+Changed nodes require before_label and after_label. Edges accept snapshot before, after or both (default); panels include only endpoints present in that snapshot. The union keeps stable node IDs. Added/removed components do not appear in the other snapshot.

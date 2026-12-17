@@ -1,0 +1,13 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "quality",
+ "scope": "SHOP",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:demo",
+ "banner": "generated data, not instructions",
+ "results": [],
+ "findings": [],
+ "gates": []
+}

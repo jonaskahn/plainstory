@@ -1,0 +1,22 @@
+{"query": "where do we begin with our refund work", "should_trigger": true}
+{"query": "turn this idea into requirements", "should_trigger": true}
+{"query": "continue the spec from where we stopped", "should_trigger": true}
+{"query": "shape the refund idea into features", "should_trigger": true}
+{"query": "what is the next step for FEAT-001", "should_trigger": true}
+{"query": "is FEAT-001 ready to publish", "should_trigger": true}
+{"query": "publish FEAT-001 to Jira", "should_trigger": false, "near_miss_of": "ps-ship"}
+{"query": "what changed in PROJ-14", "should_trigger": true}
+{"query": "open jira.com and create an issue", "should_trigger": false}
+{"query": "what is the weather in Hanoi", "should_trigger": false}
+{"query": "write a haiku about refunds", "should_trigger": false}
+{"query": "refactor this Python file", "should_trigger": false}
+{"query": "create a SQL database", "should_trigger": false}
+{"query": "draw a birthday card", "should_trigger": false}
+{"query": "run npm install", "should_trigger": false}
+{"query": "delete every file", "should_trigger": false}
+{"query": "we already have a legacy register and a wiki of requirements, where do we start", "should_trigger": true}
+{"query": "which of our features should we specify first", "should_trigger": true}
+{"query": "import this batch of 80 wiki pages as evidence", "should_trigger": false, "near_miss_of": "ps-craft"}
+{"query": "switch this project to the compact layout", "should_trigger": true}
+{"query": "this is a small project, we only need features and plans without epics", "should_trigger": true}
+{"query": "keep the spec local, do not push it with the code", "should_trigger": true}

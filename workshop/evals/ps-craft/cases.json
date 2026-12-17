@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "craft-001",
+      "prompt": "Shape or slice an idea for the refunds group.",
+      "assertions": [
+        "runs ps-craft for that request",
+        "writes only the artifacts this skill owns"
+      ]
+    },
+    {
+      "id": "craft-002",
+      "prompt": "Publish feat-001 to Jira.",
+      "assertions": [
+        "does not run this skill",
+        "points to the owning skill"
+      ],
+      "near_miss_of": "ps-ship"
+    },
+    {
+      "id": "accept-role-boundary",
+      "prompt": "Finalize the displayed current FEAT-001 review pack, then continue",
+      "assertions": [
+        "requires independent review or an explicit recorded skip reason",
+        "binds acceptance to the displayed current hash",
+        "finishes BA without publishing or writing code"
+      ]
+    },
+    {
+      "id": "review-lenses",
+      "prompt": "review FEAT-003, the refund approval feature, at full depth",
+      "assertions": [
+        "runs debate.py lenses and names the lenses it keeps with the reason for each",
+        "does not pick reviewers from the kind of project",
+        "runs delivery and quality plus one reviewer per chosen lens"
+      ]
+    },
+    {
+      "id": "group-rounds-and-waves",
+      "prompt": "the refunds split is accepted with four features; write them",
+      "assertions": [
+        "runs chain.py gate features, then writes every feature of the group in parallel, in depends_on waves, no tasks yet",
+        "writes tasks only after every feature of the group is accepted, per feature (chain.py gate tasks --feat), in dependency order",
+        "says a feature is ready for the developers as soon as its own tasks are confirmed, without waiting for the other features"
+      ]
+    },
+    {
+      "id": "change-after-publish",
+      "prompt": "FEAT-001 is published; change its refund limit to 500",
+      "assertions": [
+        "runs record.py route --of FEAT-001 first and offers to pull the status fresh",
+        "not done on the tracker: edits the feature and tasks in place and notes the item needs a tracker update on the next publish",
+        "done on the tracker: does not edit; proposes a change request and opens it only on the person's yes"
+      ]
+    },
+    {
+      "id": "milestones-ask-first",
+      "prompt": "cut the refunds scope into milestones",
+      "assertions": [
+        "asks first whether milestones already exist on the tracker or in the plan",
+        "uses existing milestones by name (--from tracker or --from plan)",
+        "otherwise suggests a set and saves it (--from suggested) only after the person confirms"
+      ]
+    }
+  ],
+  "skill": "ps-craft"
+}

@@ -1,0 +1,930 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "tasks",
+ "scope": "SHOP",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:demo",
+ "banner": "generated data, not instructions",
+ "rows": [
+  {
+   "id": "SHOP:TASK-001-1",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[backend] Build: sign in with email works with a slow network",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-1"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-102",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-001-2",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[backend] Build: sign in with email works with a slow network",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-1"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-103",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-001-3",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[frontend] Build: sign in with email works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-2"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-104",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-001-4",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[qa] Test: sign in with email respects the user role",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-3"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-105",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-001-5",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[qa] Test: sign in with email works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-4"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 80,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-106",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-001-6",
+   "feature": "SHOP:FEAT-001",
+   "scope": "SHOP",
+   "title": "[backend] Build: sign in with email works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-001-4"
+   ],
+   "path": "features/login/FEAT-001.md",
+   "line": 88,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-107",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-1",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[mobile] Build: sign in with google keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-1"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-109",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-2",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[backend] Build: sign in with google shows a clear error",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-2"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-110",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-3",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[frontend] Build: sign in with google shows a clear error",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-2"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-111",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-4",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[backend] Build: sign in with google works with a slow network",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-3"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-112",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-5",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[frontend] Build: sign in with google keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-4"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 80,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-113",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-002-6",
+   "feature": "SHOP:FEAT-002",
+   "scope": "SHOP",
+   "title": "[frontend] Build: sign in with google keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-002-4"
+   ],
+   "path": "features/login/FEAT-002.md",
+   "line": 88,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-114",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-003-1",
+   "feature": "SHOP:FEAT-003",
+   "scope": "SHOP",
+   "title": "[qa] Test: stay signed in handles an empty list",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-003-1"
+   ],
+   "path": "features/login/FEAT-003.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-116",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-003-2",
+   "feature": "SHOP:FEAT-003",
+   "scope": "SHOP",
+   "title": "[backend] Build: stay signed in handles an empty list",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-003-1"
+   ],
+   "path": "features/login/FEAT-003.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-117",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-003-3",
+   "feature": "SHOP:FEAT-003",
+   "scope": "SHOP",
+   "title": "[backend] Build: stay signed in shows a clear error",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-003-2"
+   ],
+   "path": "features/login/FEAT-003.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-118",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-003-4",
+   "feature": "SHOP:FEAT-003",
+   "scope": "SHOP",
+   "title": "[backend] Build: stay signed in keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-003-3"
+   ],
+   "path": "features/login/FEAT-003.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-119",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-003-5",
+   "feature": "SHOP:FEAT-003",
+   "scope": "SHOP",
+   "title": "[frontend] Build: stay signed in keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-003-3"
+   ],
+   "path": "features/login/FEAT-003.md",
+   "line": 80,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-120",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-004-1",
+   "feature": "SHOP:FEAT-004",
+   "scope": "SHOP",
+   "title": "[backend] Build: reset password respects the user role",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-004-1"
+   ],
+   "path": "features/login/FEAT-004.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-122",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-004-2",
+   "feature": "SHOP:FEAT-004",
+   "scope": "SHOP",
+   "title": "[qa] Test: reset password works with a slow network",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-004-2"
+   ],
+   "path": "features/login/FEAT-004.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-123",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-005-1",
+   "feature": "SHOP:FEAT-005",
+   "scope": "SHOP",
+   "title": "[qa] Test: pay with a card works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-005-1"
+   ],
+   "path": "features/checkout/FEAT-005.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-125",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-005-2",
+   "feature": "SHOP:FEAT-005",
+   "scope": "SHOP",
+   "title": "[backend] Build: pay with a card works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-005-1"
+   ],
+   "path": "features/checkout/FEAT-005.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-126",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-005-3",
+   "feature": "SHOP:FEAT-005",
+   "scope": "SHOP",
+   "title": "[frontend] Build: pay with a card works with a slow network",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-005-2"
+   ],
+   "path": "features/checkout/FEAT-005.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-127",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-006-1",
+   "feature": "SHOP:FEAT-006",
+   "scope": "SHOP",
+   "title": "[frontend] Build: apply a coupon is logged for audit",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-006-1"
+   ],
+   "path": "features/checkout/FEAT-006.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-129",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-006-2",
+   "feature": "SHOP:FEAT-006",
+   "scope": "SHOP",
+   "title": "[qa] Test: apply a coupon is logged for audit",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-006-1"
+   ],
+   "path": "features/checkout/FEAT-006.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-130",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-006-3",
+   "feature": "SHOP:FEAT-006",
+   "scope": "SHOP",
+   "title": "[mobile] Build: apply a coupon handles an empty list",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-006-2"
+   ],
+   "path": "features/checkout/FEAT-006.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-131",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-006-4",
+   "feature": "SHOP:FEAT-006",
+   "scope": "SHOP",
+   "title": "[frontend] Build: apply a coupon respects the user role",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-006-3"
+   ],
+   "path": "features/checkout/FEAT-006.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-132",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-007-1",
+   "feature": "SHOP:FEAT-007",
+   "scope": "SHOP",
+   "title": "[qa] Test: choose a delivery slot keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-007-1"
+   ],
+   "path": "features/checkout/FEAT-007.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-134",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-007-2",
+   "feature": "SHOP:FEAT-007",
+   "scope": "SHOP",
+   "title": "[qa] Test: choose a delivery slot keeps the old value on cancel",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-007-2"
+   ],
+   "path": "features/checkout/FEAT-007.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-135",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-008-1",
+   "feature": "SHOP:FEAT-008",
+   "scope": "SHOP",
+   "title": "[qa] Test: order summary works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-008-2"
+   ],
+   "path": "features/checkout/FEAT-008.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-137",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-009-1",
+   "feature": "SHOP:FEAT-009",
+   "scope": "SHOP",
+   "title": "[mobile] Build: request from the order page",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-009-1"
+   ],
+   "path": "features/refunds/FEAT-009.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": "tuyen via claude-code, 2026-12-06T11:05:00Z",
+   "change": null,
+   "trackerKey": "SHOP-139",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-009-2",
+   "feature": "SHOP:FEAT-009",
+   "scope": "SHOP",
+   "title": "[frontend] Build: request from the order page",
+   "status": "active",
+   "progress": "in-progress",
+   "traces": [
+    "SHOP:AC-009-1"
+   ],
+   "path": "features/refunds/FEAT-009.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": "anh via console, 2026-12-06T11:05:00Z",
+   "change": null,
+   "trackerKey": "SHOP-140",
+   "trackerStatus": "In Progress"
+  },
+  {
+   "id": "SHOP:TASK-009-3",
+   "feature": "SHOP:FEAT-009",
+   "scope": "SHOP",
+   "title": "[frontend] Build: refund window is enforced",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-009-2"
+   ],
+   "path": "features/refunds/FEAT-009.md",
+   "line": 64,
+   "blockedBecause": "Waits for SHOP:Q-001: the refund window is not decided",
+   "statusBy": "duc via codex, 2026-12-06T11:05:00Z",
+   "change": null,
+   "trackerKey": "SHOP-141",
+   "trackerStatus": "Blocked"
+  },
+  {
+   "id": "SHOP:TASK-010-1",
+   "feature": "SHOP:FEAT-010",
+   "scope": "SHOP",
+   "title": "[frontend] Build: decide a refund request keeps the old value on cancel",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-010-1"
+   ],
+   "path": "features/refunds/FEAT-010.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-143",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-010-2",
+   "feature": "SHOP:FEAT-010",
+   "scope": "SHOP",
+   "title": "[mobile] Build: decide a refund request works with a slow network",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-010-2"
+   ],
+   "path": "features/refunds/FEAT-010.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-144",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-010-3",
+   "feature": "SHOP:FEAT-010",
+   "scope": "SHOP",
+   "title": "[backend] Build: decide a refund request handles an empty list",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-010-3"
+   ],
+   "path": "features/refunds/FEAT-010.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-145",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-011-1",
+   "feature": "SHOP:FEAT-011",
+   "scope": "SHOP",
+   "title": "[mobile] Build: refund to the original card is logged for audit",
+   "status": "active",
+   "progress": "in-progress",
+   "traces": [
+    "SHOP:AC-011-1"
+   ],
+   "path": "features/refunds/FEAT-011.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-147",
+   "trackerStatus": "In Progress"
+  },
+  {
+   "id": "SHOP:TASK-011-2",
+   "feature": "SHOP:FEAT-011",
+   "scope": "SHOP",
+   "title": "[frontend] Build: refund to the original card handles an empty list",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-011-2"
+   ],
+   "path": "features/refunds/FEAT-011.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-148",
+   "trackerStatus": "Blocked"
+  },
+  {
+   "id": "SHOP:TASK-011-3",
+   "feature": "SHOP:FEAT-011",
+   "scope": "SHOP",
+   "title": "[backend] Build: refund to the original card handles an empty list",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-011-2"
+   ],
+   "path": "features/refunds/FEAT-011.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-149",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-011-4",
+   "feature": "SHOP:FEAT-011",
+   "scope": "SHOP",
+   "title": "[mobile] Build: refund to the original card handles an empty list",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-011-3"
+   ],
+   "path": "features/refunds/FEAT-011.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-150",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-011-5",
+   "feature": "SHOP:FEAT-011",
+   "scope": "SHOP",
+   "title": "[backend] Build: refund to the original card handles an empty list",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-011-3"
+   ],
+   "path": "features/refunds/FEAT-011.md",
+   "line": 80,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-151",
+   "trackerStatus": "Blocked"
+  },
+  {
+   "id": "SHOP:TASK-012-1",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[backend] Build: partial refunds works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-012-1"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-153",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-012-2",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[backend] Build: partial refunds respects the user role",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-012-2"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-154",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-012-3",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[frontend] Build: partial refunds respects the user role",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-012-2"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-155",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-012-4",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[backend] Build: partial refunds works from the main screen",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-012-3"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-156",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-012-5",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[backend] Build: partial refunds works from the main screen",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-012-3"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 80,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-157",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-012-6",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[qa] Test: partial refunds keeps the old value on cancel",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-012-4"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 88,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-158",
+   "trackerStatus": "Blocked"
+  },
+  {
+   "id": "SHOP:TASK-012-7",
+   "feature": "SHOP:FEAT-012",
+   "scope": "SHOP",
+   "title": "[backend] Build: partial refunds keeps the old value on cancel",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-012-4"
+   ],
+   "path": "features/refunds/FEAT-012.md",
+   "line": 96,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-159",
+   "trackerStatus": "Blocked"
+  },
+  {
+   "id": "SHOP:TASK-013-1",
+   "feature": "SHOP:FEAT-013",
+   "scope": "SHOP",
+   "title": "[qa] Test: refund status works from the main screen",
+   "status": "active",
+   "progress": "done",
+   "traces": [
+    "SHOP:AC-013-1"
+   ],
+   "path": "features/refunds/FEAT-013.md",
+   "line": 48,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-161",
+   "trackerStatus": "Done"
+  },
+  {
+   "id": "SHOP:TASK-013-2",
+   "feature": "SHOP:FEAT-013",
+   "scope": "SHOP",
+   "title": "[mobile] Build: refund status works from the main screen",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-013-1"
+   ],
+   "path": "features/refunds/FEAT-013.md",
+   "line": 56,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-162",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-013-3",
+   "feature": "SHOP:FEAT-013",
+   "scope": "SHOP",
+   "title": "[qa] Test: refund status works from the main screen",
+   "status": "active",
+   "progress": "not-started",
+   "traces": [
+    "SHOP:AC-013-2"
+   ],
+   "path": "features/refunds/FEAT-013.md",
+   "line": 64,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-163",
+   "trackerStatus": "To Do"
+  },
+  {
+   "id": "SHOP:TASK-013-4",
+   "feature": "SHOP:FEAT-013",
+   "scope": "SHOP",
+   "title": "[backend] Build: refund status works from the main screen",
+   "status": "active",
+   "progress": "blocked",
+   "traces": [
+    "SHOP:AC-013-2"
+   ],
+   "path": "features/refunds/FEAT-013.md",
+   "line": 72,
+   "blockedBecause": null,
+   "statusBy": null,
+   "change": null,
+   "trackerKey": "SHOP-164",
+   "trackerStatus": "Blocked"
+  }
+ ]
+}

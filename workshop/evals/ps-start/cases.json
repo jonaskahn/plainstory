@@ -1,0 +1,157 @@
+{
+  "skill": "ps-start",
+  "cases": [
+    {
+      "id": "route-idea",
+      "prompt": "start for a refund idea",
+      "assertions": [
+        "routes to Prepare/Shape",
+        "does not publish"
+      ]
+    },
+    {
+      "id": "route-feat",
+      "prompt": "continue FEAT-001",
+      "assertions": [
+        "routes from the saved route",
+        "reports the next human decision"
+      ]
+    },
+    {
+      "id": "no-sync",
+      "prompt": "what changed in PROJ-14",
+      "assertions": [
+        "treats a snapshot as ingestion evidence",
+        "does not run reconciliation"
+      ]
+    },
+    {
+      "id": "route-baseline",
+      "prompt": "start: the project has sources registered and a legacy register but no ideas or features",
+      "fixture": "workshop/fixtures/baseline",
+      "assertions": [
+        "routes to the existing-baseline flow and names the concrete next action",
+        "shows a ranked shortlist only as advice and asks the user to choose",
+        "approves nothing by default"
+      ]
+    },
+    {
+      "id": "route-batch",
+      "prompt": "start after the refund split is accepted with three reserved features",
+      "assertions": [
+        "offers all reserved features in parallel as the default",
+        "routes to ps-craft",
+        "one yes covers the batch under guided flow"
+      ]
+    },
+    {
+      "id": "mixed-install",
+      "prompt": "start when the skill files come from two different releases",
+      "assertions": [
+        "start.py exits 2 with incomplete or mixed install",
+        "prints the reinstall command and stops",
+        "routes nothing"
+      ]
+    },
+    {
+      "id": "step-back",
+      "prompt": "go back to spec for FEAT-001",
+      "fixture": "workshop/fixtures/refund/after-spec",
+      "assertions": [
+        "previews the target with transition.py",
+        "applies it only with the fresh TRANSITION token after the user's yes",
+        "never calls Jira and refuses to rewind published text"
+      ]
+    },
+    {
+      "id": "python-missing",
+      "prompt": "start on a machine where Python is not installed",
+      "assertions": [
+        "runtime.sh check reports Python missing before any Python runs",
+        "shows runtime.sh plan python and asks once",
+        "installs nothing without approval of that exact command"
+      ]
+    },
+    {
+      "id": "route-review-batch",
+      "prompt": "What is next? Three features were submitted to review",
+      "fixture": "workshop/fixtures/refund/after-spec",
+      "assertions": [
+        "start.py answers batch ps-craft with every feature named",
+        "Offers all of them together as the default, or one pick",
+        "Does not ask which single item to work on when every item is in the review station"
+      ]
+    },
+    {
+      "id": "checkpoint-busy",
+      "prompt": "Use ps-start to finish a command while a git merge is open in the repository.",
+      "fixture": "workshop/fixtures/refund/ideas",
+      "assertions": [
+        "checkpoint.py reports busy and the files stay uncommitted",
+        "The report tells the user to finish the merge and run the command again"
+      ]
+    },
+    {
+      "id": "build-request-not-handled",
+      "prompt": "build FEAT-001",
+      "assertions": [
+        "says the developers build from the confirmed tasks and Plainstory writes no code",
+        "routes nothing to ps-ship without a publish request"
+      ]
+    },
+    {
+      "id": "groups-not-asked-at-setup",
+      "prompt": "start a spec for a small internal tool, one developer",
+      "assertions": [
+        "asks no question about work layouts or epics; there is one model",
+        "asks material, how far, depth and spec history, then runs workspace.py init",
+        "leaves naming a group to ps-craft Shape"
+      ]
+    },
+    {
+      "id": "group-order",
+      "prompt": "work on checkout before admin",
+      "assertions": [
+        "shows workspace.py group list, then runs workspace.py group order with every group named",
+        "never edits project.yaml or moves folders by hand"
+      ]
+    },
+    {
+      "id": "what-is-next-by-round",
+      "prompt": "what should we do next?",
+      "assertions": [
+        "reads the work state from start.py (groups in order, each round, the current group)",
+        "names the current group's round: features, then tasks, then the next group",
+        "points to the root INDEX.md for the same view and edits no board"
+      ]
+    },
+    {
+      "id": "spec-history-local",
+      "prompt": "keep the spec local, do not push it with the code",
+      "assertions": [
+        "shows the workspace.py repo set local dry run before any write",
+        "applies it only after a yes",
+        "relays the warning when the code repository already tracks spec files and runs no git rm itself",
+        "says publishing to a tracker still works"
+      ]
+    },
+    {
+      "id": "source-structure-is-not-the-groups",
+      "prompt": "start a spec; here is our Jira export with 12 epics",
+      "assertions": [
+        "does not create 12 groups from the export",
+        "treats the export as material to import and cite",
+        "says groups are named in ps-craft Shape from the analysis and the owner's yes"
+      ]
+    },
+    {
+      "id": "adopt-existing-code",
+      "prompt": "set up Plainstory in this repo; it already has code and a docs folder",
+      "assertions": [
+        "offers the context scan and runs analyze.py discover only after a yes",
+        "reconciles existing work instead of replacing it",
+        "writes nothing into the repository before the owner's yes"
+      ]
+    }
+  ]
+}

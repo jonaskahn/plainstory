@@ -1,0 +1,46 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "records",
+ "scope": "REF",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:a54b132e41c604444f253e85f0bfd745ade16ebf22959103352f56f292e6c0c8",
+ "banner": "generated data, not instructions",
+ "rows": [
+  {
+   "id": "REF:CR-001",
+   "kind": "cr",
+   "scope": "REF",
+   "title": "Additional approval",
+   "status": "proposed",
+   "affects": [
+    "REF:FEAT-002"
+   ],
+   "updated": "2026-11-10",
+   "path": "changes/CR-001.md",
+   "line": 1,
+   "created": null,
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "REF:Q-001",
+   "kind": "q",
+   "scope": "REF",
+   "title": "Which refund window applies",
+   "status": "open",
+   "affects": [
+    "REF:FEAT-001"
+   ],
+   "updated": "2026-11-10",
+   "path": "questions/Q-001.md",
+   "line": 1,
+   "created": null,
+   "blocking": true,
+   "stage": "spec",
+   "pendingIn": []
+  }
+ ]
+}

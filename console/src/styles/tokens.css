@@ -1,0 +1,207 @@
+/* Design tokens: graphite and highlighter. Warm graphite neutrals, ink for actions, a yellow
+   highlighter for whatever needs a person, red for blocked. A serif for page and feature titles,
+   the system sans for everything you operate. Solid surfaces with full hairline borders; no glass.
+   Shapes are quiet: tags 4, controls 8, cards 12, sheets 16. */
+
+:root {
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  /* System serifs only: the console's CSP loads no web fonts. */
+  --font-head: "Iowan Old Style", "Charter", "Bitstream Charter", "Source Serif 4", "Sitka Text", Cambria, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --head-stretch: 100%;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-figure: 2.5rem;
+
+  /* One shape scale: tags 4, controls and fields 8, cards and panels 12, sheets 16. */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --pill: 0.5rem;
+  --round: 999px;
+
+  --control-h: 2.375rem;
+  --row-h: 3rem;
+  --bar-h: 3.25rem;
+  --topbar-h: calc(var(--bar-h) + 1px);
+  --sidebar-w: 15rem;
+  --page-max: 92rem;
+  /* Fluid: the page breathes with the window instead of jumping at breakpoints. */
+  --gutter: clamp(1rem, 0.25rem + 2.6vw, 2.5rem);
+  --section: clamp(1.5rem, 0.9rem + 2vw, 2.5rem);
+  --title: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
+  --grid-gap: var(--space-md);
+  --card-pad: var(--space-lg);
+
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-medium: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std: cubic-bezier(0.32, 0.72, 0, 1);
+  /* A spring settle (damping about 0.8, ~4% overshoot) for panels that arrive; a flick has momentum, a fade does not. */
+  --ease-spring: linear(0, 0.18 6%, 0.52 14%, 0.8 22%, 0.97 32%, 1.035 42%, 1.04 50%, 1.02 60%, 1.005 72%, 1);
+  --spring-press: cubic-bezier(0.3, 1.3, 0.5, 1);
+  --blur: none;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-popover: 300;
+  --z-modal: 400;
+
+  --accent-red: #d6001c;
+  --accent-orange: #f56300;
+  --accent-amber: oklch(68% 0.15 78);
+  --accent-green: oklch(54% 0.13 155);
+  --accent-teal: oklch(54% 0.1 192);
+  --accent-cyan: oklch(58% 0.1 225);
+  --accent-blue: #0071e3;
+  --accent-graphite: #17181c;
+  --accent-rose: oklch(56% 0.19 8);
+  --ink-light: oklch(16% 0.01 60);
+  --paper-light: oklch(99% 0.005 85);
+}
+
+[data-density="compact"] {
+  --control-h: 2.125rem;
+  --row-h: 2.5rem;
+  --card-pad: var(--space-md);
+  --section: var(--space-lg);
+  --grid-gap: var(--space-sm);
+}
+@media (pointer: coarse), (max-width: 640px) {
+  :root {
+    --control-h: 2.75rem;
+    --gutter: var(--space-md);
+    --section: var(--space-lg);
+    --text-xs: 0.875rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1rem;
+  }
+}
+
+/* Light: paper-white surfaces on a warm grey desk, graphite ink. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: #f3f3f1;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #e9e9e6;
+  --color-ink: #17181c;
+  --color-ink-2: #3a3c43;
+  --color-muted: #62646b;
+  --color-rule: #d9d9d5;
+  --color-rule-strong: #8b8d93;
+  --color-field: #8b8d93;
+  --color-ok: #1d7a3a;
+  --color-warn: #8a5a00;
+  --color-danger: #c8261b;
+  --color-on-danger: #ffffff;
+  --color-scrim: oklch(20% 0.005 90 / 0.4);
+  --ring: var(--color-rule);
+  --shadow-pop: 0 0.75rem 2rem oklch(20% 0 0 / 0.12), 0 0 0 1px oklch(20% 0 0 / 0.06);
+  /* The highlighter: a fill behind dark ink, never a text colour on paper. */
+  --need-fill: #ffd84d;
+  --need-edge: #a88400;
+  --on-need: #17181c;
+  --glass: var(--surface);
+  --edge: var(--color-rule);
+  --hi: transparent;
+  --lift: 0 1px 2px oklch(20% 0 0 / 0.05);
+  --bar: var(--surface);
+  --on-bar: var(--color-ink);
+  --bar-muted: var(--color-ink-2);
+  --bar-hover: color-mix(in oklch, var(--color-ink) 6%, transparent);
+  --bar-active: color-mix(in oklch, var(--color-ink) 10%, transparent);
+  --bar-field: color-mix(in oklch, var(--color-ink) 5%, transparent);
+  --shade: var(--ink-light);
+  --accent: var(--accent-base);
+  --on-accent: var(--on-accent-base, var(--paper-light));
+  --color-focus: #1f4fd1;
+  --link: #1f4fd1;
+}
+/* Dark: graphite desk, charcoal sheets, pale ink. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #121316;
+  --color-paper-2: #1b1c20;
+  --color-paper-3: #0d0e10;
+  --color-ink: #ededeb;
+  --color-ink-2: #c9cac6;
+  --color-muted: #9a9ca2;
+  --color-rule: #2e3036;
+  --color-rule-strong: #6a6c73;
+  --color-field: #6a6c73;
+  --color-ok: #4cc27a;
+  --color-warn: #f5cf45;
+  --color-danger: #ff6b5e;
+  --color-on-danger: #121316;
+  --color-scrim: oklch(4% 0.005 90 / 0.66);
+  --shadow-pop: 0 0.75rem 2rem oklch(0% 0 0 / 0.5), 0 0 0 1px oklch(100% 0 0 / 0.06);
+  --need-fill: #f5cf45;
+  --need-edge: #f5cf45;
+  --on-need: #121316;
+  --glass: var(--surface);
+  --edge: var(--color-rule);
+  --hi: transparent;
+  --lift: 0 1px 2px oklch(0% 0 0 / 0.4);
+  --shade: oklch(98% 0.005 85);
+  --accent: color-mix(in oklab, var(--accent-base) 72%, var(--paper-light));
+  --on-accent: var(--ink-light);
+  --color-focus: #7aa2ff;
+  --link: #8fb0ff;
+}
+[data-theme="dark"][data-accent="blue"] { --accent: #2997ff; --on-accent: #000000; }
+[data-theme="dark"][data-accent="graphite"] { --accent: #ededeb; --on-accent: #121316; }
+:root,
+[data-accent="graphite"] { --accent-base: var(--accent-graphite); --on-accent-base: #ffffff; }
+[data-accent="blue"] { --accent-base: var(--accent-blue); --on-accent-base: #ffffff; }
+[data-accent="red"] { --accent-base: var(--accent-red); --on-accent-base: var(--paper-light); }
+[data-accent="orange"] { --accent-base: var(--accent-orange); --on-accent-base: var(--ink-light); }
+[data-accent="amber"] { --accent-base: var(--accent-amber); --on-accent-base: var(--ink-light); }
+[data-accent="green"] { --accent-base: var(--accent-green); --on-accent-base: var(--paper-light); }
+[data-accent="teal"] { --accent-base: var(--accent-teal); --on-accent-base: var(--paper-light); }
+[data-accent="cyan"] { --accent-base: var(--accent-cyan); --on-accent-base: var(--ink-light); }
+[data-accent="rose"] { --accent-base: var(--accent-rose); --on-accent-base: var(--paper-light); }
+
+:root,
+[data-theme] {
+  --canvas: var(--color-paper);
+  --surface: var(--color-paper-2);
+  --sunken: var(--color-paper-3);
+  --ink: var(--color-ink);
+  --ink-2: var(--color-ink-2);
+  --muted: var(--color-muted);
+  --rule: var(--color-rule);
+  --rule-strong: var(--color-rule-strong);
+  --fill: color-mix(in oklab, var(--shade) 6%, transparent);
+  --fill-2: color-mix(in oklab, var(--shade) 10%, transparent);
+  --fill-3: color-mix(in oklab, var(--shade) 16%, transparent);
+  --accent-soft: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  /* The accent as it reads on the bar. */
+  --accent-on-bar: var(--accent);
+  --need: var(--color-warn);
+}
+
+@media (prefers-contrast: more) {
+  :root, [data-theme] {
+    --ring: var(--color-rule-strong);
+    --color-rule: var(--color-rule-strong);
+    --color-muted: color-mix(in oklab, var(--color-muted) 70%, var(--color-ink));
+  }
+}

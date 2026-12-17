@@ -1,0 +1,23 @@
+kit: plainstory
+scope: REF
+name: Refund requests
+jira:
+  site: https://example.atlassian.net
+  project_key: PROJ
+status_map:
+  accepted: To Do
+  planned: Ready for Dev
+  in-development: In Progress
+  done: Done
+  shipped: Done
+  withdrawn: Won't Do
+approvers: []
+publish:
+  transitions: false
+  sandbox: true
+  attach_diagrams: false
+confluence:
+  spaces: []
+limits:
+  child_depth: 2
+  max_pages: 50

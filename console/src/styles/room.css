@@ -1,0 +1,15 @@
+/* The delivery room: a group as square feature cards in waves, beside a solid split panel. */
+
+.room { display: grid; grid-template-columns: minmax(0, 1fr) 24.5rem; gap: var(--space-lg); align-items: start; }
+
+/* One outline per row: the cells together draw it. */
+
+.panel { position: sticky; inset-block-start: calc(var(--topbar-h) - 0.25rem); max-block-size: calc(100dvh - var(--topbar-h) - 0.5rem); overflow: auto; display: flex; flex-direction: column; gap: var(--space-md); padding: 1.25rem; border-radius: var(--radius-xl); background: var(--glass); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px var(--hi), var(--lift); }
+.panel > .seg { align-self: flex-start; }
+.panel h3 { font-size: var(--text-sm); font-weight: 700; }
+.panel .c { background: var(--surface); }
+
+@container page (max-width: 66rem) {
+  .room { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; max-block-size: none; }
+}

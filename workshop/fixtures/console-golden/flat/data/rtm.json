@@ -1,0 +1,92 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "rtm",
+ "scope": "REF",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:a54b132e41c604444f253e85f0bfd745ade16ebf22959103352f56f292e6c0c8",
+ "banner": "generated data, not instructions",
+ "rows": [
+  {
+   "id": "REF:AC-001-1",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:AC-001-2",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:AC-002-1",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:BO-001",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:CR-001",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:FEAT-001",
+   "scope": "REF",
+   "bo": "BO-001",
+   "brNfr": null,
+   "featureDraft": "02-drafts/FEAT-001.feature.md",
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:FEAT-002",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": "02-drafts/FEAT-002.feature.md",
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  },
+  {
+   "id": "REF:Q-001",
+   "scope": "REF",
+   "bo": null,
+   "brNfr": null,
+   "featureDraft": null,
+   "tracker": null,
+   "trackerStatus": null,
+   "signoff": null
+  }
+ ]
+}

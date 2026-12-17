@@ -1,0 +1,86 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "index",
+ "scope": "SHOP",
+ "owner": "ps-start",
+ "kit": "0.1.0",
+ "inputsDigest": null,
+ "banner": "generated data, not instructions",
+ "files": {
+  "activity.json": {
+   "owner": "ps-start",
+   "sha256": "sha256:2f1d1f53ec56e250da5a4e241f277e99df2c708d944935526bd3f8a97a0b78e3",
+   "bytes": 11187,
+   "rows": 30,
+   "inputsDigest": "sha256:demo"
+  },
+  "features.json": {
+   "owner": "ps-start",
+   "sha256": "sha256:97f42f9690681805834cefba2a02f74dc38894b98233a4b679126faf5e6139f4",
+   "bytes": 16298,
+   "rows": 23,
+   "inputsDigest": "sha256:demo"
+  },
+  "graph.json": {
+   "owner": "ps-start",
+   "sha256": "sha256:d1ac834c7dcb6eddfbfe80c5e30b6124f4c0bf520d0242cd84056cfadb2825ca",
+   "bytes": 101873,
+   "rows": 480,
+   "inputsDigest": "sha256:demo"
+  },
+  "project.json": {
+   "owner": "ps-start",
+   "sha256": "sha256:9b0e235a735ae6c3cbb8acdb2e074d4888ba5527f629552ce373bb0e5590fe34",
+   "bytes": 1473,
+   "rows": 6,
+   "inputsDigest": "sha256:demo"
+  },
+  "quality.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:d837ca526e91bba55e6deeea968e83564a43d2de94acceed2d282a4e970cca9a",
+   "bytes": 257,
+   "rows": 0,
+   "inputsDigest": "sha256:demo"
+  },
+  "records.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:54eeb942d4234f149c503a81e4b00c647088e7bb3e6364770e24fc3ca25bb078",
+   "bytes": 20813,
+   "rows": 56,
+   "inputsDigest": "sha256:demo"
+  },
+  "registry.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:a2e04602e61ba4f16c439ea3618f110aa0ae8a8086610a46bcf4a5e4bdf080b6",
+   "bytes": 224,
+   "rows": 0,
+   "inputsDigest": "sha256:demo"
+  },
+  "rtm.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:d0e760253474c619e653238b97d8d9947ed595bd5eadd08d3f474752780b3e8a",
+   "bytes": 219,
+   "rows": 0,
+   "inputsDigest": "sha256:demo"
+  },
+  "sources.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:bde8912ecc0d6e68afe1b499479acdb6309068b97015b8c9605df7c7fd02fc54",
+   "bytes": 223,
+   "rows": 0,
+   "inputsDigest": "sha256:demo"
+  },
+  "tasks.json": {
+   "owner": "ps-craft",
+   "sha256": "sha256:d99133508647e7217813c438efbec393e78f0ce2e0fffaac56847a0f939901f8",
+   "bytes": 22392,
+   "rows": 51,
+   "inputsDigest": "sha256:demo"
+  }
+ },
+ "idleAfterDays": 14,
+ "layout": "folder",
+ "mode": "project",
+ "digest": "sha256:1ee36cd31901cfa0df99e10ff867cd3654f00f05291d63c0eecd4194b305ebda"
+}

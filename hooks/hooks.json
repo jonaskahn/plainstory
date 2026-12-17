@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'if command -v python3 >/dev/null 2>&1 && python3 -c \"import sys; sys.exit(sys.version_info < (3, 10))\" 2>/dev/null; then exec python3 \"${CLAUDE_PLUGIN_ROOT}/skills/ps-start/scripts/start.py\" --hook --cwd \"$PWD\"; else echo \"Plainstory: Python 3.10 or newer was not found. Run /ps-start for the setup plan.\"; fi'"
+          }
+        ]
+      }
+    ]
+  }
+}

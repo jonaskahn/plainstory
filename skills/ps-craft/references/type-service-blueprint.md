@@ -1,0 +1,33 @@
+# service-blueprint
+
+## Best for
+
+Visible delivery linked to internal support.
+
+## Not this type
+
+Use journey for feelings; swimlane for sequential ownership.
+
+## Layout conventions
+
+Stages cross evidence, customer, frontstage, backstage and support rows. A heavy visibility line separates frontstage
+and backstage. Internal rows are tinted; no arrows.
+
+## Focal rule
+
+Use shape and visible source IDs before accent. Keep at most one spec-linked
+cell accented; never invent a source reference for emphasis.
+
+## Complexity budget
+
+Nine stages, five layers; one focal cell at most during manual editing.
+
+## JSON additions
+
+Node cells map layer names to text. Omitted cells display n/a; ask before treating unknown as not applicable. HTML or
+standalone SVG.
+Common contract and CLI codes: references/style.md. Examples are illustrative, not approved policy.
+
+## Output
+
+Shell: `assets/service-blueprint.html`. Run and checks: `style.md`.

@@ -1,0 +1,1016 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "records",
+ "scope": "SHOP",
+ "owner": "ps-craft",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:demo",
+ "banner": "generated data, not instructions",
+ "rows": [
+  {
+   "id": "SHOP:CR-001",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Show refund reason to the customer",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-004"
+   ],
+   "updated": "2026-12-01",
+   "path": "changes/CR-001.md",
+   "line": 1,
+   "created": "2026-11-22",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:CR-002",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Extra approval over 500 EUR",
+   "status": "proposed",
+   "affects": [
+    "SHOP:FEAT-002"
+   ],
+   "updated": "2026-12-02",
+   "path": "changes/CR-002.md",
+   "line": 1,
+   "created": "2026-11-18",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:CR-003",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Show refund reason to the customer",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-001"
+   ],
+   "updated": "2026-12-02",
+   "path": "changes/CR-003.md",
+   "line": 1,
+   "created": "2026-11-22",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:CR-004",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Extra approval over 500 EUR",
+   "status": "proposed",
+   "affects": [
+    "SHOP:FEAT-005"
+   ],
+   "updated": "2026-12-03",
+   "path": "changes/CR-004.md",
+   "line": 1,
+   "created": "2026-11-18",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:CR-005",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Show refund reason to the customer",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-002"
+   ],
+   "updated": "2026-12-04",
+   "path": "changes/CR-005.md",
+   "line": 1,
+   "created": "2026-11-12",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:CR-006",
+   "kind": "cr",
+   "scope": "SHOP",
+   "title": "Extra approval over 500 EUR",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-003"
+   ],
+   "updated": "2026-12-04",
+   "path": "changes/CR-006.md",
+   "line": 1,
+   "created": "2026-11-25",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-001",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Refunds go back to the original payment method",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-005",
+    "SHOP:FEAT-015"
+   ],
+   "updated": "2026-12-01",
+   "path": "decisions/DEC-001.md",
+   "line": 1,
+   "created": "2026-11-13",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-002",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Audit entries are never edited",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-013",
+    "SHOP:FEAT-015"
+   ],
+   "updated": "2026-12-04",
+   "path": "decisions/DEC-002.md",
+   "line": 1,
+   "created": "2026-11-26",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-003",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Audit entries are never edited",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-007",
+    "SHOP:FEAT-014"
+   ],
+   "updated": "2026-12-05",
+   "path": "decisions/DEC-003.md",
+   "line": 1,
+   "created": "2026-11-21",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-004",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Refunds go back to the original payment method",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-002",
+    "SHOP:FEAT-007"
+   ],
+   "updated": "2026-12-02",
+   "path": "decisions/DEC-004.md",
+   "line": 1,
+   "created": "2026-11-23",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-005",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Sessions use refresh tokens",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-012"
+   ],
+   "updated": "2026-12-04",
+   "path": "decisions/DEC-005.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-006",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "One error format for every endpoint",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-004",
+    "SHOP:FEAT-006"
+   ],
+   "updated": "2026-12-05",
+   "path": "decisions/DEC-006.md",
+   "line": 1,
+   "created": "2026-11-10",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-007",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Audit entries are never edited",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-003",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-05",
+   "path": "decisions/DEC-007.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": [
+    "SHOP:FEAT-013"
+   ]
+  },
+  {
+   "id": "SHOP:DEC-008",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "One error format for every endpoint",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-011",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-03",
+   "path": "decisions/DEC-008.md",
+   "line": 1,
+   "created": "2026-11-18",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": [
+    "SHOP:FEAT-011",
+    "SHOP:FEAT-019"
+   ]
+  },
+  {
+   "id": "SHOP:DEC-009",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Refunds go back to the original payment method",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-006",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-02",
+   "path": "decisions/DEC-009.md",
+   "line": 1,
+   "created": "2026-11-20",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": [
+    "SHOP:FEAT-013"
+   ]
+  },
+  {
+   "id": "SHOP:DEC-010",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "One error format for every endpoint",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-012",
+    "SHOP:FEAT-014"
+   ],
+   "updated": "2026-12-02",
+   "path": "decisions/DEC-010.md",
+   "line": 1,
+   "created": "2026-11-22",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-011",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Store amounts in cents",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-003",
+    "SHOP:FEAT-006"
+   ],
+   "updated": "2026-12-03",
+   "path": "decisions/DEC-011.md",
+   "line": 1,
+   "created": "2026-11-19",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-012",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Sessions use refresh tokens",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-001",
+    "SHOP:FEAT-004"
+   ],
+   "updated": "2026-12-03",
+   "path": "decisions/DEC-012.md",
+   "line": 1,
+   "created": "2026-11-11",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-013",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Store amounts in cents",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-010"
+   ],
+   "updated": "2026-12-03",
+   "path": "decisions/DEC-013.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:DEC-014",
+   "kind": "dec",
+   "scope": "SHOP",
+   "title": "Sessions use refresh tokens",
+   "status": "accepted",
+   "affects": [
+    "SHOP:FEAT-006",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-05",
+   "path": "decisions/DEC-014.md",
+   "line": 1,
+   "created": "2026-11-12",
+   "blocking": false,
+   "stage": null,
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-001",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which refund window applies?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-010"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-001.md",
+   "line": 1,
+   "created": "2026-11-25",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-002",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do partial refunds need a manager's OK?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-002.md",
+   "line": 1,
+   "created": "2026-11-10",
+   "blocking": true,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-003",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-018",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-003.md",
+   "line": 1,
+   "created": "2026-11-24",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-004",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-014",
+    "SHOP:FEAT-015"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-004.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-005",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-014",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-005.md",
+   "line": 1,
+   "created": "2026-11-11",
+   "blocking": false,
+   "stage": "dev",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-006",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do partial refunds need a manager's OK?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-011",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-006.md",
+   "line": 1,
+   "created": "2026-11-23",
+   "blocking": true,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-007",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do coupons stack?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-016",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-007.md",
+   "line": 1,
+   "created": "2026-11-24",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-008",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-008.md",
+   "line": 1,
+   "created": "2026-11-28",
+   "blocking": false,
+   "stage": "dev",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-009",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-009.md",
+   "line": 1,
+   "created": "2026-11-10",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-010",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which push provider do we use?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-011"
+   ],
+   "updated": "2026-12-01",
+   "path": "questions/Q-010.md",
+   "line": 1,
+   "created": "2026-11-27",
+   "blocking": false,
+   "stage": "dev",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-011",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-012",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-011.md",
+   "line": 1,
+   "created": "2026-11-10",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-012",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-011"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-012.md",
+   "line": 1,
+   "created": "2026-11-26",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-013",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Should Google sign-in link to an existing email account?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-012"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-013.md",
+   "line": 1,
+   "created": "2026-11-14",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-014",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-014.md",
+   "line": 1,
+   "created": "2026-11-20",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-015",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-012"
+   ],
+   "updated": "2026-12-01",
+   "path": "questions/Q-015.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-016",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-016.md",
+   "line": 1,
+   "created": "2026-11-18",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-017",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which refund window applies?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-010"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-017.md",
+   "line": 1,
+   "created": "2026-11-25",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-018",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which refund window applies?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-015"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-018.md",
+   "line": 1,
+   "created": "2026-11-14",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-019",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-017"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-019.md",
+   "line": 1,
+   "created": "2026-11-28",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-020",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do partial refunds need a manager's OK?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-016",
+    "SHOP:FEAT-017"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-020.md",
+   "line": 1,
+   "created": "2026-11-15",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-021",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which push provider do we use?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-015",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-021.md",
+   "line": 1,
+   "created": "2026-11-26",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-022",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which push provider do we use?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-012",
+    "SHOP:FEAT-015"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-022.md",
+   "line": 1,
+   "created": "2026-11-22",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-023",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Which refund window applies?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-017"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-023.md",
+   "line": 1,
+   "created": "2026-11-13",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-024",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-011"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-024.md",
+   "line": 1,
+   "created": "2026-11-18",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-025",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-011",
+    "SHOP:FEAT-014"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-025.md",
+   "line": 1,
+   "created": "2026-11-26",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-026",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-015",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-01",
+   "path": "questions/Q-026.md",
+   "line": 1,
+   "created": "2026-11-11",
+   "blocking": true,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-027",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-027.md",
+   "line": 1,
+   "created": "2026-11-25",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-028",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do partial refunds need a manager's OK?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-028.md",
+   "line": 1,
+   "created": "2026-11-26",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-029",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Do coupons stack?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-015",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-029.md",
+   "line": 1,
+   "created": "2026-11-16",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-030",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-017",
+    "SHOP:FEAT-018"
+   ],
+   "updated": "2026-12-03",
+   "path": "questions/Q-030.md",
+   "line": 1,
+   "created": "2026-11-15",
+   "blocking": false,
+   "stage": "dev",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-031",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "answered",
+   "affects": [
+    "SHOP:FEAT-012"
+   ],
+   "updated": "2026-12-01",
+   "path": "questions/Q-031.md",
+   "line": 1,
+   "created": "2026-11-14",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-032",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-010",
+    "SHOP:FEAT-013"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-032.md",
+   "line": 1,
+   "created": "2026-11-27",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-033",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Should Google sign-in link to an existing email account?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-05",
+   "path": "questions/Q-033.md",
+   "line": 1,
+   "created": "2026-11-21",
+   "blocking": false,
+   "stage": "dev",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-034",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "Can staff refund without a request?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-017",
+    "SHOP:FEAT-019"
+   ],
+   "updated": "2026-12-02",
+   "path": "questions/Q-034.md",
+   "line": 1,
+   "created": "2026-11-12",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-035",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "What does the app show offline for prices?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-009",
+    "SHOP:FEAT-017"
+   ],
+   "updated": "2026-12-04",
+   "path": "questions/Q-035.md",
+   "line": 1,
+   "created": "2026-11-14",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  },
+  {
+   "id": "SHOP:Q-036",
+   "kind": "q",
+   "scope": "SHOP",
+   "title": "How long does a session stay signed in?",
+   "status": "open",
+   "affects": [
+    "SHOP:FEAT-011",
+    "SHOP:FEAT-012"
+   ],
+   "updated": "2026-12-01",
+   "path": "questions/Q-036.md",
+   "line": 1,
+   "created": "2026-11-28",
+   "blocking": false,
+   "stage": "spec",
+   "pendingIn": []
+  }
+ ]
+}

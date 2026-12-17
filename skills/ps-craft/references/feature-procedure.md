@@ -1,0 +1,154 @@
+# ps-craft procedure — features and tasks
+
+Load only when a SKILL.md step is unclear or a script errors. Kernel rules are not repeated.
+
+## Procedure
+
+1. Resolve the project before writing: explicit argument, qualified ID, the project folder,
+   otherwise ask. Read existing evidence first. Decide new, resume or change from files, not
+   memory. An idea whose Purpose is not agreed goes back to Discover. Reserve no FEAT before the
+   owner accepts the split (an approver-backed one only under `signoff: required`; see
+   `_shared/references/governance.md`). For the chosen item run _shared/scripts/graph.py context.
+   Read its answered questions, decisions, pending amendments and cited sources first.
+   Cite with `cite.py stamp`, never retyped quotes.
+2. Change to an accepted or published feature: `record.py route --of FEAT-NNN`, then
+   `record.py change` (`references/change-fix.md`). Not done on the tracker: in place, and the
+   next publish updates the same items. Done: propose a change request; open it only on the
+   person's yes. To read the tracker item first, name the session tool or CLI that supplies
+   tracker-read (`_shared/references/capabilities/remote.md`); without one, ask for pasted
+   issue content and mark unread fields UNKNOWN. Never write to a tracker.
+3. Before applying any accepted requirement change, preserve the current artifact with
+   `_shared/scripts/record.py backup features/<group>/FEAT-NNN.md`. Then increment its content
+   revision with the real edit. Impacts proposed by ingestion never increment revisions.
+4. A catalogue feature is compiled, not copied from the template. Run
+   `scripts/compile_feature.py split`, then `record.py accept-split --proposal`, then
+   `scripts/compile_feature.py compile` (or `new_feature.py --reserved FEAT-NNN --from SRC-NNNN
+   --legacy Fxx.yy --bo BO-NNN`). It keeps the reserved ID, title and aliases, writes the
+   coverage map, and refuses overwrite. Create a feature with no catalogue id with
+   `scripts/new_feature.py --scope-root --scope --summary` (`--feature` asserts the expected
+   next ID; `--reserved FEAT-NNN` keeps an ID already reserved, for example from a legacy
+   register). It copies `assets/jira-feature.md`. Exit 0 created, 1 invalid or conflict, 2
+   invocation or file error; a warning names any open blocking question. Resume an existing
+   draft by editing it, never by reallocating.
+5. Collect visual references first: every mockup, Figma link, screenshot or diagram the
+   project holds for this feature (asset kinds in `_shared/references/asset-kind.md`).
+   Run `_shared/scripts/graph.py neighbors FEAT-NNN --dir in --rel supports`, then the same for
+   its idea. Keep the figma, mockup, image and diagram assets. List each ASSET id
+   in the `assets:` front matter and in the UI/UX Visuals list (line format in assets/jira-feature.md),
+   with the AC or state it shows. Open local images and take UI states from what they show.
+   An unclear or missing state becomes a Q record, not an invented state. Quote a link, never
+   fetch it. Lint rules L-066 and L-067 check this. Edit the compiler's wording and answer
+   its Q records. Do not add an acceptance criterion, rule or NFR that has no coverage row.
+   Fill a feature with no catalogue id from the template, in section order. Write
+   "None — reason" for an intentionally empty section. Write ACs per references/ac-writing.md:
+   as many as the purpose needs, with concrete inputs and observable outputs: happy path,
+   every rule branch, boundaries, enumerated errors. Write each as a
+   bulleted list with the keywords in bold (`- **Given** …`, `- **When** …`, `- **Then** …`;
+   layout in that file). Derive each clause from the agreed Purpose and your analysis. Its
+   facts cite a source, an answered Q or a DEC. A missing fact stays `unanswered (Q-NNN)` and
+   goes back to the owner before review. AC IDs stay stable. New
+   numbers exceed every number used for this FEAT. Withdrawn IDs stay as tombstones, for
+   example "~~AC-001-4~~ withdrawn — CR-001".
+6. Rules and quality: a rule sentence may use an EARS pattern (references/ears.md). Policy per
+   references/business-rules.md (key numbers inline, worked example per rule, complete
+   decision table for multiple conditions). A catalogue feature takes an NFR only when the
+   source states it for that feature. A feature with no catalogue id follows
+   references/nfr-defaults.md (proposed thresholds need stakeholder agreement).
+7. Illustration, once the criteria exist and before review. A feature that needs a picture
+   gets one, drawn as SVG and shown inside the feature; a link to a file is not enough. Run
+   `scripts/illustration_check.py FEAT-NNN` and act on the chip (definitions in
+   references/illustration-need.md):
+   - **needs illustration**: draw and embed. Pick a type from references/type-picker.md
+     (behaviour-dominant: references/semantic-patterns.md first), read its references/type-*.md
+     (a type this build lacks → nearest listed type or a paragraph), write the JSON spec to
+     `diagrams/FEAT-NNN.<type>.json` with the feature's AC and BR IDs in `spec_ids`, and render
+     `scripts/render_diagram.py diagrams/FEAT-NNN.<type>.json diagrams/FEAT-NNN.<type>.svg`
+     (exit 3: keep the paragraph; --list-types; contract references/style.md, motion
+     references/motion.md). Check the SVG with scripts/check_borders.py and
+     scripts/check_offline.py, then
+     `scripts/embed_diagram.py FEAT-NNN diagrams/FEAT-NNN.<type>.svg --scope-root <project> --alt "<what it shows, AC ids>"`.
+     It lists the picture under UI/UX Visuals, puts the image line under it and restamps the hash.
+     No PNG now: the tracker's PNG twin is made at publish (ps-ship) or by
+     `scripts/render_diagram.py png` when the person asks (references/illustration-need.md).
+     At most two pictures per feature, each answering a different question. HTML is an optional
+     companion for a type whose data table matters, never the only file.
+   - **check illustration** (advisory): draw the smallest fitting
+     type (flowchart, state or sequence), or dismiss with one line of reason
+     (`scripts/illustration_check.py FEAT-NNN --dismiss "reason"`, front matter only, hash stays).
+     Redraw a picture that cites a withdrawn or missing ID.
+   - **illustrated**: leave the picture. When the line `not embedded:` appears, run
+     `embed_diagram.py` for it. A line `image not found:` means fix the path.
+   - **no illustration**: keep the paragraph.
+   - **Approved feature** (accepted, published or ready-for-dev): draw the picture, never edit the
+     feature. `embed_diagram.py` refuses (exit 3); report "picture drawn at <path>; embedding changes
+     the hash, so it goes through a change request".
+   The picture restates the criteria and rules and adds none: a fact only the drawing shows is
+   a defect.
+8. Unknowns become Q records (limits and command: `_shared/references/stop-and-ask.md`). A blocking
+   question found before drafting sends the feature back to Discover. A draft may hold up to
+   three `[NEEDS CLARIFICATION: Q-NNN]` markers, only for non-blocking unknowns found while
+   writing, each linked to a real Q. Review accepts none (`references/clarity-gate.md`). If
+   more uncertainty remains, narrow scope or go back to Discover.
+   Never bury questions in invented "None" values. Unanswered questions stay open; no default
+   is written as a rule. Hold dependent work and continue independent items. List unresolved
+   Q references in Open questions, non-blocking ones included. Answer every business question
+   (blocking or not) before review. Only a question the build team must settle is
+   recorded with `--stage dev` and left for them. Answer with `record.py q answer`. It
+   needs `--amend` or `--no-change` per affected feature and writes the decision back into the
+   draft feature (`_shared/references/stop-and-ask.md`).
+9. Build and QA readiness (DoR) is written to `review/FEAT-NNN/dor.md` when the feature is
+   accepted. It is not a section of the feature. Recompute front matter `draft_hash` after
+   every body edit with `scripts/spec_hash.py --scope-root --stamp FEAT-NNN` (`--check`
+   verifies instead). Front matter is outside the hash, and so is a leftover Identity section.
+10. Review prep: read _shared/references/dor.md and run
+    `_shared/scripts/ps_lint.py --root <project> --gate review` (exit 20 = blocking findings); fix
+    and rerun. After any embed or picture change repeat this step (lint). embed_diagram.py already restamps the hash, so `spec_hash.py --check` confirms it.
+    A proposed amendment blocks the gate until it is applied or rejected
+    (`record.py amend apply`). L-064 and L-065 are warnings and do not block submission. Stay
+    draft while blocking Qs or error findings remain. Do not set in-review by editing the
+    status: the hand-off applies `submit-review`
+    through `../ps-start/scripts/transition.py` (the agent passes the token itself under
+    `flow: auto`). It refuses while a business (`stage: spec`) Q is unanswered, blocking or not. Never set
+    ready-to-publish (shown as accepted) by hand: `scripts/review.py accept` sets it. No script
+    writes ready-for-dev and nobody writes it by hand. It is only read when a feature already
+    carries it (`_shared/references/status-map.md`).
+11. Tasks (per feature, after every feature of the group is accepted): write the
+    `## Tasks` section at the end of `features/<group>/FEAT-NNN.md`; format in `references/task-format.md`. Every new
+    task carries `Status: not-started`. Later statuses come from the tracker status sync
+    (ps-ship), never from an edit of the feature's status.
+12. Accepted or published feature: change it only through `record.py change` (rule:
+    `_shared/references/chain.md`, Changes). `scripts/cr.py check` keeps a CR current. A CR is
+    not a proposed AMD: an AMD blocks review until applied or rejected
+    (`_shared/references/capabilities/records.md`). A published edit waits for its current CR.
+
+## Several features
+
+Two or more accepted, reserved features of one scope with no feature yet (or several named
+drafts) are written as one run, in parallel when the host can (`parallel` setting). Under
+`flow: auto` there is no entry question; under `guided` one yes covers the batch
+(`references/parallel-spec.md`, Lead). Follow references/parallel-spec.md and
+_shared/references/parallel-writers.md: `_shared/scripts/batch.py` claims the items. A worker
+writes only its own `features/<group>/FEAT-NNN.md` and `diagrams/FEAT-NNN.*` files. Each item is settled (write
+guard, data refresh, shown in the console) as soon as it returns. Questions, trace and lint
+are saved once after the run. One feature or a change to an accepted feature stays outside a
+run; a host without sub-agents runs the same loop one item at a time.
+
+## Consumer check
+
+Read the feature as the delivery team would, edge cases included (`debate.md`, delivery and quality); at light depth the DoR
+(`_shared/references/dor.md`) is the check. Any "no" means revise or open a Q.
+
+## Stop and ask
+
+Questions follow `_shared/references/stop-and-ask.md`. Stop a change to an accepted feature that does not go through `record.py change`, and any
+write with ambiguous scope.
+Defaults never resolve conflicting policy or approvals.
+
+## Gotchas
+
+- Parallel workers never touch records, registry, RTM or siblings; the lead does, after the guard passes.
+- The files win for published feature text; an edit made in the tracker is drift: report it,
+  never pull it back.
+- Withdrawn AC numbers stay reserved even when their text no longer ships.
+- A performance number without load and a measurement method is not a usable NFR.
+- Empty Open questions does not imply PO sign-off; evidence must exist.

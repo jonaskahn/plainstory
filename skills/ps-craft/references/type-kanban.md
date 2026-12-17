@@ -1,0 +1,95 @@
+# kanban
+
+## Best for
+
+A snapshot of work and WIP limits.
+
+## Not this type
+
+Use feature-map for release outcomes.
+
+## Layout and meaning
+
+Cards are grouped by explicit column, with text states and count/limit headers. No arrows.
+Meaning comes from labels, shape, relationships and source IDs, not decoration.
+Compare the complete source values below the figure before hand-off.
+
+## Complexity budget
+
+At most 12 items, fourteen connections where applicable, two focal source-linked cards.
+Split by business boundary rather than shrink labels. The paragraph gate still
+refuses fewer than five items and one actor; never invent an actor to bypass it.
+
+## JSON additions
+
+Common contract: references/style.md. The input below is illustrative and shows every
+required field. Source order is kept unless a calendar or parent relation sets position.
+Resolve omitted observations; never replace them with policy. Unknown fields are rejected.
+
+```json
+{
+  "type": "kanban",
+  "title": "Refund example \u00b7 kanban",
+  "actors": [
+    "Customer",
+    "Reviewer"
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Request",
+      "spec_ids": [
+        "BR-001"
+      ],
+      "column": "Queue",
+      "state": "queued",
+      "owner": "Reviewer"
+    },
+    {
+      "id": "n2",
+      "label": "Policy",
+      "spec_ids": [],
+      "column": "Review",
+      "state": "doing",
+      "owner": "Reviewer"
+    },
+    {
+      "id": "n3",
+      "label": "Decision",
+      "spec_ids": [],
+      "column": "Done",
+      "state": "done",
+      "owner": "Reviewer"
+    },
+    {
+      "id": "n4",
+      "label": "Settlement",
+      "spec_ids": [],
+      "column": "Queue",
+      "state": "blocked",
+      "owner": "Reviewer"
+    },
+    {
+      "id": "n5",
+      "label": "Notice",
+      "spec_ids": [],
+      "column": "Review",
+      "state": "waiting",
+      "owner": "Reviewer"
+    }
+  ],
+  "edges": [],
+  "columns": [
+    "Queue",
+    "Review",
+    "Done"
+  ],
+  "limits": {
+    "Review": 1
+  }
+}
+```
+
+## Output
+
+Shell: `assets/kanban.html`. Run and checks: `style.md`.

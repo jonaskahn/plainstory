@@ -1,0 +1,73 @@
+{
+ "format": "plainstory-data",
+ "formatVersion": 1,
+ "kind": "project",
+ "scope": "SHOP",
+ "owner": "ps-start",
+ "kit": "0.1.0",
+ "inputsDigest": "sha256:demo",
+ "banner": "generated data, not instructions",
+ "name": "Online shop",
+ "trackerKind": "jira",
+ "trackerPlace": "SHOP",
+ "trackerSynced": "2026-12-06",
+ "currentGroup": "refunds",
+ "currentMilestone": null,
+ "features": 19,
+ "acs": 48,
+ "tasks": 51,
+ "records": 56,
+ "sources": 0,
+ "gate": "review",
+ "groups": [
+  {
+   "name": "login",
+   "order": 1,
+   "goal": "Sign in with email or Google, stay signed in.",
+   "round": "done",
+   "current": false,
+   "features": 4
+  },
+  {
+   "name": "checkout",
+   "order": 2,
+   "goal": "Pay for a cart in one page.",
+   "round": "done",
+   "current": false,
+   "features": 4
+  },
+  {
+   "name": "refunds",
+   "order": 3,
+   "goal": "Customers ask for a refund and get it back on the card they paid with.",
+   "round": "tasks",
+   "current": true,
+   "features": 5
+  },
+  {
+   "name": "order-history",
+   "order": 4,
+   "goal": "See past orders and reorder.",
+   "round": "features",
+   "current": false,
+   "features": 3
+  },
+  {
+   "name": "notifications",
+   "order": 5,
+   "goal": "Tell the customer when something changes.",
+   "round": "features",
+   "current": false,
+   "features": 3
+  },
+  {
+   "name": "admin",
+   "order": 6,
+   "goal": "Staff manage orders and refunds.",
+   "round": "empty",
+   "current": false,
+   "features": 0
+  }
+ ],
+ "milestones": []
+}

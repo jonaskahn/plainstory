@@ -1,0 +1,107 @@
+# architecture
+
+## Best for
+
+Components and explicit zones.
+
+## Not this type
+
+Use deployment for host placement.
+
+## Layout and meaning
+
+Components sit in zone columns and flow top to bottom; every connector carries its relation as a masked label.
+Meaning comes from labels, shape, relationships and source IDs, not decoration.
+Compare the complete source values below the figure before hand-off.
+
+## Complexity budget
+
+At most 9 items, fourteen connections where applicable, two focal source-linked cards.
+Split by business boundary rather than shrink labels. The paragraph gate still
+refuses fewer than five items and one actor; never invent an actor to bypass it.
+
+## JSON additions
+
+Common contract: references/style.md. The input below is illustrative and shows every
+required field. Source order is kept unless a calendar or parent relation sets position.
+Resolve omitted observations; never replace them with policy. Unknown fields are rejected.
+
+```json
+{
+  "type": "architecture",
+  "title": "Refund example \u00b7 architecture",
+  "actors": [
+    "Customer",
+    "Reviewer"
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "label": "Request",
+      "spec_ids": [
+        "BR-001"
+      ],
+      "zone": "Service",
+      "kind": "component"
+    },
+    {
+      "id": "n2",
+      "label": "Policy",
+      "spec_ids": [],
+      "zone": "Operations",
+      "kind": "component"
+    },
+    {
+      "id": "n3",
+      "label": "Decision",
+      "spec_ids": [],
+      "zone": "Service",
+      "kind": "component"
+    },
+    {
+      "id": "n4",
+      "label": "Settlement",
+      "spec_ids": [],
+      "zone": "Operations",
+      "kind": "component"
+    },
+    {
+      "id": "n5",
+      "label": "Notice",
+      "spec_ids": [],
+      "zone": "Service",
+      "kind": "component"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n1",
+      "to": "n2",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n2",
+      "to": "n3",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n3",
+      "to": "n4",
+      "label": "supplies evidence"
+    },
+    {
+      "from": "n4",
+      "to": "n5",
+      "label": "supplies evidence"
+    }
+  ],
+  "zones": [
+    "Service",
+    "Operations"
+  ]
+}
+```
+
+## Output
+
+Shell: `assets/architecture.html`. Run and checks: `style.md`.

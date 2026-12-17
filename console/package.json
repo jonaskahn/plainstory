@@ -1,0 +1,30 @@
+{
+  "name": "plainstory-console",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Read-only dashboard for a Plainstory workspace. Built and served by the ps-view skill.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "gen:contract": "python3 ../workshop/tools/gen_console_contract.py",
+    "predev": "node -e \"const fs=require('fs'),cp=require('child_process');if(fs.existsSync('../workshop/tools/gen_console_contract.py'))cp.execSync('python3 ../workshop/tools/gen_console_contract.py',{stdio:'inherit'})\"",
+    "dev": "vite",
+    "dev:golden": "DATA_DIR=../workshop/fixtures/console-golden/trace/data vite",
+    "dev:demo": "DATA_DIR=../workshop/fixtures/console-demo/data vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@tsconfig/svelte": "^5.0.8",
+    "@types/node": "^24.0.0",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

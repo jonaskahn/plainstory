@@ -1,0 +1,20 @@
+[project]
+name = "plainstory"
+version = "0.1.0"
+description = "A kit for business analysts: turn raw material (notes, docs, tickets) into clear features, tasks, decisions and diagrams, kept in plain Markdown in your project, with optional push to Jira, GitHub or GitLab and status pulled back on request."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kitlib", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Skill scripts locate the shared library before importing it.
+"skills/**/scripts/*.py" = ["E402"]
