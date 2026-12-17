@@ -88,6 +88,24 @@
     if (e.key === 'Escape' && t && !app.paletteOpen) preview.close();
   }
 
+  // A floating preview closes when the person clicks outside it, as a dialog does. A docked one
+  // stays: it was put beside the page on purpose. A drag (moving a map) is not a click, and a click
+  // that opens another file swaps the preview instead of closing it.
+  let pressed: { x: number; y: number; key: string } | null = null;
+  const sameTarget = () => (t ? `${t.key ?? ''}|${t.scope ?? ''}/${t.path ?? ''}` : '');
+  function press(e: PointerEvent) {
+    const el = e.target as Element | null;
+    const inside = !!el?.closest('.preview, .peek, .scrim, .modal');
+    pressed = t && !app.prefs.previewPinned && !inside ? { x: e.clientX, y: e.clientY, key: sameTarget() } : null;
+  }
+  function release(e: MouseEvent) {
+    const was = pressed;
+    pressed = null;
+    if (!was || !t || app.prefs.previewPinned) return;
+    if (Math.hypot(e.clientX - was.x, e.clientY - was.y) > 6) return;
+    if (sameTarget() === was.key) preview.close();
+  }
+
   function grip(e: PointerEvent) {
     const handle = e.currentTarget as HTMLElement;
     handle.setPointerCapture(e.pointerId);
@@ -115,7 +133,7 @@
   }
 </script>
 
-<svelte:window onkeydown={key} />
+<svelte:window onkeydown={key} onpointerdowncapture={press} onclick={release} />
 
 {#if t}
   <aside class="preview" aria-label="Preview" transition:slideIn>
