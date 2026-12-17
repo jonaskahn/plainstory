@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- `ps-craft` review: personas (`persona:<role>`, at most two) walk every criterion as one of the
+  People of the agreed idea brief, in their real usage context (device, place, how often, what
+  they do today instead). `debate.py lenses` lists the People as hints; a persona the brief does
+  not name is refused. Personas do not use up the three lenses, which are now enforced.
+- `ps-craft` review: a rebutted blocker or major gets its reviewer's one reply, `withdrawn` or
+  `holds`, in a new Reply column; `debate.py rebuttals` lists what waits for a reply, and the pack
+  shows the author's and the reviewer's side of every rebuttal that holds. Older records still
+  read as before.
+- `ps-craft` review at `depth: light`: one critic reviewer instead of none, so no feature reaches
+  the owner's accept unread; `review.py accept` refuses without it unless a skip reason is
+  recorded.
+
 ## 0.1.0
 
 - `ps-start` finds or creates the project folder and routes to the next step; milestones are
