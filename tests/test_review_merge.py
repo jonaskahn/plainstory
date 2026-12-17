@@ -227,6 +227,98 @@ class Lenses(unittest.TestCase):
             debate.brief(self.base, "FEAT-001", ["money", "privacy", "data", "security"])
 
 
+IDEA = """---
+id: IDEA-ward
+type: idea
+---
+
+## Purpose card
+
+Nurses hand over the ward faster.
+
+## People
+
+- Ward nurse — reads the list on a shared tablet at shift handover, gloves on, every shift.
+- **Charge nurse**: assigns beds from the desk PC, twice a day.
+- The patient's family, who phone the ward for news.
+- <Who decides>
+
+## Today
+
+Paper list on a clipboard, copied by hand.
+"""
+
+
+class Personas(unittest.TestCase):
+    """A persona walks the criteria as one of the People of the agreed idea brief."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.feature_doc = self.base / "features/general/FEAT-001.md"
+        self.feature_doc.parent.mkdir(parents=True)
+        self.feature_doc.write_text(
+            "---\nid: FEAT-001\ntype: feature\nstatus: in-review\nidea: IDEA-ward\n---\n\n"
+            "## Goal\n\nAs a nurse, I want the ward list.\n"
+        )
+        ideas = self.base / "analysis/ideas"
+        ideas.mkdir(parents=True)
+        (ideas / "IDEA-ward.md").write_text(IDEA)
+
+    def test_people_lines_become_persona_hints(self):
+        found = debate.lenses(self.base, "FEAT-001")
+        names = [p["persona"] for p in found["people"]]
+        self.assertEqual(
+            names, ["persona:ward-nurse", "persona:charge-nurse", "persona:patient-s-family"]
+        )
+        self.assertTrue(found["people"][0]["line"].startswith("analysis/ideas/IDEA-ward.md:"))
+        self.assertIn("persona:<role>", found["available"])
+        self.assertEqual(found["max_personas"], debate.MAX_PERSONAS)
+
+    def test_a_persona_brief_carries_the_usage_context_and_the_idea_brief(self):
+        text = debate.brief(self.base, "FEAT-001", ["persona:ward-nurse"]).read_text()
+        self.assertIn("## Personas from the idea brief", text)
+        self.assertIn("shared tablet at shift handover", text)
+        self.assertIn("- analysis/ideas/IDEA-ward.md", text)
+        self.assertIn("## Reply to a rebuttal (once)", text)
+
+    def test_a_persona_matches_a_people_line_by_its_words(self):
+        text = debate.brief(self.base, "FEAT-001", ["persona:family"]).read_text()
+        self.assertIn("who phone the ward", text)
+
+    def test_a_persona_the_brief_does_not_name_is_refused(self):
+        with self.assertRaisesRegex(ValueError, "not in the idea brief's People"):
+            debate.brief(self.base, "FEAT-001", ["persona:pharmacist"])
+        with self.assertRaisesRegex(ValueError, "not in the idea brief's People"):
+            debate.start(self.base, "FEAT-001", "subagent", ["persona:pharmacist"])
+
+    def test_no_idea_brief_means_no_persona(self):
+        (self.base / "analysis/ideas/IDEA-ward.md").unlink()
+        with self.assertRaisesRegex(ValueError, "People of the agreed idea brief"):
+            debate.brief(self.base, "FEAT-001", ["persona:ward-nurse"])
+
+    def test_personas_have_their_own_cap_and_leave_the_lenses_free(self):
+        chosen = ["money", "privacy", "data", "persona:ward-nurse", "persona:charge-nurse"]
+        record = debate.start(self.base, "FEAT-001", "subagent", chosen)
+        self.assertEqual(frontmatter.parse(record.read_text()).fm["lenses"], chosen)
+        with self.assertRaisesRegex(ValueError, "at most 2 personas"):
+            debate.check_lenses([*chosen, "persona:family"])
+
+    def test_a_persona_finding_is_checked_like_any_other(self):
+        record = debate.start(self.base, "FEAT-001", "subagent", ["persona:ward-nurse"])
+        rule = "| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        row = (
+            "| 1 | persona:ward-nurse | major | Gloves on: no typing at handover | L9 "
+            "| accepted | AC-001-3 adds tap-only confirm | |\n"
+        )
+        record.write_text(record.read_text().replace(rule, rule + row))
+        self.feature_doc.write_text(self.feature_doc.read_text() + "\nAC-001-3\n")
+        debate.seal(self.base, "FEAT-001")
+        result = debate.check(self.base, "FEAT-001")
+        self.assertTrue(result["finalizable"], result)
+
+
 class FormalReviewGate(unittest.TestCase):
     def test_verify_is_read_only_and_promote_requires_debate(self):
         with tempfile.TemporaryDirectory() as tmp:

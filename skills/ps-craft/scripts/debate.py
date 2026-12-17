@@ -17,7 +17,9 @@ Two roles review every feature: delivery, quality. One round: reviewers raise fi
 author answers, each reviewer replies once to a rebutted blocker or major (withdrawn or
 holds), then seal. A lens is one more reviewer this feature needs (critic, security,
 privacy, money, compliance, data, experience, operations, performance, integration, or
-`domain:<field>`). The agent picks lenses from the idea and the feature, never from a fixed
+`domain:<field>`; at most three). A persona (`persona:<role>`, at most two) is a reviewer who
+walks the criteria as one of the People named in the agreed idea brief, in their real usage
+context. The agent picks lenses and personas from the idea and the feature, never from a fixed
 list per project kind.
     debate.py seal  --feat FEAT-NNN    after fixes: bind the record to the current hash
     debate.py check --feat FEAT-NNN    validate the record; finalizable or not, open disputes
@@ -49,7 +51,13 @@ from kitlib import frontmatter, fsio, hashing, live, markdown, paths, workspace 
 # Two lenses every review reads the feature through, from the BA's side of delivery.
 ROLES = ("delivery", "quality")
 MAX_LENSES = 3
+# Personas ask a different question from the viewpoint lenses (does it fit how this person
+# really works?), so they have their own cap and do not use up a lens.
+MAX_PERSONAS = 2
 DOMAIN_LENS = re.compile(r"^domain:[a-z][a-z0-9-]{1,30}$")
+PERSONA_LENS = re.compile(r"^persona:[a-z][a-z0-9-]{1,40}$")
+# Words that open a People line without naming who it is.
+_ARTICLES = ("a", "an", "the", "our", "each", "every")
 # A lens: what its reviewer asks, and the words that show a feature touches it. The words only
 # find evidence in English text; the agent adds a lens they miss and says why.
 LENSES: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -344,25 +352,45 @@ def pack(base: Path, feat: str) -> Path:
     return p["pack"]
 
 
+def is_persona(name: str) -> bool:
+    return name.startswith("persona:")
+
+
 def check_lenses(names: list[str] | None) -> list[str]:
     """Lens names as given, validated and without repeats."""
     found: list[str] = []
     for raw in names or []:
         name = raw.strip().lower()
-        if name not in LENSES and not DOMAIN_LENS.match(name):
+        if name not in LENSES and not DOMAIN_LENS.match(name) and not PERSONA_LENS.match(name):
             raise ValueError(
-                f"unknown lens '{raw}': choose from {', '.join(LENSES)} or write domain:<field>"
+                f"unknown lens '{raw}': choose from {', '.join(LENSES)}, or write "
+                "domain:<field> or persona:<role from the idea brief's People>"
             )
         if name not in found:
             found.append(name)
-    if len(found) > MAX_LENSES:
+    personas = [n for n in found if is_persona(n)]
+    if len(found) - len(personas) > MAX_LENSES:
         raise ValueError(f"at most {MAX_LENSES} lenses; keep the ones this feature needs most")
+    if len(personas) > MAX_PERSONAS:
+        raise ValueError(
+            f"at most {MAX_PERSONAS} personas; keep the people whose day the feature changes most"
+        )
     return found
 
 
-def lens_brief(name: str) -> str:
+def lens_brief(name: str, person: str = "") -> str:
     if name in LENSES:
         return LENSES[name][0]
+    if is_persona(name):
+        role = name.split(":", 1)[1].replace("-", " ")
+        said = f' The idea brief says: "{person}".' if person else ""
+        return (
+            f"Act as the {role} from the idea brief's People.{said} Use its People and Today "
+            "sections for how they really work: the device and place, how often, under what "
+            "pressure, what they do today instead. Walk every AC as that person, start to end. "
+            "List steps they could not do, would skip or work around, words they would not "
+            "understand, and cases from their day the criteria leave out."
+        )
     field = name.split(":", 1)[1].replace("-", " ")
     return (
         f"Act as an expert in {field}. Judge the feature against how that field really works: "
@@ -374,6 +402,85 @@ def _idea_file(base: Path, fm: dict) -> Path | None:
     idea = str(fm.get("idea") or "").split(":")[-1]
     path = base / "analysis" / "ideas" / f"{idea}.md"
     return path if idea and path.is_file() else None
+
+
+def _persona_slug(text: str) -> str | None:
+    """A short role name from a People line ("Ward nurse — on a shared tablet" → ward-nurse)."""
+    label = re.split(r":| — | – | - |\(|,|;|\.(?:\s|$)", text, maxsplit=1)[0]
+    words = re.findall(r"[a-z0-9]+", label.lower())
+    while words and words[0] in _ARTICLES:
+        words = words[1:]
+    return "-".join(words) if 1 <= len(words) <= 4 else None
+
+
+def people(base: Path, fm: dict) -> list[dict]:
+    """The People of the idea brief this feature was shaped from, one entry per line that
+    names someone, each with a suggested persona name when its label is short enough."""
+    idea = _idea_file(base, fm)
+    if idea is None:
+        return []
+    parsed = frontmatter.parse(idea.read_text(encoding="utf-8"))
+    sec = markdown.sections(parsed.body, 2, parsed.body_line).get("People")
+    rel = idea.relative_to(base).as_posix()
+    out = []
+    for number, line in sec.lines if sec else []:
+        text = line.strip()
+        if not text or text.startswith(("#", "<", "|---", "| ---", "<!--")):
+            continue
+        if text.startswith("|"):
+            cells = [c.strip() for c in text.strip("|").split("|")]
+            if not cells or cells[0].lower() in ("who", "person", "people", "role"):
+                continue
+            text = " — ".join(c for c in cells if c)
+        text = re.sub(r"^(?:[-*+]|\d+[.)])\s+", "", text).replace("**", "").replace("`", "")
+        if not text or text.startswith("<"):
+            # An empty bullet or a template placeholder names nobody yet.
+            continue
+        slug = _persona_slug(text)
+        out.append(
+            {
+                "persona": f"persona:{slug}" if slug else None,
+                "line": f"{rel}:{number}",
+                "text": text[:160],
+            }
+        )
+    return out
+
+
+def _person_for(found: list[dict], name: str) -> dict | None:
+    """The People line a persona stands for: every word of its role starts a word there."""
+    words = name.split(":", 1)[1].split("-")
+    for entry in found:
+        if entry["persona"] == name:
+            return entry
+    for entry in found:
+        low = entry["text"].lower()
+        if all(re.search(rf"(?<![a-z0-9]){re.escape(w)}", low) for w in words):
+            return entry
+    return None
+
+
+def personas_for(base: Path, fm: dict, chosen: list[str]) -> dict[str, dict]:
+    """Each chosen persona with its People line; refuse one the idea brief does not name."""
+    wanted = [n for n in chosen if is_persona(n)]
+    if not wanted:
+        return {}
+    found = people(base, fm)
+    if not found:
+        raise ValueError(
+            "a persona comes from the People of the agreed idea brief, and this feature has "
+            "none to read (no `idea:` in its front matter, or the brief has no People)"
+        )
+    out = {}
+    for name in wanted:
+        entry = _person_for(found, name)
+        if entry is None:
+            listed = ", ".join(e["persona"] for e in found if e["persona"]) or "see People"
+            raise ValueError(
+                f"{name} is not in the idea brief's People; name someone it lists ({listed})"
+            )
+        out[name] = entry
+    return out
 
 
 def lenses(base: Path, feat: str) -> dict:
@@ -405,17 +512,22 @@ def lenses(base: Path, feat: str) -> dict:
         {"lens": name, "lines": len(hits[name]), "evidence": hits[name][:3]}
         for name in ranked[:MAX_LENSES]
     ]
+    found_people = people(base, parsed.fm or {})
     return {
         "feature": feat,
         "core": list(ROLES),
         "suggested": suggested,
         "also_seen": [{"lens": n, "lines": len(hits[n])} for n in ranked[MAX_LENSES:]],
-        "available": [*LENSES, "domain:<field>"],
+        "people": found_people,
+        "available": [*LENSES, "domain:<field>", "persona:<role>"],
         "max": MAX_LENSES,
+        "max_personas": MAX_PERSONAS,
         "note": (
             "Advice from the feature's own words. Add a lens the idea needs and the words "
             "missed (another language, a special field: domain:<field>), drop one that does "
-            "not matter here, and say why. No evidence and no need means no lens."
+            "not matter here, and say why. No evidence and no need means no lens. A persona "
+            "walks the criteria as one of the People above: pick the one or two whose day "
+            "this feature changes most."
         ),
     }
 
@@ -425,6 +537,7 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
     p = _paths(base, feat)
     feature_doc = p["feature"].read_text(encoding="utf-8")
     fm = frontmatter.parse(feature_doc).fm or {}
+    who = personas_for(base, fm, chosen)
     srcs = sorted(set(re.findall(r"SRC-\d{4}", feature_doc)))
     files = [p["feature"].relative_to(base).as_posix()]
     for s in srcs:
@@ -433,6 +546,11 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
         t = str(fm["changes"]).split(":")[-1]
         files.append(paths.feature_doc(base, t).relative_to(base).as_posix())
     files += _analyses(base, feat, fm)
+    idea = _idea_file(base, fm)
+    if who and idea is not None:
+        # A persona needs the brief's People and Today to know how its person really works.
+        files.append(idea.relative_to(base).as_posix())
+    picked = [n for n in chosen if not is_persona(n)]
     lines = [
         f"# Reviewer brief — {feat}",
         "",
@@ -447,8 +565,17 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
         *(f"- {r}: {t}" for r, t in ROLE_BRIEF.items()),
         *(
             ["", "## Lenses for this feature (one more reviewer each)"]
-            + [f"- {name}: {lens_brief(name)}" for name in chosen]
-            if chosen
+            + [f"- {name}: {lens_brief(name)}" for name in picked]
+            if picked
+            else []
+        ),
+        *(
+            ["", "## Personas from the idea brief (one more reviewer each)"]
+            + [
+                f"- {name}: {lens_brief(name, entry['text'])} ({entry['line']})"
+                for name, entry in who.items()
+            ]
+            if who
             else []
         ),
         "",
@@ -471,6 +598,7 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
 def start(base: Path, feat: str, independence: str, chosen: list[str] | None = None) -> Path:
     chosen = check_lenses(chosen)
     p = _paths(base, feat)
+    personas_for(base, frontmatter.parse(p["feature"].read_text(encoding="utf-8")).fm or {}, chosen)
     digest = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
     if p["debate"].is_file():
         old = p["debate"].read_text(encoding="utf-8")
@@ -665,7 +793,10 @@ def main(argv=None):
         "--lens",
         action="append",
         default=[],
-        help="an extra reviewer for this feature (brief, start); repeat for more",
+        help=(
+            "an extra reviewer for this feature (brief, start): a lens, domain:<field> or "
+            "persona:<role from the idea brief's People>; repeat for more"
+        ),
     )
     parser.add_argument("--feat", required=True)
     parser.add_argument("--cwd", default=".")

@@ -48,6 +48,25 @@ passwords gets `security`; a billing product's "rename a label" feature gets non
 
 No need means no lens: the two roles are the review.
 
+## Personas: the people who will use it
+A persona is a reviewer who walks every AC as one of the People named in the agreed idea
+brief, in their real usage context: the device and place, how often, under what pressure, and
+what they do today instead (the brief's Today). The roles and lenses read the text; a persona
+asks whether the feature fits a real day. "Gloves on at shift handover" finds a missing
+tap-only path no reader of the text would.
+
+1. `debate.py lenses` lists the brief's People, one entry per line that names someone, with a
+   suggested name (`persona:ward-nurse`) and the line it came from.
+2. Pick the one or two whose day this feature changes most, and say why in one line: the
+   person who does the main step, and the one who pays when it goes wrong. A feature nobody
+   touches by hand (a nightly export) may need none.
+3. Pass each as `--lens persona:<role>` to `brief` and `start`. The role must match someone in
+   People (every word of it starts a word on that line); a persona the brief does not name
+   is refused, so no reviewer is invented. The brief adds the idea brief to the files to read.
+
+At most two personas. They do not use up the three lenses: a lens asks about a viewpoint
+(money, privacy), a persona about a person. Findings carry `persona:<role>` in the Role column.
+
 A finding that needs a technical decision rather than a feature edit (a cache, a timeout, a
 migration path, a load the design cannot carry) is not fixed in the feature: explain it to the
 owner in plain words with the approach you suggest, then record their choice as a DEC, or as an
