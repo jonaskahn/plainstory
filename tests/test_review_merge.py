@@ -178,6 +178,11 @@ class Lenses(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown lens"):
             debate.brief(self.base, "FEAT-001", ["astrology"])
 
+    def test_lenses_are_capped_at_three(self):
+        self.write("## Goal\n\nx\n")
+        with self.assertRaisesRegex(ValueError, "at most 3 lenses"):
+            debate.brief(self.base, "FEAT-001", ["money", "privacy", "data", "security"])
+
 
 class FormalReviewGate(unittest.TestCase):
     def test_verify_is_read_only_and_promote_requires_debate(self):

@@ -344,6 +344,8 @@ def check_lenses(names: list[str] | None) -> list[str]:
             )
         if name not in found:
             found.append(name)
+    if len(found) > MAX_LENSES:
+        raise ValueError(f"at most {MAX_LENSES} lenses; keep the ones this feature needs most")
     return found
 
 

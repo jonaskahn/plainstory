@@ -30,7 +30,7 @@ passwords gets `security`; a billing product's "rename a label" feature gets non
    Say each choice and its reason in one line; the owner may change it.
 3. `scripts/debate.py brief --feat FEAT-NNN --lens <name> ...` and `start` with the same
    `--lens` flags. Each lens is one more independent reviewer, briefed like the roles.
-   Findings carry the lens name in the Role column.
+   Findings carry the lens name in the Role column. More than three lenses is refused.
 
 | Lens | Asks |
 | --- | --- |
