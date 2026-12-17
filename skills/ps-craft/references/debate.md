@@ -67,17 +67,35 @@ minor: clarity only. At most 8 findings per role, most severe first, each with e
 | rebutted | evidence: AC/BR/NFR ID, SRC or CODE cite, or quoted line |
 | open | Q-NNN (saved with record.py) or `owner` |
 
+## Reviewer reply: a short debate, only where it matters
+Review stays the default: findings, answers, the pack. A debate opens only on a rebutted
+blocker or major, and it is one exchange. `debate.py rebuttals --feat FEAT-NNN` lists, per
+reviewer, the rebuttals waiting for a reply. Give each reviewer only its own rows, in the same
+independence as its first pass (the same subagent, or a fresh one with the brief and those
+rows; in chat, a separate pass). It writes one line in the Reply column:
+
+| Reply | Means |
+| --- | --- |
+| `withdrawn — <why>` | the author's evidence settles it; nothing goes to the owner |
+| `holds — <why, with evidence>` | it still stands; the owner gets both sides in the pack |
+
+No new findings in a reply and no second reply. A rebutted minor needs none. `check` fails
+while a rebutted blocker or major has no reply, or a reply that holds has no evidence. Records
+started before the Reply column existed still read: their rebuttals go to the owner as before.
+
 ## Round
 One round, in this order:
 1. Reviewers raise findings.
 2. The author answers each one. Fixes edit the draft.
-3. Run `debate.py seal`.
+3. Each reviewer replies once to its rebutted blockers and majors (`debate.py rebuttals`).
+4. Run `debate.py seal`.
 
-No second reviewer pass. Every rebutted major or blocker goes to the owner in the pack. Run a
-second pass only when the owner asks; reviewers then mark each rebuttal `withdrawn` or keep it.
+No second reviewer pass. Every rebuttal that holds goes to the owner in the pack, with the
+author's evidence and the reviewer's reply side by side; the owner decides.
 
 ## Finalizable
-`debate.py check` passes when every row is valid, accepted fixes are sealed to the current hash,
-the draft did not change after review, and no blocker is open. Held majors and open items do
+`debate.py check` passes when every row is valid, every rebutted blocker or major has its
+reviewer's reply, accepted fixes are sealed to the current hash, the draft did not change after
+review, and no blocker is open. Held majors and open items do
 not fail the check: the owner sees them and decides. Questions of open items still close before
 accept.

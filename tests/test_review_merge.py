@@ -58,21 +58,64 @@ class Debate(unittest.TestCase):
 
     def test_open_blocker_blocks_and_held_major_is_a_dispute(self):
         self.add(
-            "| F-1 | critic | blocker | y | AC-001-1 | open | Q-001 |\n"
-            "| F-2 | quality | major | z | AC-001-2 | rebutted | BR-001 says so · holds |\n"
+            "| F-1 | delivery | blocker | y | AC-001-1 | open | Q-001 | |\n"
+            "| F-2 | quality | major | z | AC-001-2 | rebutted | BR-001 says so "
+            "| holds — AC-001-2 still has no error case |\n"
         )
         r = debate.check(self.base, "FEAT-001")
         self.assertFalse(r["finalizable"])
         self.assertEqual(len(r["disputes"]), 2)
 
-    def test_one_round_sends_each_rebutted_major_to_the_owner(self):
+    def test_one_round_sends_each_held_rebuttal_to_the_owner_with_both_sides(self):
         self.add(
-            "| F-1 | delivery | major | z | AC-001-2 | rebutted | BR-001 says so |\n"
-            "| F-2 | quality | major | w | AC-001-1 | rebutted | BR-001 · withdrawn |\n"
+            "| F-1 | delivery | major | z | AC-001-2 | rebutted | BR-001 says so "
+            "| holds — BR-001 covers refunds, not AC-001-2 |\n"
+            "| F-2 | quality | major | w | AC-001-1 | rebutted | BR-001 covers it "
+            "| withdrawn — BR-001 settles it |\n"
         )
         r = debate.check(self.base, "FEAT-001")
         self.assertEqual([d.split(" ")[0] for d in r["disputes"]], ["F-1"])
+        self.assertIn("author: BR-001 says so", r["disputes"][0])
+        self.assertIn("reviewer: holds — BR-001 covers refunds", r["disputes"][0])
+        self.assertEqual(r["findings"], [])
         self.assertNotIn("Second round", debate.brief(self.base, "FEAT-001").read_text())
+
+    def test_a_rebutted_major_waits_for_the_reviewers_one_reply(self):
+        self.add(
+            "| F-1 | delivery | major | z | AC-001-2 | rebutted | BR-001 says so | |\n"
+            "| F-2 | quality | minor | w | AC-001-1 | rebutted | BR-001 says so | |\n"
+        )
+        r = debate.check(self.base, "FEAT-001")
+        self.assertFalse(r["finalizable"])
+        self.assertIn("has not answered the rebuttal", r["findings"][0])
+        self.assertEqual(len(r["findings"]), 1, "a rebutted minor needs no reply")
+        waiting = debate.rebuttals(self.base, "FEAT-001")
+        self.assertEqual(list(waiting), ["delivery"])
+        self.assertEqual(waiting["delivery"][0]["#"], "F-1")
+
+    def test_a_reply_says_withdrawn_or_holds_and_holds_needs_evidence(self):
+        self.add(
+            "| F-1 | delivery | blocker | z | AC-001-2 | rebutted | BR-001 says so | maybe |\n"
+            "| F-2 | quality | major | w | AC-001-1 | rebutted | BR-001 says so | holds |\n"
+        )
+        text = " ".join(debate.check(self.base, "FEAT-001")["findings"])
+        self.assertIn("F-1: Reply must start with withdrawn or holds", text)
+        self.assertIn("F-2: a reply that holds needs evidence", text)
+
+    def test_a_record_from_before_replies_still_reads(self):
+        rule = "| --- | --- | --- | --- | --- | --- | --- | --- |"
+        old = self.record.read_text()
+        old = old.replace(" Reply |", "").replace(rule, rule[: -len(" --- |")])
+        old = old.replace("core: [delivery, quality]\n", "")
+        self.record.write_text(
+            old.replace(
+                "| --- | --- | --- | --- | --- | --- | --- |\n",
+                "| --- | --- | --- | --- | --- | --- | --- |\n"
+                "| F-1 | delivery | major | z | AC-001-2 | rebutted | BR-001 says so |\n",
+            )
+        )
+        r = debate.check(self.base, "FEAT-001")
+        self.assertEqual((r["findings"], len(r["disputes"])), ([], 1))
 
     def test_evidence_and_response_required(self):
         self.add("| F-1 | critic | minor | vague | none | rebutted | no |\n")
