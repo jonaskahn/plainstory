@@ -17,6 +17,20 @@
   <a href="docs/install.md">Docs</a>
 </p>
 
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README_zh-CN.md">简体中文</a> ·
+  <a href="README_es.md">Español</a> ·
+  <a href="README_hi.md">हिन्दी</a> ·
+  <a href="README_pt-BR.md">Português (BR)</a> ·
+  <a href="README_ru.md">Русский</a> ·
+  <a href="README_ja.md">日本語</a> ·
+  <a href="README_de.md">Deutsch</a> ·
+  <a href="README_fr.md">Français</a> ·
+  <a href="README_ko.md">한국어</a> ·
+  <a href="README_vi.md">Tiếng Việt</a>
+</p>
+
 ---
 
 > **Plainstory is the cut-down version of [specwright](https://github.com/jonaskahn/specwright), focused on business analysis.**
