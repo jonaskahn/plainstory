@@ -169,7 +169,7 @@ DEFAULT_OUTPUT = "markdown"
 # each station and waits for the user to name the next one.
 SIGNOFF_MODES = ("optional", "required")
 FLOW_MODES = ("auto", "guided", "step")
-# depth: light skips the independent debate; full keeps every gate.
+# depth: light runs one critic reviewer before the accept; full runs the whole review.
 DEPTH_MODES = ("full", "light")
 # Who confirmed an agreement or an accept: the person, the agent on its own, or both together.
 CONFIRMERS = ("human", "agent", "both")

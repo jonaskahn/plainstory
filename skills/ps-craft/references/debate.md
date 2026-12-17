@@ -10,12 +10,17 @@ write it. Reviewers find problems; the author defends or fixes; disputes reach t
   ignoring your authoring reasoning. Record `independence: same-session`; the pack shows it.
 
 ## Roles
-Two roles review every feature:
+At `depth: full`, or under `signoff: required`, two roles review every feature:
 
 | Role | Asks |
 | --- | --- |
 | delivery | Where would the team have to guess to deliver it (data, states, errors, limits, today's system)? |
 | quality | Can anyone tell from the text alone what passes and what fails for each AC, edge cases included? |
+
+At `depth: light` with sign-off optional, one `critic` reviews instead: a lighter review, never
+none. `debate.py` reads the depth and briefs the critic on its own; lenses and personas are
+still allowed when the feature plainly needs them. The record keeps who the core reviewers
+were (`core:`), so a later change of depth does not change how an old record reads.
 
 ## Lenses: reviewers picked for this feature
 A lens is one more reviewer with a viewpoint this feature needs. Lenses come from what the
@@ -46,7 +51,7 @@ passwords gets `security`; a billing product's "rename a label" feature gets non
 | integration | What is sent and received, and what if the other side is slow or down? |
 | `domain:<field>` | Does the feature match how that field really works? |
 
-No need means no lens: the two roles are the review.
+No need means no lens: the core reviewers are the review.
 
 ## Personas: the people who will use it
 A persona is a reviewer who walks every AC as one of the People named in the agreed idea

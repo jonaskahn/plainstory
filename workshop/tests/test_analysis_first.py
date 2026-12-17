@@ -148,7 +148,7 @@ class LightDepthTests(WorkflowTestCase):
     signoff = "optional"
     approvers = ()
 
-    def test_light_depth_with_optional_signoff_needs_no_debate(self):
+    def test_light_depth_with_optional_signoff_runs_one_critic(self):
         review = _load(SKILLS / "ps-craft/scripts/review.py", "ps_review_light")
         self.assertFalse(review._light(self.base))
         workspace.set_governance(self.root, "REF", "depth", "light")

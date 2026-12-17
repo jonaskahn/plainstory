@@ -48,8 +48,9 @@ def _require_debate(args):
 
     Both finalize paths call this: the owner's plain accept and a formal-sign-off promotion.
     Only a recorded owner reason (`--skip-debate "<reason>"`) replaces the passing check.
-    A project at `depth: light` (and sign-off optional) needs no debate: the owner's accept of the
-    shown hash is the review. A debate that was run anyway must still pass.
+    A project at `depth: light` (and sign-off optional) still gets a review, a lighter one: one
+    critic reviewer instead of the delivery and quality roles (debate.py picks it from the
+    depth). No feature reaches the owner's accept unread by someone who did not write it.
 
     Returns the owner's skip note when it replaces the check, else None. The caller records it
     with `_record_skip` once nothing else can refuse, so a refused finalize writes nothing.
@@ -59,16 +60,17 @@ def _require_debate(args):
 
     feat = args.draft.name.split(".")[0]
     base = paths.base_of(args.draft)
-    if not (paths.review_dir(base, feat) / f"{feat}.debate.md").is_file() and _light(
-        base, getattr(args, "scope_id", None)
-    ):
-        return None
     result = debate.check(base, feat)
     if result["finalizable"]:
         return None
     if args.skip_debate:
         return f"Skipped by the owner before finalize: {args.skip_debate}"
     reasons = "; ".join(result["findings"][:3]) or "open blocker findings"
+    if (
+        _light(base, getattr(args, "scope_id", None))
+        and not (paths.review_dir(base, feat) / f"{feat}.debate.md").is_file()
+    ):
+        reasons = "light depth still runs one critic reviewer before the accept"
     raise review.ApprovalError(f"not finalizable: {reasons} (debate.py check --feat {feat})")
 
 
@@ -106,7 +108,7 @@ def _require_no_open_questions(args):
 
 
 def _light(base, scope: str | None = None) -> bool:
-    """True when the project runs light depth with optional sign-off (no debate needed)."""
+    """True when the project runs light depth with optional sign-off (one critic reviews)."""
     try:
         root = workspace.find_root(base)
         if root is None:

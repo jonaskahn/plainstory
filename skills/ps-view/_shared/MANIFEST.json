@@ -56,7 +56,7 @@
   "scripts/kitlib/review.py": "c5cf193516f9",
   "scripts/kitlib/rtm.py": "ab2c6557b64f",
   "scripts/kitlib/runtime.py": "2c63b0537be2",
-  "scripts/kitlib/schema.py": "f5f29861a348",
+  "scripts/kitlib/schema.py": "d68fe5e0fcc4",
   "scripts/kitlib/specrepo.py": "718f134428af",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
   "scripts/kitlib/tracker.py": "ceac598861c4",

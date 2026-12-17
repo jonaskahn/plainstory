@@ -319,6 +319,45 @@ class Personas(unittest.TestCase):
         self.assertTrue(result["finalizable"], result)
 
 
+class LightDepth(unittest.TestCase):
+    """At light depth one critic reviews: a lighter review, never none."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        doc = self.base / "features/general/FEAT-001.md"
+        doc.parent.mkdir(parents=True)
+        doc.write_text(FEATURE)
+
+    def test_the_critic_is_the_only_core_reviewer(self):
+        text = debate.brief(self.base, "FEAT-001", core=debate.LIGHT_ROLES).read_text()
+        self.assertIn("## Reviewer\n- critic:", text)
+        self.assertNotIn("- delivery:", text)
+        record = debate.start(self.base, "FEAT-001", "subagent", ["critic"], debate.LIGHT_ROLES)
+        fm = frontmatter.parse(record.read_text()).fm
+        self.assertEqual((fm["core"], fm["lenses"]), (["critic"], []))
+        rule = "| --- | --- | --- | --- | --- | --- | --- | --- |\n"
+        rows = (
+            "| 1 | critic | minor | vague | AC-001-1 | rebutted | BR-001 | |\n"
+            "| 2 | delivery | minor | x | AC-001-1 | rebutted | BR-001 | |\n"
+        )
+        record.write_text(record.read_text().replace(rule, rule + rows))
+        found = debate.check(self.base, "FEAT-001")["findings"]
+        self.assertEqual(len(found), 1)
+        self.assertIn("2: role must be critic", found[0])
+
+    def test_light_depth_comes_from_governance(self):
+        with patch.object(
+            debate.workspace, "governance", return_value={"depth": "light", "signoff": "optional"}
+        ):
+            self.assertEqual(debate.review_core(self.base, "REF"), debate.LIGHT_ROLES)
+        with patch.object(
+            debate.workspace, "governance", return_value={"depth": "light", "signoff": "required"}
+        ):
+            self.assertEqual(debate.review_core(self.base, "REF"), debate.ROLES)
+
+
 class FormalReviewGate(unittest.TestCase):
     def test_verify_is_read_only_and_promote_requires_debate(self):
         with tempfile.TemporaryDirectory() as tmp:

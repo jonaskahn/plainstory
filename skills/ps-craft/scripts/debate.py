@@ -13,12 +13,13 @@ reviewers, and a check of the debate record.
                                        rebutted blockers and majors still waiting for the
                                        reviewer's one reply, grouped by reviewer
 
-Two roles review every feature: delivery, quality. One round: reviewers raise findings, the
-author answers, each reviewer replies once to a rebutted blocker or major (withdrawn or
-holds), then seal. A lens is one more reviewer this feature needs (critic, security,
-privacy, money, compliance, data, experience, operations, performance, integration, or
-`domain:<field>`; at most three). A persona (`persona:<role>`, at most two) is a reviewer who
-walks the criteria as one of the People named in the agreed idea brief, in their real usage
+Two roles review every feature at full depth: delivery, quality. At light depth (sign-off
+optional) one critic reviews it instead, so no feature skips review. One round: reviewers raise
+findings, the author answers, each reviewer replies once to a rebutted blocker or major
+(withdrawn or holds), then seal. A lens is one more reviewer this feature needs (critic,
+security, privacy, money, compliance, data, experience, operations, performance, integration,
+or `domain:<field>`; at most three). A persona (`persona:<role>`, at most two) is a reviewer
+who walks the criteria as one of the People named in the agreed idea brief, in their real usage
 context. The agent picks lenses and personas from the idea and the feature, never from a fixed
 list per project kind.
     debate.py seal  --feat FEAT-NNN    after fixes: bind the record to the current hash
@@ -50,6 +51,8 @@ from kitlib import frontmatter, fsio, hashing, live, markdown, paths, workspace 
 
 # Two lenses every review reads the feature through, from the BA's side of delivery.
 ROLES = ("delivery", "quality")
+# At light depth (sign-off optional) one critic is the review: lighter, never skipped.
+LIGHT_ROLES = ("critic",)
 MAX_LENSES = 3
 # Personas ask a different question from the viewpoint lenses (does it fit how this person
 # really works?), so they have their own cap and do not use up a lens.
@@ -344,6 +347,7 @@ def pack(base: Path, feat: str) -> Path:
         lines.append(
             f"Findings: {c['total']} · fixed {c['accepted']} · rebutted {c['rebutted']} · "
             f"open {c['open']} · independence: {result['independence']}"
+            + (f" · reviewers: {', '.join(result['core'])}" if result.get("core") else "")
             + (f" · lenses: {', '.join(result['lenses'])}" if result.get("lenses") else "")
         )
         for d in result["disputes"]:
@@ -352,12 +356,20 @@ def pack(base: Path, feat: str) -> Path:
     return p["pack"]
 
 
+def review_core(root: Path, scope: str) -> tuple[str, ...]:
+    """The reviewers every feature of this project gets: one critic at light depth with
+    optional sign-off, the delivery and quality roles otherwise."""
+    gov = workspace.governance(root, scope)
+    light = gov.get("depth") == "light" and gov.get("signoff") == "optional"
+    return LIGHT_ROLES if light else ROLES
+
+
 def is_persona(name: str) -> bool:
     return name.startswith("persona:")
 
 
-def check_lenses(names: list[str] | None) -> list[str]:
-    """Lens names as given, validated and without repeats."""
+def check_lenses(names: list[str] | None, core: tuple[str, ...] = ROLES) -> list[str]:
+    """Lens names as given, validated, without repeats and without a core reviewer again."""
     found: list[str] = []
     for raw in names or []:
         name = raw.strip().lower()
@@ -366,7 +378,7 @@ def check_lenses(names: list[str] | None) -> list[str]:
                 f"unknown lens '{raw}': choose from {', '.join(LENSES)}, or write "
                 "domain:<field> or persona:<role from the idea brief's People>"
             )
-        if name not in found:
+        if name not in found and name not in core:
             found.append(name)
     personas = [n for n in found if is_persona(n)]
     if len(found) - len(personas) > MAX_LENSES:
@@ -483,7 +495,7 @@ def personas_for(base: Path, fm: dict, chosen: list[str]) -> dict[str, dict]:
     return out
 
 
-def lenses(base: Path, feat: str) -> dict:
+def lenses(base: Path, feat: str, core: tuple[str, ...] = ROLES) -> dict:
     """The lenses this feature's own text calls for, each with the lines that say so.
 
     Read from the feature and the idea brief it was shaped from: our analysis, not an imported
@@ -515,7 +527,7 @@ def lenses(base: Path, feat: str) -> dict:
     found_people = people(base, parsed.fm or {})
     return {
         "feature": feat,
-        "core": list(ROLES),
+        "core": list(core),
         "suggested": suggested,
         "also_seen": [{"lens": n, "lines": len(hits[n])} for n in ranked[MAX_LENSES:]],
         "people": found_people,
@@ -528,12 +540,20 @@ def lenses(base: Path, feat: str) -> dict:
             "not matter here, and say why. No evidence and no need means no lens. A persona "
             "walks the criteria as one of the People above: pick the one or two whose day "
             "this feature changes most."
+            + (
+                " At light depth the critic is the review: add a lens or persona only when "
+                "the feature plainly needs it."
+                if tuple(core) == LIGHT_ROLES
+                else ""
+            )
         ),
     }
 
 
-def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
-    chosen = check_lenses(chosen)
+def brief(
+    base: Path, feat: str, chosen: list[str] | None = None, core: tuple[str, ...] = ROLES
+) -> Path:
+    chosen = check_lenses(chosen, core)
     p = _paths(base, feat)
     feature_doc = p["feature"].read_text(encoding="utf-8")
     fm = frontmatter.parse(feature_doc).fm or {}
@@ -550,6 +570,7 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
     if who and idea is not None:
         # A persona needs the brief's People and Today to know how its person really works.
         files.append(idea.relative_to(base).as_posix())
+    roles = [f"- {r}: {ROLE_BRIEF[r] if r in ROLE_BRIEF else lens_brief(r)}" for r in core]
     picked = [n for n in chosen if not is_persona(n)]
     lines = [
         f"# Reviewer brief — {feat}",
@@ -561,8 +582,8 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
         "## Read only",
         *(f"- {f}" for f in files),
         "",
-        "## Roles (one reviewer per role)",
-        *(f"- {r}: {t}" for r, t in ROLE_BRIEF.items()),
+        "## Roles (one reviewer per role)" if len(core) > 1 else "## Reviewer",
+        *roles,
         *(
             ["", "## Lenses for this feature (one more reviewer each)"]
             + [f"- {name}: {lens_brief(name)}" for name in picked]
@@ -595,8 +616,14 @@ def brief(base: Path, feat: str, chosen: list[str] | None = None) -> Path:
     return p["brief"]
 
 
-def start(base: Path, feat: str, independence: str, chosen: list[str] | None = None) -> Path:
-    chosen = check_lenses(chosen)
+def start(
+    base: Path,
+    feat: str,
+    independence: str,
+    chosen: list[str] | None = None,
+    core: tuple[str, ...] = ROLES,
+) -> Path:
+    chosen = check_lenses(chosen, core)
     p = _paths(base, feat)
     personas_for(base, frontmatter.parse(p["feature"].read_text(encoding="utf-8")).fm or {}, chosen)
     digest = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
@@ -620,6 +647,7 @@ def start(base: Path, feat: str, independence: str, chosen: list[str] | None = N
         "---\n"
         f'kind: debate\nfeature: {feat}\nreviewed_hash: {digest}\nfinal_hash: ""\n'
         f"independence: {independence}\nrounds: 0\ndate: {datetime.date.today().isoformat()}\n"
+        f"core: [{', '.join(core)}]\n"
         f"lenses: [{', '.join(chosen)}]\n"
         "---\n\n## Findings\n\n"
         "| # | Role | Severity | Finding | Evidence | Response | Resolution | Reply |\n"
@@ -699,9 +727,11 @@ def check(base: Path, feat: str) -> dict:
     now = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
     rows = _rows(parsed.body)
     problems, disputes = [], []
-    # A finding may come from a core role or from a lens this record was started with.
+    # A finding may come from a core role or from a lens this record was started with. Records
+    # from before light depth had a critic name no core: they were delivery and quality.
+    core = tuple(str(x).lower() for x in (fm.get("core") or ROLES))
     extra = [str(x).lower() for x in (fm.get("lenses") or [])]
-    allowed = (*ROLES, *extra)
+    allowed = (*core, *extra)
     counts = {"total": len(rows), "accepted": 0, "rebutted": 0, "open": 0, "blocker_open": 0}
     for r in rows:
         rid = r.get("#", "?")
@@ -709,7 +739,7 @@ def check(base: Path, feat: str) -> dict:
         resp, res = r.get("response", "").lower(), r.get("resolution", "")
         if role not in allowed or sev not in SEVERITY:
             problems.append(
-                f"{rid}: role must be {'/'.join((*ROLES, *extra))}, severity {'/'.join(SEVERITY)}"
+                f"{rid}: role must be {'/'.join(allowed)}, severity {'/'.join(SEVERITY)}"
             )
         if not EVIDENCE.search(r.get("evidence", "")):
             problems.append(
@@ -761,6 +791,7 @@ def check(base: Path, feat: str) -> dict:
     return {
         "feature": feat,
         "independence": fm.get("independence", "unknown"),
+        "core": list(core),
         "lenses": extra,
         "counts": counts,
         "disputes": disputes,
@@ -817,16 +848,17 @@ def main(argv=None):
             result = check(base, feat)
             print(json.dumps(result, indent=2))
             return 0 if result["finalizable"] else 1
+        core = review_core(root, scope)
         if args.command == "lenses":
-            print(json.dumps(lenses(base, feat), indent=2))
+            print(json.dumps(lenses(base, feat, core), indent=2))
             return 0
         if args.command == "rebuttals":
             print(json.dumps(rebuttals(base, feat), indent=2))
             return 0
         out = {
             "pack": lambda: pack(base, feat),
-            "brief": lambda: brief(base, feat, args.lens),
-            "start": lambda: start(base, feat, args.independence, args.lens),
+            "brief": lambda: brief(base, feat, args.lens, core),
+            "start": lambda: start(base, feat, args.independence, args.lens, core),
             "seal": lambda: seal(base, feat),
         }[args.command]()
         print(out.relative_to(base).as_posix() if isinstance(out, Path) else out)

@@ -30,8 +30,9 @@ Defaults are recommendations only.
 3. How far: spec / review / tasks → pass as `--until spec|review|tasks` to every `finish.py`
    call of this run. Skip when the message already says how far. Recommend review for BA
    delivery.
-4. How heavy (`--depth`): light = discover, clear features, the owner's accept; full = adds
-   independent reviewers before the accept, picked per feature from what it is about
+4. How heavy (`--depth`): light = discover, clear features, one critic reviewer, the owner's
+   accept; full = delivery and quality reviewers before the accept, plus lenses and personas
+   picked per feature from what it is about and who will use it
    (`../ps-craft/references/debate.md`). Recommend from the idea, never from a list of project
    kinds: full when a wrong feature would be costly here, naming the reason in the user's own
    terms (other people's money, a legal or contract duty, personal data, safety, data that

@@ -136,7 +136,7 @@ run; a host without sub-agents runs the same loop one item at a time.
 ## Consumer check
 
 Read the feature as the delivery team would, edge cases included (`debate.md`, delivery and quality); at light depth the DoR
-(`_shared/references/dor.md`) is the check. Any "no" means revise or open a Q.
+(`_shared/references/dor.md`) is the check before the critic reads it. Any "no" means revise or open a Q.
 
 ## Stop and ask
 
