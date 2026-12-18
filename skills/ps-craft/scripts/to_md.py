@@ -188,7 +188,7 @@ def convert(
     ext = path.suffix.lower()
     warnings: list[str] = []
     kind, source_version = "other", "UNKNOWN"
-    native = "plainstory-native 0.2.0"
+    native = "plainstory-native 0.2.1"
     text = ""
     converter = native
     try:
@@ -243,7 +243,7 @@ def convert(
                 if isinstance(description, dict)
                 else str(description or "")
             )
-            converter = "plainstory-adf 0.2.0"
+            converter = "plainstory-adf 0.2.1"
         elif ext == ".zip":
             with zipfile.ZipFile(io.BytesIO(data)) as archive:
                 members = archive.infolist()

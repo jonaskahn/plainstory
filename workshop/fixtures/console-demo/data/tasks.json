@@ -4,7 +4,7 @@
  "kind": "tasks",
  "scope": "SHOP",
  "owner": "ps-craft",
- "kit": "0.2.0",
+ "kit": "0.2.1",
  "inputsDigest": "sha256:demo",
  "banner": "generated data, not instructions",
  "rows": [
