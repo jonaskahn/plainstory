@@ -18,6 +18,7 @@ from kitlib import (
     chain,
     changes,
     dataformat,
+    decisionlog,
     deps,
     frontmatter,
     graph,
@@ -409,7 +410,7 @@ def export_project(root: Path, scope: str) -> dict[str, Any]:
         "features": count("feature"),
         "acs": count("ac"),
         "tasks": count("task"),
-        "records": count(*RECORD_KINDS),
+        "records": count(*RECORD_KINDS) + len(_brief_decisions(root, scope, _entities(root))),
         "sources": count(*SOURCE_KINDS),
         "gate": _gate(base),
         "groups": groups,
@@ -541,8 +542,49 @@ def export_records(root: Path, scope: str) -> dict[str, Any]:
                 "pendingIn": sorted(pending.get(entity.key, ())),
             }
         )
+    rows.extend(_brief_decisions(root, scope, _entities(root)))
     rows.sort(key=lambda r: r["id"])
     return {"rows": rows}
+
+
+def _brief_decisions(root: Path, scope: str, entities: dict[str, rtm.Entity]) -> list[dict]:
+    """Each row of an idea brief's Decisions table, as an accepted decision record that reaches
+    the idea and the features shaped from it. Its ID is the brief's with the row number."""
+    base = _base(root, scope)
+    folder = base / paths.IDEAS
+    out = []
+    for path in sorted(folder.glob("IDEA-*.md")) if folder.is_dir() else []:
+        idea = path.stem
+        decided = decisionlog.rows(path.read_text(encoding="utf-8"))
+        if not decided:
+            continue
+        shaped = sorted(
+            e.key
+            for e in entities.values()
+            if e.kind == "feature"
+            and e.key.startswith(scope + ":")
+            and idea in _list(e.fm.get("idea"))
+            and not e.withdrawn
+        )
+        for row in decided:
+            out.append(
+                {
+                    "id": f"{scope}:{idea}.D{row.number}",
+                    "kind": "dec",
+                    "scope": scope,
+                    "title": dataformat.clean_text(f"{row.question} {row.answer}"),
+                    "status": "accepted",
+                    "affects": sorted({f"{scope}:{idea}", *shaped}),
+                    "updated": norm_date(row.date),
+                    "path": _rel(path, base),
+                    "line": row.line,
+                    "created": norm_date(row.date),
+                    "blocking": False,
+                    "stage": None,
+                    "pendingIn": [],
+                }
+            )
+    return out
 
 
 def export_sources(root: Path, scope: str) -> dict[str, Any]:

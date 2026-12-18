@@ -279,6 +279,8 @@ KINDS: dict[str, Kind] = {
             ("ps-craft",),
             {
                 "rows": {
+                    # A row of an idea brief's Decisions table is a decision too:
+                    # `REF:IDEA-<slug>.D1`, with its line in the brief (kitlib/decisionlog.py).
                     "id": "str",
                     "kind": "str",
                     "scope": "str",

@@ -5,7 +5,7 @@ import io
 import json
 from datetime import date
 
-from kitlib import decisionlog, purpose
+from kitlib import data_export, decisionlog, frontmatter, purpose
 from tests.test_analysis_first import SKILLS, _load, write_brief
 from tests.test_workflow import WorkflowTestCase
 
@@ -80,3 +80,19 @@ class DecisionTableTests(WorkflowTestCase):
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out.getvalue())["decision"], "IDEA-preorder.D1")
         self.assertEqual(sorted(p.name for p in self.base.rglob("DEC-*.md")), before)
+
+    def test_the_console_reads_each_row_as_a_decision_on_the_idea_and_its_features(self):
+        path = write_brief(self.base)
+        self.draft.write_text(
+            frontmatter.update(self.draft.read_text(), {"idea": ["IDEA-preorder"]})
+        )
+        row = decisionlog.append(path, "Who pays?", "The shop.", "human", TODAY)
+        rows = data_export.export_records(self.root, "REF")["rows"]
+        found = next(r for r in rows if r["id"] == "REF:IDEA-preorder.D1")
+        self.assertEqual(
+            (found["kind"], found["status"], found["line"]), ("dec", "accepted", row.line)
+        )
+        self.assertEqual(found["affects"], ["REF:FEAT-001", "REF:IDEA-preorder"])
+        self.assertEqual(found["path"], "analysis/ideas/IDEA-preorder.md")
+        self.assertEqual(found["title"], "Who pays? The shop.")
+        self.assertEqual(found["pendingIn"], [])

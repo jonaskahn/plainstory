@@ -22,6 +22,9 @@
 - `ps-craft` Discover: an answer the owner gives in the conversation is one row of the idea
   brief's new Decisions table (`discover.py decide`), not a Q record and a DEC file. Open
   questions are still Q records.
+- `ps-view`: the console reads each row of an idea brief's Decisions table as an accepted
+  decision on the idea and the features shaped from it, so the Decisions page and the feature
+  mind map show them beside the DEC files.
 
 ## 0.1.0
 
