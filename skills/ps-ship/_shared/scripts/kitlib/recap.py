@@ -153,15 +153,17 @@ def _counted(path: Path, kind: str | None, parsed) -> dict[str, Any] | None:
 
 
 def build(path: Path, text: str | None = None) -> dict[str, Any] | None:
-    """The recap of one file from its text; None for a file kind with no recap. The brief the
-    agent wrote is carried over from the stored recap, with the body hash it was written for."""
+    """The recap of one file from its text; None for a file kind with no recap. A feature's
+    brief is carried over from the stored recap, with the body hash it was written for; any
+    other kind drops a brief left in its front matter."""
     text = path.read_text(encoding="utf-8") if text is None else text
     parsed = frontmatter.parse(text)
     out = _counted(path, kind_of(path, parsed.fm), parsed)
     if out is None:
         return None
     stored = (parsed.fm or {}).get(KEY)
-    if isinstance(stored, dict) and str(stored.get("brief") or "").strip():
+    briefed = kind_of(path, parsed.fm) in BRIEFED
+    if briefed and isinstance(stored, dict) and str(stored.get("brief") or "").strip():
         out = {
             "brief": str(stored["brief"]).strip(),
             "brief_for": str(stored.get("brief_for") or ""),
@@ -268,7 +270,11 @@ def read(path: Path) -> dict[str, Any] | None:
     text = path.read_text(encoding="utf-8")
     parsed = frontmatter.parse(text)
     stored = (parsed.fm or {}).get(KEY)
-    if isinstance(stored, dict) and stored.get("body") == _short(parsed.body):
+    if (
+        isinstance(stored, dict)
+        and stored.get("body") == _short(parsed.body)
+        and ("brief" not in stored or kind_of(path, parsed.fm) in BRIEFED)
+    ):
         return stored
     return build(path, text)
 

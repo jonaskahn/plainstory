@@ -162,6 +162,19 @@ class SourceRecap(unittest.TestCase):
                 recap.write_brief(snap, "The refund policy and its one exception for goods.")
             self.assertIsNone(recap.brief_state(snap))
 
+    def test_a_brief_left_on_a_snapshot_is_dropped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "policy.md"
+            src.write_text("# Refund policy\n\nRefunds are accepted within 30 days.\n")
+            out = Path(tmp) / "project/inputs/sources"
+            snap = next(out.glob(f"{to_md.ingest(src, out, scope='REF')['id']}--*.md"))
+            text = snap.read_text()
+            stored = dict(frontmatter.parse(text).fm["recap"], brief="An old brief.")
+            snap.write_text(frontmatter.update(text, {"recap": stored}))
+            self.assertNotIn("brief", recap.read(snap))
+            self.assertTrue(recap.stamp(snap))
+            self.assertNotIn("brief", frontmatter.parse(snap.read_text()).fm["recap"])
+
 
 if __name__ == "__main__":
     unittest.main()

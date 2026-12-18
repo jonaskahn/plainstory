@@ -53,7 +53,7 @@
   "scripts/kitlib/purpose.py": "c999d9a9d068",
   "scripts/kitlib/questions.py": "2dfd04fefc76",
   "scripts/kitlib/readiness.py": "27b0b2714aef",
-  "scripts/kitlib/recap.py": "604e95da7a53",
+  "scripts/kitlib/recap.py": "7a441780bf32",
   "scripts/kitlib/review.py": "27ecf8bb9995",
   "scripts/kitlib/rtm.py": "ab2c6557b64f",
   "scripts/kitlib/runtime.py": "2c63b0537be2",

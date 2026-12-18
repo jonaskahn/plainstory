@@ -29,7 +29,8 @@
   default. Delivery, quality, lenses and personas run at `depth: full` or under
   `signoff: required`. At light depth an Unknown Value is a point to discuss, not a blocker.
 - Recaps: only a feature takes a brief. Tasks, records and source snapshots are read by their
-  title; `recap.py brief` refuses them and L-087 no longer checks them.
+  title; `recap.py brief` refuses them, L-087 no longer checks them, and a recap drops a
+  brief left on one.
 - Features and idea briefs never write a section as None: a section with nothing to say is
   left out (L-078). The last closed question removes the Open questions section, the compiler
   leaves empty sections out, and L-018 and the readiness checklist want that section gone.
