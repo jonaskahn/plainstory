@@ -2,6 +2,24 @@
 
 ## Unreleased (0.2.1)
 
+- `ps-craft` Discover: questions adapt to the matter instead of a fixed list. A coverage scan
+  marks each area Clear, Partial or Missing, and the interview works at three levels: Common
+  (any idea), Regular (the kind of product) and Explorer (offered once, for creative angles).
+  The question bank is now examples per level, with bad and good wording.
+- `ps-craft` Discover: an intent check (2–5 job stories and a one-line outcome, with the four
+  forces) and an assumptions map (importance, evidence, next step) in the idea brief. A press
+  release and FAQ is offered, never required, and is not part of the Purpose agreement.
+- `ps-craft` Discover: research rounds on tracks the owner agrees (alternatives, table stakes,
+  user voice, constraints, feasibility), with every page saved as a source snapshot.
+  `research.py new|check|checklist` writes and checks `analysis/research/IDEA-<slug>.md`, where
+  each finding is labelled evidence, reading or guess. Research can also run on its own.
+- `ps-craft` Discover: `debate.py --idea IDEA-<slug> --checkpoint gap|intent|synthesis|purpose`
+  reviews an idea brief: a gap reviewer and, only on the owner's yes, up to three
+  `critic:<viewpoint>` reviewers. A brief that changed since its review is a note, not an error.
+- `discover.py check` warns when the brief has research or an assumptions map but no intent,
+  or a high-importance assumption with weak evidence and no next step, and fails when it cites a
+  source that is not saved. Older briefs check as before.
+
 ## 0.2.0 — Pho
 
 - `ps-craft` review: personas (`persona:<role>`, at most two) walk every criterion as one of the
