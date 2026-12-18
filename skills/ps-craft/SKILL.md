@@ -225,6 +225,7 @@ around it (`handoff.md`, "Hand back").
 | Need | File |
 | --- | --- |
 | Discover: conversation, perspectives, mockups | references/discover.md; references/question-bank.md; scripts/discover.py --help |
+| Discover levels | references/coverage.md |
 | Clear before tasks: blocking vs non-blocking, assumptions, conflicts | references/clarity-gate.md |
 | Slicing; optional INVEST table check | references/invest.md; scripts/invest.py check |
 | Groups, milestones, tags, rounds, waves, boards | _shared/references/chain.md |
