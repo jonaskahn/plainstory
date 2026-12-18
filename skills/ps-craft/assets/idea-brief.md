@@ -41,6 +41,12 @@ line: "If this works, <who> can <result> instead of <today>." The owner confirme
 | --- | --- | --- | --- |
 | <we believe ...> | <high / low> | <strong / weak / none, with SRC or owner> | <keep / research / test / Q-NNN> |
 
+## Research
+
+<What the research found and changed, in a few lines, with a link to
+analysis/research/IDEA-<slug>.md. Tracks agreed with the owner; any skipped, with the reason.
+Drop the section when no research ran.>
+
 ## Success
 
 <How the owner will judge it after release. Unknown numbers stay Unknown — open question.>
