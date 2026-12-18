@@ -15,7 +15,7 @@ before it is accepted. The role ends when the tasks of the features to build are
 the team builds from them, and task statuses come back from the tracker only when the person
 asks (ps-ship status sync).
 
-Depth (`../ps-start/scripts/workspace.py governance get`): `light` (sign-off optional) =
+Depth (`../ps-start/scripts/workspace.py governance get`): `light` (the default; sign-off optional) =
 discover, clear features, one critic reviewer, the owner's accept; `full`, or any depth with
 `signoff: required`, = the full independent review (a delivery and a quality reviewer, plus the
 lenses and personas each feature calls for). At either depth a review is skipped only with a

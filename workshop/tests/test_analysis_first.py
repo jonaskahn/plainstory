@@ -148,15 +148,15 @@ class LightDepthTests(WorkflowTestCase):
     signoff = "optional"
     approvers = ()
 
-    def test_light_depth_with_optional_signoff_runs_one_critic(self):
+    def test_one_critic_by_default_and_the_full_set_at_full_depth(self):
         review = _load(SKILLS / "ps-craft/scripts/review.py", "ps_review_light")
-        self.assertFalse(review._light(self.base))
-        workspace.set_governance(self.root, "REF", "depth", "light")
         self.assertTrue(review._light(self.base))
+        workspace.set_governance(self.root, "REF", "depth", "full")
+        self.assertFalse(review._light(self.base))
 
     def test_depth_is_a_governance_setting(self):
         gov = workspace.governance(self.root, "REF")
-        self.assertEqual(gov["depth"], "full")
+        self.assertEqual(gov["depth"], "light")
         self.assertNotIn("session", gov)
 
 

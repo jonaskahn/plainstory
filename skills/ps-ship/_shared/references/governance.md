@@ -8,7 +8,7 @@ needs no migration.
 governance:
   signoff: optional   # optional (default) | required (the strict, formal rules)
   flow: auto          # auto (default): hand off on its own, stop only for the user | guided | step
-  depth: full         # full | light. ps-start intake asks and recommends one from the idea; full when unset
+  depth: light        # light (default): one critic reviewer | full. ps-start intake asks and recommends one from the idea
   parallel: auto      # auto (default): fan out when the host has sub-agents | on | off (one item at a time)
   workers: 5          # 1-8: items one run of several features works on at once
 output:
@@ -30,7 +30,7 @@ approves, advances a station or writes to a tracker.
 | --- | --- | --- |
 | Who confirmed | Every Purpose agreement and feature accept records `confirmed_by`: `human`, `agent` or `both`. An `agent` confirmation is allowed and shown as such; it is never relabelled as the person's yes. | Same; formal sign-off still needs an approver. |
 | Clarity gate | No blocking question open on the idea before the split; no open question, conflict or clarification marker on the feature at review. | Same. |
-| Independent review | Required before acceptance at both depths; the only exception is an explicit recorded skip reason (`ps-craft` debate procedure). `depth: full`: delivery and quality reviewers plus the lenses and personas the feature needs. `depth: light`: one critic reviewer. | Required at both depths, with the full set of reviewers. |
+| Independent review | Required before acceptance at both depths; the only exception is an explicit recorded skip reason (`ps-craft` debate procedure). `depth: light` (the default): one critic reviewer. `depth: full`: delivery and quality reviewers plus the lenses and personas the feature needs. | Required at both depths, with the full set of reviewers. |
 | Review | Lint and DoR pass, then the owner confirms in plain words. `review.py accept` writes `ready-to-publish` and `self \| accept \| sha256:<12> \| <date>`. | A configured approver's evidence (role, name, https URL, matching hash) through `review.py verify` and `promote`. |
 | Formal sign-off | Allowed and shown as `signed-off`; never needed. | The only thing that counts. A self-accept reads as `needs-signoff`. |
 | Active approval | A fresh accept line or a fresh verified sign-off. | A fresh verified sign-off only. |

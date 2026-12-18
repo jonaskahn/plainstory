@@ -25,6 +25,9 @@
 - `ps-view`: the console reads each row of an idea brief's Decisions table as an accepted
   decision on the idea and the features shaped from it, so the Decisions page and the feature
   mind map show them beside the DEC files.
+- Governance: `depth` defaults to `light` when unset, so a feature gets one critic reviewer by
+  default. Delivery, quality, lenses and personas run at `depth: full` or under
+  `signoff: required`. At light depth an Unknown Value is a point to discuss, not a blocker.
 
 ## 0.1.0
 

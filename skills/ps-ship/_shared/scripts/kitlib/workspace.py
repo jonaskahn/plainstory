@@ -716,7 +716,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--flow", default="auto", choices=list(schema.FLOW_MODES), help="run-through style"
     )
     init_cmd.add_argument(
-        "--depth", default="full", choices=list(schema.DEPTH_MODES), help="light or full process"
+        "--depth", default="light", choices=list(schema.DEPTH_MODES), help="light or full process"
     )
     init_cmd.add_argument(
         "--repo",

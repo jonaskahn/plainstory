@@ -17,8 +17,8 @@ At `depth: full`, or under `signoff: required`, two roles review every feature:
 | delivery | Where would the team have to guess to deliver it (data, states, errors, limits, today's system)? |
 | quality | Can anyone tell from the text alone what passes and what fails for each AC, edge cases included? |
 
-At `depth: light` with sign-off optional, one `critic` reviews instead: a lighter review, never
-none. `debate.py` reads the depth and briefs the critic on its own; lenses and personas are
+At `depth: light` (the default) with sign-off optional, one `critic` reviews instead: a lighter
+review, never none. `debate.py` reads the depth and briefs the critic on its own; lenses and personas are
 still allowed when the feature plainly needs them. The record keeps who the core reviewers
 were (`core:`), so a later change of depth does not change how an old record reads.
 

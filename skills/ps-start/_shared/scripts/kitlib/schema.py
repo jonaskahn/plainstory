@@ -187,7 +187,7 @@ WORKER_COUNTS = ("1", "2", "3", "4", "5", "6", "7", "8")
 DEFAULT_GOVERNANCE = {
     "signoff": "optional",
     "flow": "auto",
-    "depth": "full",
+    "depth": "light",
     "parallel": "auto",
     "workers": "5",
 }
