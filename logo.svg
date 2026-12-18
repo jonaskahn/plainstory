@@ -1,22 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">Plainstory</title>
-  <desc id="desc">A graphite story card with three lines of text; the middle line is marked with a yellow highlighter.</desc>
+  <desc id="desc">A graphite tile with a plain white letter P drawn as one line; a yellow dot below the stem marks the next step of the story.</desc>
   <style>
-    .card { fill: #17181c; }
-    .line { stroke: #f3f3f1; }
-    .mark { fill: #ffd84d; }
-    .hit { stroke: #17181c; }
+    .tile { fill: #17181c; }
+    .stroke { stroke: #f3f3f1; }
+    .dot { fill: #ffd84d; }
     @media (prefers-color-scheme: dark) {
-      .card { fill: #ededeb; }
-      .line { stroke: #17181c; }
-      .mark { fill: #f5cf45; }
+      .tile { fill: #ededeb; }
+      .stroke { stroke: #17181c; }
+      .dot { fill: #f2b705; }
     }
   </style>
-  <rect class="card" x="64" y="88" width="384" height="336" rx="56"/>
-  <g fill="none" stroke-linecap="round" stroke-width="36">
-    <path class="line" d="M136 172H332"/>
-    <path class="mark" d="M118 226.5 396 218.5 398.5 286.5 120.5 293.5Z" stroke="none"/>
-    <path class="hit" d="M136 256H376"/>
-    <path class="line" d="M136 340H268"/>
-  </g>
+  <rect class="tile" x="48" y="48" width="416" height="416" rx="116"/>
+  <path class="stroke" d="M176 330V152H280A80 80 0 0 1 280 312H176" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="dot" cx="176" cy="398" r="30"/>
 </svg>
