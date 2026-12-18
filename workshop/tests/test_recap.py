@@ -158,6 +158,9 @@ class SourceRecap(unittest.TestCase):
             self.assertEqual(fm["recap"]["headings"], ["Refund policy", "Exceptions"])
             self.assertNotIn("summary", fm["recap"])
             self.assertEqual(recap.read(snap), fm["recap"], "fresh at import")
+            with self.assertRaisesRegex(ValueError, "only a feature takes a brief"):
+                recap.write_brief(snap, "The refund policy and its one exception for goods.")
+            self.assertIsNone(recap.brief_state(snap))
 
 
 if __name__ == "__main__":

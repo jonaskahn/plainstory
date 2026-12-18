@@ -28,6 +28,8 @@
 - Governance: `depth` defaults to `light` when unset, so a feature gets one critic reviewer by
   default. Delivery, quality, lenses and personas run at `depth: full` or under
   `signoff: required`. At light depth an Unknown Value is a point to discuss, not a blocker.
+- Recaps: only a feature takes a brief. Tasks, records and source snapshots are read by their
+  title; `recap.py brief` refuses them and L-087 no longer checks them.
 
 ## 0.1.0
 

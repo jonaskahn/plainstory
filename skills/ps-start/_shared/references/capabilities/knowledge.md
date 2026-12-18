@@ -30,8 +30,8 @@ _shared/references/graph-model.md. Ready-made queries: _shared/references/query-
 ## Recaps before files
 
 Every feature file (its tasks included), imported source snapshot and record (decision, change request)
-carries a `recap` block in its front matter. It holds a **brief** the agent writes,
-plus counts, names, progress and the body's short hash, which the kit writes (never by hand).
+carries a `recap` block in its front matter. A feature's also holds a **brief** the agent
+writes; every recap holds counts, names, progress and the body's short hash, which the kit writes (never by hand).
 Read a recap before a file. Open the file only to edit or quote it:
 
 | Need | Command |
@@ -40,7 +40,7 @@ Read a recap before a file. Open the file only to edit or quote it:
 | One task to review: its block only | `_shared/scripts/recap.py task TASK-NNN-N` |
 | A group at a glance | `_shared/scripts/recap.py group <name>` |
 | One file (feature with its tasks, source snapshot, record) | `_shared/scripts/recap.py file <path>` |
-| Files whose brief is missing or stale | `_shared/scripts/recap.py briefs` |
+| Features whose brief is missing or stale | `_shared/scripts/recap.py briefs` |
 
 Add `--format json` for structured output. A recap whose `body` hash no longer matches is
 rebuilt on read, so the answer is never stale. Writers: `spec_hash.py --stamp`,
@@ -59,13 +59,9 @@ reader decides from it alone whether to open the file. It is never text lifted f
   It records the body hash it was written for. When the body changes, `finish.py` lists the
   file under `briefs_due`. Rewrite the brief, or keep it with `recap.py brief <file> --confirm`
   when it still holds.
-- What to say, by kind:
+- Say who the feature serves, what they can do once it ships and the outcome it brings; once
+  tasks exist, what they deliver by layer.
 
-| Kind | The brief says |
-| --- | --- |
-| Feature (its tasks included) | who it serves, what they can do once it ships, the outcome it brings; once tasks exist, what they deliver by layer |
-| Source snapshot | what the source is, who wrote it, which decisions or rules it holds |
-| Record (DEC, CR) | what was decided or changed and why |
-
-A question keeps its title as its brief. `recap.py feature|group|file` and the `INDEX.md`
-boards show the brief.
+Only a feature takes a brief. Its tasks are covered by the feature's brief, and a source
+snapshot, a record (DEC, CR) or a question is read by its title (`recap.py brief` refuses one).
+`recap.py feature|group|file` and the `INDEX.md` boards show the brief.

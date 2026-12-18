@@ -162,7 +162,7 @@ RULE_HELP = {
     "L-085": "A built feature does not change in place; a change to it is a nested CR inside it.",
     "L-086": "An accepted nested change request must still hold: its delta, criteria and guard.",
     "L-087": (
-        "The recap's brief says what the document is for and what it delivers: one or two "
+        "A feature's recap brief says what it is for and what it delivers: one or two "
         "sentences, at most 240 characters, never copied from the body (missing or stale warns)."
     ),
 }

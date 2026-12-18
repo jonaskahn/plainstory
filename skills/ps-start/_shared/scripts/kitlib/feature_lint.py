@@ -45,11 +45,12 @@ def checks(doc, ctx, emit) -> None:
 
 def _brief(doc, emit) -> None:
     """L-087: the recap's brief says what the document is for and what it delivers, in one or
-    two sentences of the agent's own words; a feature without one only warns."""
+    two sentences of the agent's own words; a feature without one only warns. Only a feature
+    takes a brief, so a brief left on a snapshot or record is not checked."""
     from kitlib import recap  # recap reads groups; import here keeps it acyclic
 
     fm = doc.fm if isinstance(doc.fm, dict) else {}
-    if recap.kind_of(Path(doc.path), fm) is None:
+    if recap.kind_of(Path(doc.path), fm) not in recap.BRIEFED:
         return
     stored = fm.get(recap.KEY) if isinstance(fm.get(recap.KEY), dict) else {}
     brief = str(stored.get("brief") or "").strip()

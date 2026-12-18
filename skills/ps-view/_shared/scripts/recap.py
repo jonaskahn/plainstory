@@ -8,7 +8,7 @@
     recap.py file <path>           the recap of one feature, tasks file, source snapshot
                                    or record (decision, change request)
     recap.py brief <path> --text "…"
-                                   write the file's brief: one or two sentences, at most 240
+                                   write a feature's brief: one or two sentences, at most 240
                                    characters, on what it is for and what it delivers
     recap.py brief <path> --confirm
                                    the stored brief still holds after an edit: keep it

@@ -6,12 +6,13 @@ names an agent needs to decide whether to open the file at all.
     feature   criteria, rules, non-functional, edge cases, questions, depends_on; and, once the
               file has its `## Tasks`: tasks, progress counts (done 2 · in-progress 1), layers
     snapshot  headings (the outline), words — written when a source is imported
-    record    a decision or change request: the brief only
+    record    a decision or change request: counts only; it is read by its title
 
-`brief` is the one part the agent writes (`recap.py brief <file> --text "…"`): one or two
-sentences, at most BRIEF_MAX characters, that say what the document is for and what it
-delivers, in the agent's own words and never a sentence copied from the body. `brief_for` is the
-body hash it was written for (a feature's Tasks section left out, so moving a task keeps it);
+`brief` is the one part the agent writes, on a feature only (`recap.py brief <file> --text
+"…"`): one or two sentences, at most BRIEF_MAX characters, that say what the document is for
+and what it delivers, in the agent's own words and never a sentence copied from the body.
+`brief_for` is the body hash it was written for (a feature's Tasks section left out, so moving
+a task keeps it);
 when the body moves on, the brief is stale and `finish.py` lists it to be rewritten or
 confirmed (`--confirm`). Everything else is counted by the kit.
 
@@ -39,6 +40,8 @@ HEADINGS_MAX = 12
 BRIEF_MAX = 240
 BRIEF_SENTENCES = 2
 RECORD_TYPES = ("dec", "cr")
+# Only a feature (its tasks included) takes a brief; a snapshot or a record is read by its title.
+BRIEFED = ("feature",)
 _RULE = re.compile(r"\b(BR-\d{3})\b")
 _NFR = re.compile(r"\b(NFR-[A-Z]{2,5}-\d{3})\b")
 _QUESTION = re.compile(r"\b(Q-\d{3,})\b")
@@ -172,8 +175,6 @@ def build(path: Path, text: str | None = None) -> dict[str, Any] | None:
 
 BRIEF_GUIDE = {
     "feature": "who the feature serves, what they can do once it ships and the outcome it brings",
-    "snapshot": "what the source is, who wrote it and which decisions or rules it holds",
-    "record": "what was decided or changed and why",
 }
 _WORDS = re.compile(r"[^\w]+")
 
@@ -209,7 +210,7 @@ def brief_state(path: Path) -> str | None:
         return None
     parsed = frontmatter.parse(path.read_text(encoding="utf-8"))
     kind = kind_of(path, parsed.fm)
-    if kind is None:
+    if kind not in BRIEFED:
         return None
     stored = (parsed.fm or {}).get(KEY)
     stored = stored if isinstance(stored, dict) else {}
@@ -230,6 +231,8 @@ def write_brief(path: Path, brief: str | None = None) -> dict[str, Any]:
     kind = kind_of(path, parsed.fm)
     if kind is None:
         raise ValueError(f"{path}: not a feature, source snapshot or record")
+    if kind not in BRIEFED:
+        raise ValueError(f"{path}: only a feature takes a brief; a {kind} is read by its title")
     stored = parsed.fm.get(KEY) if isinstance(parsed.fm.get(KEY), dict) else {}
     brief = " ".join((brief if brief is not None else str(stored.get("brief") or "")).split())
     if not brief:
