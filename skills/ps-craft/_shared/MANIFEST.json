@@ -59,6 +59,7 @@
   "scripts/kitlib/compile.py": "f16cad4c9b96",
   "scripts/kitlib/data_export.py": "be80d41c4dfd",
   "scripts/kitlib/dataformat.py": "a11dcf72917b",
+  "scripts/kitlib/decisionlog.py": "8e9843feb270",
   "scripts/kitlib/deps.py": "5687c5caf89b",
   "scripts/kitlib/discovery.py": "326ff7ad37ce",
   "scripts/kitlib/featdoc.py": "a0f49c188361",

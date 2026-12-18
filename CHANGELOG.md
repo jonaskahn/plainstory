@@ -19,6 +19,9 @@
 - Features: only Goal and Acceptance criteria are required. Any other section is written only
   when it has real content, with no `None — reason` filler; the lints and the readiness
   checklist skip a section that is absent.
+- `ps-craft` Discover: an answer the owner gives in the conversation is one row of the idea
+  brief's new Decisions table (`discover.py decide`), not a Q record and a DEC file. Open
+  questions are still Q records.
 
 ## 0.1.0
 

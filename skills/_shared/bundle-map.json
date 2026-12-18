@@ -207,6 +207,7 @@
     "scripts/kitlib/compile.py",
     "scripts/kitlib/data_export.py",
     "scripts/kitlib/dataformat.py",
+    "scripts/kitlib/decisionlog.py",
     "scripts/kitlib/deps.py",
     "scripts/kitlib/discovery.py",
     "scripts/kitlib/featdoc.py",

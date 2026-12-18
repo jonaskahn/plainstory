@@ -5,14 +5,14 @@ Understand what they need, offer other ways to see it, and push back where it he
 anything is split into features or tasks.
 
 Nothing here writes a FEAT ID. The output is one idea brief (`assets/idea-brief.md`) with a
-purpose the owner agrees with, and Q/DEC records for every choice made.
+purpose the owner agrees with, and a Decisions table in it with every choice made.
 
 ## How to run the conversation
 
 - Ask **one or two questions per turn**, never a wall of them. Each question gets 2–4
   options, a **recommended answer** and what each option changes. The user can reply
   "ok" to take your recommendation.
-- First read what you have (the message, attached files, mockups, earlier Q/DEC records).
+- First read what you have (the message, attached files, mockups, earlier Q/DEC records and Decisions rows).
   Do not re-ask facts a source states, but ask once whether the source is still current.
   Still confirm any proposed solution, scope or priority with the owner.
 - Adapt. The next question comes from the last answer, not from a fixed list.
@@ -20,9 +20,11 @@ purpose the owner agrees with, and Q/DEC records for every choice made.
   document faster than they answer abstract questions.
 - Say "unknown" when something is unknown. Never invent a number, a date, a user group or a
   non-goal to fill a section. An empty section is `None — reason` or `Unknown — open question` (write the real Q ID only after `record.py q new` returns it).
-- Save every real choice as a Q record (`record.py q new --affects IDEA-<slug>`), and its
-  answer with `q answer`, which writes its DEC. Use `record.py dec new` only for a choice that
-  had no question.
+- Save every choice the owner makes in the conversation as one row of the brief's Decisions
+  table: `discover.py decide IDEA-<slug> --question "…" --answer "…" --by <who>`. No Q or DEC
+  file is written for it. A question that stays open, or waits on someone, is a Q record
+  (`record.py q new --affects IDEA-<slug>`); its later answer goes through `q answer`, which
+  writes its DEC.
 
 ## Talk in features and groups
 
@@ -76,7 +78,7 @@ Before shaping, give the user **2–3 directions** with honest trade-offs, and r
 Push back when you see a risk: an assumption nobody checked, a promise the operation cannot
 keep (for example a "ready in 10 minutes" choice at peak hour), a volume too small to justify
 the build, or a feature that serves the mockup rather than the user. Say it once, plainly,
-with the reason, then let the owner decide. Their decision becomes a DEC record.
+with the reason, then let the owner decide. Their decision becomes a Decisions row.
 
 ## Pace: good and bad
 

@@ -12,14 +12,17 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    only after `record.py q new` returns it). `record.py q new --affects IDEA-<slug>` refuses until this file exists.
 4. Run the conversation in `references/discover.md`: one or two questions per turn, each
    with options, consequences and a recommended answer (`references/question-bank.md`).
-   Before asking, record each with `record.py q new --affects IDEA-<slug>` (blocking by default; add `--non-blocking` for a detail),
-   with its options (`--option`) and the recommended one (`--default <letter> --default-why "…"`).
-   Record the answer with `record.py q answer`. Owner and due date are optional. A new
+   An answer the owner gives in the conversation is one row of the brief's Decisions table:
+   `discover.py decide IDEA-<slug> --question "…" --answer "…" --by <who>`, with no Q or DEC file.
+   A question left open, or waiting on someone, is recorded with `record.py q new --affects
+   IDEA-<slug>` (blocking by default; add `--non-blocking` for a detail), with its options
+   (`--option`) and the recommended one (`--default <letter> --default-why "…"`); its answer
+   goes through `record.py q answer`. Owner and due date are optional. A new
    question starts `proposed` (asked, not yet confirmed as relevant). Every gate counts
    `proposed` and `open` as open.
 5. How to run the talk (mockups, directions, push-back, "not sure" answers, sources as
    material) is in `references/discover.md`, not here. `q answer` already writes the DEC, so
-   never add a second one. Record a taken recommendation as
+   never add a second one, and never copy a Decisions row into a DEC. Record a taken recommendation as
    `analyst-recommended, accepted by the owner`.
 6. Fill the Mockup map: one line per screen that bears on a ranked pain, and one grouped
    "not needed — reason" line for the rest. Run `scripts/discover.py check IDEA-<slug>`:

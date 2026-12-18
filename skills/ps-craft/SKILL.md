@@ -87,10 +87,12 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    now, value and appetite, constraints and existing systems, success, the riskiest
    assumption, and **the whole scope wanted now**. Mockups and spec sections are a hypothesis:
    map each to the pain it removes; they never set the split. Offer 2–3 directions (build /
-   configure / test first / do less). Push back once where you see a risk. Save each
-   question with `record.py q new --affects IDEA-<slug>` and its `--option`, `--default`,
-   `--default-why` (create the brief file first); each answer with `record.py q answer` (it
-   writes the DEC). Never invent a number, user group or non-goal: unknown stays `Unknown —
+   configure / test first / do less). Push back once where you see a risk. A question the owner
+   answers in the conversation becomes a row of the brief's Decisions table (`discover.py
+   decide IDEA-<slug> --question … --answer … --by <who>`; create the brief file first), with
+   no Q or DEC file. A question left open, or waiting on someone, is a Q record (`record.py q
+   new --affects IDEA-<slug>` with `--option`, `--default`, `--default-why`); its later answer
+   goes through `record.py q answer` (it writes the DEC). Never invent a number, user group or non-goal: unknown stays `Unknown —
    open question` (the real Q ID only after `record.py q new` returns it). Run
    `scripts/discover.py check` until no errors; talk through each `discuss` point.
    **Stop: the owner agrees the brief, led by its Purpose card** (`discover.py show

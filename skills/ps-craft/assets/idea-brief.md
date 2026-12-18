@@ -55,6 +55,15 @@ sources: []
 
 <Q records still open, blocking first. The split waits until no blocking one remains.>
 
+## Decisions
+
+<One row per question the owner answered in the conversation (`discover.py decide`). A question
+that stays open goes to Open questions as a Q record.>
+
+| Question | Answer | Decided by | Date |
+|---|---|---|---|
+| <question> | <what was decided> | <human / agent / both> | <YYYY-MM-DD> |
+
 ## Proposed slices
 
 | Slice | Actor | Outcome | Ships alone | Depends on | Milestone |
