@@ -35,7 +35,7 @@
   left out (L-078). The last closed question removes the Open questions section, the compiler
   leaves empty sections out, and L-018 and the readiness checklist want that section gone.
 
-## 0.1.0
+## 0.1.0 — Ramen
 
 - `ps-start` finds or creates the project folder and routes to the next step; milestones are
   taken from your plan when you have one, otherwise suggested and confirmed.
