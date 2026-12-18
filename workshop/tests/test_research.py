@@ -5,6 +5,7 @@ import io
 import json
 from datetime import date
 
+from kitlib import purpose
 from tests.test_analysis_first import SKILLS, _load, write_brief
 from tests.test_workflow import WorkflowTestCase
 
@@ -146,3 +147,25 @@ class ResearchTests(WorkflowTestCase):
             code = research.main(["check", "IDEA-preorder", "--cwd", str(self.root)])
         self.assertEqual(code, 1)
         self.assertEqual(json.loads(out.getvalue())["counts"]["evidence"], 1)
+
+
+class BriefEvidenceTests(WorkflowTestCase):
+    signoff = "optional"
+    approvers = ()
+
+    def test_a_plain_brief_still_passes_without_the_research_loop(self):
+        write_brief(self.base)
+        self.assertEqual(purpose.check(self.base, "IDEA-preorder"), ([], []))
+
+    def test_the_research_loop_is_checked_once_it_is_used(self):
+        path = write_brief(self.base)
+        path.write_text(
+            path.read_text()
+            + MAP.replace("| research |", "| keep |", 1)
+            + "\n## Research\n\nSee analysis/research/IDEA-preorder.md (SRC-0042:L3).\n"
+        )
+        errors, warnings = purpose.check(self.base, "IDEA-preorder")
+        self.assertEqual(errors, ["Research: cites SRC-0042, which is not a saved source"])
+        self.assertTrue(any(w.startswith("Intent:") for w in warnings))
+        self.assertTrue(any("two minutes at peak' is high importance" in w for w in warnings))
+        self.assertTrue(any("is named but missing" in w for w in warnings))

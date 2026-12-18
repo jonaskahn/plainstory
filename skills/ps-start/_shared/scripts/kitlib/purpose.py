@@ -110,6 +110,7 @@ def check(base: Path, idea: str, depth: str = "full") -> tuple[list[str], list[s
                 continue
             if not re.search(r"→|->|not needed", row, re.I):
                 errors.append(f"Mockup map: '{row[:60]}' names no pain → slice or 'not needed'")
+    _check_evidence(base, idea, secs, errors, warnings)
     for section_name in ("Purpose card", "Riskiest assumptions", "Success"):
         for line in _content(secs.get(section_name)):
             if RECOMMENDED.search(line) and not re.search(r"<[^>]+>", line):
@@ -119,6 +120,46 @@ def check(base: Path, idea: str, depth: str = "full") -> tuple[list[str], list[s
                     "'test first' to learn it"
                 )
     return errors, warnings
+
+
+SOURCE = re.compile(r"\bSRC-\d{4}\b")
+WEAK = ("weak", "none", "")
+
+
+def _check_evidence(base: Path, idea: str, secs: dict, errors: list, warnings: list) -> None:
+    """The research loop: intent confirmed, assumptions backed, cited sources saved."""
+    intent = [x for x in _content(secs.get("Intent")) if not x.startswith("<")]
+    research = _content(secs.get("Research"))
+    rows = [
+        [c.strip() for c in line.strip("|").split("|")]
+        for line in _content(secs.get("Assumptions map"))
+        if line.startswith("|")
+    ]
+    rows = [r for r in rows if len(r) >= 4 and r[0].lower() != "assumption"]
+    rows = [r for r in rows if not r[0].startswith("<")]
+    if (rows or research) and not intent:
+        warnings.append(
+            "Intent: the brief has research or an assumptions map but no job stories the "
+            "owner confirmed (the intent check in Discover)"
+        )
+    for cells in rows:
+        importance, evidence, step = (c.lower() for c in cells[1:4])
+        if importance == "high" and evidence.split(" ")[0] in WEAK and step in ("", "keep"):
+            warnings.append(
+                f"Assumptions map: '{cells[0][:60]}' is high importance with {evidence or 'no'} "
+                "evidence and no next step: research, test or a Q"
+            )
+    named = any("analysis/research/" in line for line in research)
+    if named and not (base / "analysis/research" / f"{idea}.md").is_file():
+        warnings.append(f"Research: analysis/research/{idea}.md is named but missing")
+    for name in ("Riskiest assumptions", "Assumptions map", "Research"):
+        for line in _content(secs.get(name)):
+            for src in SOURCE.findall(line):
+                folder = base / "inputs/sources"
+                saved = (folder / f"{src}.md").is_file() or any(folder.glob(f"{src}--*.md"))
+                message = f"{name}: cites {src}, which is not a saved source"
+                if not saved and message not in errors:
+                    errors.append(message)
 
 
 def status(base: Path, idea: str) -> str:

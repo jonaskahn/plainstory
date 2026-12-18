@@ -87,7 +87,7 @@
   "scripts/kitlib/paths.py": "3b2ec0ce590c",
   "scripts/kitlib/progress.py": "c186c63cbc47",
   "scripts/kitlib/provenance.py": "f8c5356ecbf4",
-  "scripts/kitlib/purpose.py": "c999d9a9d068",
+  "scripts/kitlib/purpose.py": "56bdcc1f2ecb",
   "scripts/kitlib/questions.py": "2dfd04fefc76",
   "scripts/kitlib/readiness.py": "27b0b2714aef",
   "scripts/kitlib/recap.py": "7a441780bf32",
