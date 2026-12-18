@@ -599,6 +599,7 @@
     "scripts/kitlib/schema.py",
     "scripts/kitlib/specrepo.py",
     "scripts/kitlib/tables.py",
+    "scripts/kitlib/task_validation.py",
     "scripts/kitlib/tracker.py",
     "scripts/kitlib/view_build.py",
     "scripts/kitlib/view_extract.py",

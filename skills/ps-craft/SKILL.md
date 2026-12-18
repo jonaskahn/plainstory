@@ -154,7 +154,9 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    once for the batch: "Finalize FEAT-001 (hash …)? — yes / send back with notes / answer
    Q-…". On the yes: `scripts/review.py accept --draft <file> --scope-id <S> --manifest <m>
    --hash <hash shown> --by human|agent|both` (it refuses without a passing debate, at light
-   depth too, unless `--skip-debate "<reason>"`). `signoff: required`: `verify`, then `promote`. A
+   depth too, unless `--skip-debate "<reason>"`). Its `tasks` answer: tasks written for this
+   hash are confirmed in the same accept once the group is accepted and `chain.py check`
+   passes; otherwise it says what is left. `signoff: required`: `verify`, then `promote`. A
    changed draft after the accept opens a fresh round; the old hash never carries over.
 7. **Tasks.** Gate: `_shared/scripts/chain.py gate tasks --feat FEAT-NNN`. Current milestone
    first. Write all ready features in one `batch.py --round tasks` run. Format:
@@ -181,8 +183,9 @@ First `record.py route --of FEAT-NNN`: it reads the status on the tracker as of 
 sync; offer to pull it fresh (ps-ship status sync) before you edit.
 
 - `draft`, `in-review`: refused with "edit it directly"; edit the feature.
-- Accepted or in development, **not done on the tracker**: in place, top down; the owner
-  accepts again; the next publish updates the same items.
+- Accepted or in development, **not done on the tracker**: in place, top down (the feature,
+  then its tasks); the owner accepts again, which confirms the updated tasks too; the next
+  publish updates the same items.
 - **Done on the tracker**, shipped, or an as-is version 1: never edited. Propose a change
   request and open it (`changes/CR-NNN.md`, linked both ways) only on the person's yes.
 

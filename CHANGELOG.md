@@ -13,6 +13,9 @@
 - `ps-craft` review at `depth: light`: one critic reviewer instead of none, so no feature reaches
   the owner's accept unread; `review.py accept` refuses without it unless a skip reason is
   recorded.
+- `ps-craft` accept: `review.py accept` confirms the feature's tasks in the same step when they
+  were written for the accepted draft, its group is accepted and the task check passes; its
+  `tasks` answer says what is left otherwise. A change in place needs one yes, not two.
 
 ## 0.1.0
 

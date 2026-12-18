@@ -114,7 +114,9 @@ is reported (`chain.py status`, lint L-050) before any worker starts.
 The tasks keep `tasks_hash` (the feature they were written from) and `tasks_confirmed_hash`
 (themselves) in the feature's front matter, without their `Status:`, `Status by:` and `Blocked because:` lines, so progress never makes
 them stale. Front matter is outside every hash, so stamping never makes anything stale.
-Editing the body of a feature makes its tasks **stale**.
+Editing the body of a feature makes its tasks **stale**. Tasks updated to the new draft are
+confirmed by the feature's next accept (`review.py accept`, its `tasks` answer), so a change in
+place needs one yes, not two.
 
 ## Decisions flow back
 

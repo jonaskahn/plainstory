@@ -187,6 +187,37 @@ class ChainTests(WorkflowTestCase):
         with self.assertRaisesRegex(ValueError, "stale against the feature"):
             chain.confirm_tasks(self.base, "FEAT-001")
 
+    def test_the_accept_confirms_tasks_written_for_this_draft(self):
+        self.tasks()
+        self.accept_feature()
+        found = chain.confirm_at_accept(self.base, "FEAT-001", "both")
+        self.assertEqual(found["state"], "confirmed")
+        self.assertEqual(chain.feature_state(self.base, "FEAT-001")["tasks"]["state"], "confirmed")
+
+    def test_the_accept_leaves_missing_stale_or_failing_tasks_unconfirmed(self):
+        self.accept_feature()
+        self.assertEqual(chain.confirm_at_accept(self.base, "FEAT-001")["state"], "missing")
+        path = self.tasks()
+        path.write_text(path.read_text().replace("Traces to: AC-001-2", "Traces to: AC-001-1"))
+        found = chain.confirm_at_accept(self.base, "FEAT-001")
+        self.assertEqual(found["state"], "check")
+        self.assertIn("AC-001-2: no task covers this criterion", found["findings"])
+        self.draft.write_text(self.draft.read_text().replace("I want a refund", "I want money"))
+        found = chain.confirm_at_accept(self.base, "FEAT-001")
+        self.assertEqual(found["state"], "stale")
+        self.assertIn("chain.py confirm FEAT-001 --tasks", found["next"])
+        self.assertEqual(
+            chain.feature_state(self.base, "FEAT-001")["tasks"]["state"], "stale-feature"
+        )
+
+    def test_the_accept_leaves_tasks_waiting_while_the_group_is_open(self):
+        self.accept_feature()
+        self.feature_doc("FEAT-002")
+        self.tasks()
+        found = chain.confirm_at_accept(self.base, "FEAT-001")
+        self.assertEqual(found["state"], "waiting")
+        self.assertIn("FEAT-002", found["next"])
+
     def test_a_decision_flows_down_to_every_layer_until_taken_in(self):
         self.whole()
         self.dec()

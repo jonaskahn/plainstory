@@ -191,6 +191,7 @@ def main(argv=None):
                 "sha256": digest,
                 "confirmed_by": args.by,
                 "accepted_by": identity.words(signed),
+                "tasks": chain.confirm_at_accept(base, feat, args.by),
             }
             print(json.dumps(result))
             return 0

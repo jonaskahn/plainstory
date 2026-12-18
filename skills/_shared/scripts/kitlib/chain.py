@@ -39,6 +39,7 @@ from kitlib import (
     identity,
     increment,
     paths,
+    task_validation,
     waves,
     workspace,
 )
@@ -176,6 +177,39 @@ def confirm_tasks(base: Path, feat: str, by: str = "human") -> str:
         ),
     )
     return digest
+
+
+def confirm_at_accept(base: Path, feat: str, by: str = "human") -> dict[str, Any]:
+    """At the feature's accept, confirm its tasks too when they were written for this draft.
+
+    Tasks written with the feature need no second yes: the accept confirms them when they are
+    fresh, every other feature of the group is accepted and the task check passes. Otherwise
+    the answer says what is left; the feature's accept stands either way.
+    """
+    state = tasks_freshness(base, feat)
+    if state == "missing":
+        return {"state": "missing"}
+    if state == "stale":
+        return {
+            "state": "stale",
+            "next": f"update them to this feature, chain.py check {feat}, "
+            f"then chain.py confirm {feat} --tasks",
+        }
+    waiting = _open_features(base, groups.of(base, feat), decisions(base), skip=feat)
+    if waiting:
+        return {"state": "waiting", "next": waiting[0]}
+    _, findings, _ = task_validation.check(base, feat)
+    if findings:
+        return {
+            "state": "check",
+            "findings": findings[:5],
+            "next": f"fix them, then chain.py confirm {feat} --tasks",
+        }
+    try:
+        digest = confirm_tasks(base, feat, by)
+    except ValueError as exc:
+        return {"state": "unconfirmed", "next": str(exc)}
+    return {"state": "confirmed", "hash": digest[:19]}
 
 
 def tasks_freshness(base: Path, feat: str) -> str:
