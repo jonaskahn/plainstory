@@ -15,7 +15,7 @@ each shipped folder, so an uploaded ZIP is self-contained and never depends on a
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh -s -- --project
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh -s -- --agent cursor --agent claude-code -y
-curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh -s -- --version 0.1.0
+curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh -s -- --version 0.2.0
 curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.sh | sh -s -- --branch v0.1
 ```
 
@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.s
 irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1 | iex
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1))) -Project
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1))) -Agent cursor,claude-code -Yes
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1))) -Version 0.1.0 -Yes
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1))) -Version 0.2.0 -Yes
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/jonaskahn/plainstory/main/install.ps1))) -Branch v0.1 -Yes
 ```
 
@@ -35,7 +35,7 @@ With no source flag the installer uses the `main` branch, and takes it from the 
 
 `--branch <name>` / `-b` installs any branch, such as `main`. `--tag <name>` / `-t`, and `--version <v>`, install a release tag. At most one of `--branch`, `--tag` and `--version` may be given; passing two stops the install before it asks anything.
 
-`0.1.0`, `v0.1.0`, `PLAINSTORY_TAG=v0.1.0` and `PLAINSTORY_VERSION=v0.1.0` all mean the tag `v0.1.0`; `PLAINSTORY_BRANCH=v0.1` is the same as `--branch v0.1`. A tag is tried first when one was asked for, and a branch falls back to the tag namespace, since a branch can be named `v0.1`. A name that does not exist stops the install with `no branch or tag <name>` or `no tag <name>` plus the list URL, before anything is unpacked. A branch name is checked for URL safety first: a leading dash, a space, a shell metacharacter or a `..` segment is refused.
+`0.2.0`, `v0.2.0`, `PLAINSTORY_TAG=v0.2.0` and `PLAINSTORY_VERSION=v0.2.0` all mean the tag `v0.2.0`; `PLAINSTORY_BRANCH=v0.1` is the same as `--branch v0.1`. A tag is tried first when one was asked for, and a branch falls back to the tag namespace, since a branch can be named `v0.1`. A name that does not exist stops the install with `no branch or tag <name>` or `no tag <name>` plus the list URL, before anything is unpacked. A branch name is checked for URL safety first: a leading dash, a space, a shell metacharacter or a `..` segment is refused.
 
 A named branch or tag always downloads, even when the script runs from inside a checkout — that ref decides what lands, not this machine's tree. It also installs the skills that ref shipped, not this branch's list. `--latest` / `-Latest` is the default source: it pins nothing, reuses a checkout the way a plain install does, and cannot be combined with the other three. `PLAINSTORY_REF` still sets the ref for a plain, unpinned install.
 

@@ -1,6 +1,6 @@
 [project]
 name = "plainstory"
-version = "0.1.0"
+version = "0.2.0"
 description = "A kit for business analysts: turn raw material (notes, docs, tickets) into clear features, tasks, decisions and diagrams, kept in plain Markdown in your project, with optional push to Jira, GitHub or GitLab and status pulled back on request."
 requires-python = ">=3.10"
 license = { text = "MIT" }

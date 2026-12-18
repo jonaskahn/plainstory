@@ -100,7 +100,7 @@
   "scripts/kitlib/review.py": "27ecf8bb9995",
   "scripts/kitlib/rtm.py": "ab2c6557b64f",
   "scripts/kitlib/scanlog.py": "29f8a9ecdd77",
-  "scripts/kitlib/schema.py": "ea8f32cf2b48",
+  "scripts/kitlib/schema.py": "48abd4e107f0",
   "scripts/kitlib/snapshots.py": "8349e6a5f1ea",
   "scripts/kitlib/specrepo.py": "718f134428af",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
@@ -123,5 +123,5 @@
   "scripts/style_check.py": "6d3825f9f2e2",
   "scripts/trace.py": "0654b07b2196"
  },
- "kit_version": "0.1.0"
+ "kit_version": "0.2.0"
 }

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — Pho
 
 - `ps-craft` review: personas (`persona:<role>`, at most two) walk every criterion as one of the
   People of the agreed idea brief, in their real usage context (device, place, how often, what
