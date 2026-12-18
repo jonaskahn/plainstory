@@ -228,6 +228,7 @@ around it (`handoff.md`, "Hand back").
 | Discover levels | references/coverage.md |
 | Intent, assumptions map | references/intent-check.md |
 | Research rounds | references/research-tracks.md; scripts/research.py --help |
+| Idea brief critics | references/critics.md; scripts/debate.py --help |
 | Clear before tasks: blocking vs non-blocking, assumptions, conflicts | references/clarity-gate.md |
 | Slicing; optional INVEST table check | references/invest.md; scripts/invest.py check |
 | Groups, milestones, tags, rounds, waves, boards | _shared/references/chain.md |

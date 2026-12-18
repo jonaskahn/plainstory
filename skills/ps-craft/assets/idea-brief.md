@@ -47,6 +47,12 @@ line: "If this works, <who> can <result> instead of <today>." The owner confirme
 analysis/research/IDEA-<slug>.md. Tracks agreed with the owner; any skipped, with the reason.
 Drop the section when no research ran.>
 
+## Gaps found
+
+<From the gap review and any critics: what similar products all have that this lacks, people
+not covered, how it could fail. One line each with what was done: added, out of scope with the
+reason, or Q-NNN. Drop the section when none.>
+
 ## Success
 
 <How the owner will judge it after release. Unknown numbers stay Unknown — open question.>

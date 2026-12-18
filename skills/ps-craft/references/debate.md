@@ -37,6 +37,8 @@ passwords gets `security`; a billing product's "rename a label" feature gets non
    `--lens` flags. Each lens is one more independent reviewer, briefed like the roles.
    Findings carry the lens name in the Role column. More than three lenses is refused.
 
+The table gives examples, not a list: write the lens this matter needs.
+
 | Lens | Asks |
 | --- | --- |
 | critic | Is anything ambiguous, contradictory, unsupported by sources, or out of scope? |
@@ -123,3 +125,9 @@ reviewer's reply, accepted fixes are sealed to the current hash, the draft did n
 review, and no blocker is open. Held majors and open items do
 not fail the check: the owner sees them and decides. Questions of open items still close before
 accept.
+
+## Reviewing an idea brief
+The same tool reviews an idea brief during Discover: `--idea IDEA-<slug> --checkpoint
+gap|intent|synthesis|purpose` in place of `--feat`. The core reviewer is `gap`; extra
+reviewers are `critic:<viewpoint>`, at most three. Files go to `review/IDEA-<slug>/`, one set
+per checkpoint. `pack` is for features only. When and why to run it: `critics.md`.
