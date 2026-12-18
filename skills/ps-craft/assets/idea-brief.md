@@ -29,6 +29,18 @@ sources: []
 
 <The worst pain, how often, and the evidence. Describe needs, not screens or technology.>
 
+## Intent
+
+<2–5 job stories: "When <situation>, I want to <motivation>, so I can <outcome>." Then one
+line: "If this works, <who> can <result> instead of <today>." The owner confirmed them
+(references/intent-check.md).>
+
+## Assumptions map
+
+| Assumption | Importance | Evidence | Next step |
+| --- | --- | --- | --- |
+| <we believe ...> | <high / low> | <strong / weak / none, with SRC or owner> | <keep / research / test / Q-NNN> |
+
 ## Success
 
 <How the owner will judge it after release. Unknown numbers stay Unknown — open question.>
