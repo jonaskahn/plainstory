@@ -19,7 +19,7 @@ purpose the owner agrees with, and a Decisions table in it with every choice mad
 - Write the brief as you go and show it when it changes shape. The user corrects a
   document faster than they answer abstract questions.
 - Say "unknown" when something is unknown. Never invent a number, a date, a user group or a
-  non-goal to fill a section. An empty section is `None — reason` or `Unknown — open question` (write the real Q ID only after `record.py q new` returns it).
+  non-goal to fill a section. Leave out a section with nothing in it; an unknown is `Unknown — open question` (write the real Q ID only after `record.py q new` returns it).
 - Save every choice the owner makes in the conversation as one row of the brief's Decisions
   table: `discover.py decide IDEA-<slug> --question "…" --answer "…" --by <who>`. No Q or DEC
   file is written for it. A question that stays open, or waits on someone, is a Q record

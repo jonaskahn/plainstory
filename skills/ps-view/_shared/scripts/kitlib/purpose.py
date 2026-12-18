@@ -24,7 +24,6 @@ VAGUE = re.compile(
     r"to be decided|dunno|no idea)[.!]?\s*$",
     re.I,
 )
-NONE_REASON = re.compile(r"^none\s*[—-]\s*\S", re.I)
 # Sections the agreement does not cover: ps-shape fills the slices after the purpose is agreed.
 UNHASHED = ("Proposed slices", "Proposed FEAT split")
 
@@ -102,7 +101,7 @@ def check(base: Path, idea: str, depth: str = "full") -> tuple[list[str], list[s
         warnings.append("Purpose card: Value is Unknown; fine for a pilot, say so to the owner")
     mockups = _content(secs.get("Mockup map"))
     has_assets = bool(fm.get("assets"))
-    if has_assets or (mockups and not NONE_REASON.match(mockups[0])):
+    if has_assets or mockups:
         rows = [line for line in mockups if line.startswith(("-", "*", "|"))]
         if not rows:
             errors.append("Mockup map: the idea has mockups but no screen is mapped")

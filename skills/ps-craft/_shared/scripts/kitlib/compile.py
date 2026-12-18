@@ -313,7 +313,6 @@ def render(
                 dep_lines.append(f"{need} is not a reserved feature. unanswered ({qid}).")
 
     legacy = [feature.legacy_id for feature in features]
-    span = _span_cite(catalogue, features)
     if actor and wants:
         goal = (
             f"As {actor}, I want {' and '.join(dict.fromkeys(wants))}, so that "
@@ -332,10 +331,8 @@ def render(
     if goal_bits:
         goal += " (" + "; ".join(goal_bits) + ")"
 
-    named = ", ".join(legacy)
-    if not edge_lines:
-        edge_lines.append(f"None — {named} has no empty, loading or error states ({span}).")
-    ui = "\n\n".join(ui_lines) if ui_lines else f"None — {named} has no mockup line ({span})."
+    # A section with nothing to say is left out; the coverage map records what was searched.
+    ui = "\n\n".join(ui_lines)
     matched = [item for item in catalogue.outside if any(fid in item.text for fid in legacy)]
     if matched:
         for item in matched:
@@ -344,33 +341,27 @@ def render(
                 f"({item.citation(catalogue.source, lines)})."
             )
             rows.append(_row(catalogue, legacy[0], item, "out", ""))
-    else:
-        out_lines.append(f"None — no out-of-scope line names {named} ({span}).")
-    if not dep_lines:
-        dep_lines.append(f"None — {named} names no unmet need ({span}).")
-    else:
-        dep_lines = [f"- {line}" if not line.startswith("- ") else line for line in dep_lines]
-    if questions:
-        open_q = "\n".join(f"- {q.id} {q.title} ({q.citation})" for q in questions)
-    else:
-        open_q = f"None — coverage map records no gap ({span})."
+    dep_lines = [f"- {line}" if not line.startswith("- ") else line for line in dep_lines]
+    open_q = "\n".join(f"- {q.id} {q.title} ({q.citation})" for q in questions)
 
     sections = {
         "Goal": goal,
-        "Context": "\n".join(f"- {line}" if not line.startswith("- ") else line for line in context)
-        or f"None — no context lines ({span}).",
+        "Context": "\n".join(
+            f"- {line}" if not line.startswith("- ") else line for line in context
+        ),
         "Acceptance criteria": "\n".join(ac_blocks).strip(),
-        "Business rules": "\n".join(rule_lines)
-        if rule_lines
-        else f"None — {named} states no business rule ({span}).",
+        "Business rules": "\n".join(rule_lines),
         "Edge cases and error behavior": "\n".join(edge_lines),
-        "Non-functional": f"None — {named} states no quality target ({span}).",
         "UI/UX": ui,
         "Out of scope": "\n".join(out_lines),
         "Dependencies and relations": "\n".join(dep_lines),
         "Open questions": open_q,
     }
-    body = "".join(f"## {name}\n\n{sections[name].strip()}\n\n" for name in schema.FEATURE_SECTIONS)
+    body = "".join(
+        f"## {name}\n\n{sections[name].strip()}\n\n"
+        for name in schema.FEATURE_SECTIONS
+        if sections.get(name, "").strip()
+    )
     priority = min((feature.priority for feature in features), key=lambda item: _RANK.get(item, 9))
     releases = [feature.release for feature in features if feature.release]
     fm: dict[str, Any] = {
@@ -717,14 +708,6 @@ def _row(catalogue, legacy, item: Item, disposition: str, target: str, question:
     if question:
         row["question"] = question
     return row
-
-
-def _span_cite(catalogue: Catalogue, features: list[Feature]) -> str:
-    start = min(feature.start for feature in features)
-    end = max(feature.end for feature in features)
-    digest = cite.quote_hash(catalogue.lines[start - 1 : end])
-    span = f"L{start}" if start == end else f"L{start}-L{end}"
-    return f"{catalogue.source}:{span}#{digest}"
 
 
 def _bundle(features: list[Feature]) -> dict[str, Any]:

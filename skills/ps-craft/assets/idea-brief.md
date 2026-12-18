@@ -35,7 +35,7 @@ sources: []
 
 ## Constraints
 
-<Existing systems to live with, rules, data limits, dates, budget. None — reason if none.>
+<Existing systems to live with, rules, data limits, dates, budget. Drop the section if none.>
 
 ## Options considered
 
@@ -49,7 +49,7 @@ sources: []
 
 ## Out of scope
 
-- <Excluded capability> — reason: <why>. (As many as are real; None — reason is fine.)
+- <Excluded capability> — reason: <why>. (As many as are real; drop the section if none.)
 
 ## Open questions
 
@@ -75,4 +75,4 @@ that stays open goes to Open questions as a Q record.>
 <Screens of a mockup, or sections of a pasted spec; both are evidence, not the split.>
 
 <One line per screen: `- <screen> → <pain it removes> → <slice>` or `- <screen> → not needed —
-reason`. With no mockups: None — no mockups.>
+reason`. Drop the section when there are no mockups.>

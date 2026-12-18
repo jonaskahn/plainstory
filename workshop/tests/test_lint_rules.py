@@ -150,7 +150,12 @@ class RuleTests(unittest.TestCase):
 
     def test_l018(self):
         self.check_rule(
-            "L-018", doc(GOOD.replace("## Open questions\nNone", "## Open questions\nWho decides?"))
+            "L-018",
+            doc(
+                GOOD.replace(
+                    "## DoR checklist", "## Open questions\nWho decides?\n## DoR checklist"
+                )
+            ),
         )
 
     def test_lean_feature_needs_only_goal_and_criteria(self):

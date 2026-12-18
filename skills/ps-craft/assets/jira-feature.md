@@ -72,4 +72,4 @@ Visuals: <one line per mockup, Figma link, screenshot or diagram>
 
 ## Open questions
 
-None — no gap recorded.
+<`- Q-NNN <title>` per question still open; drop the section when none is.>

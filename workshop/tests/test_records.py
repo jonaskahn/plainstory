@@ -186,7 +186,7 @@ class RecordTests(WorkflowTestCase):
         self.make_question(title="Which currency", affects=["FEAT-001"])
         listing = "## Open questions\n- Q-001 Which refund window applies\n- Q-002 Which currency\n"
         text = self.draft.read_text().replace("status: in-review", "status: draft")
-        text = text.replace("## Open questions\nNone\n", listing)
+        text = text.replace("## DoR checklist", listing + "\n## DoR checklist")
         self.draft.write_text(hashing.stamp(text))
         plan = recordops.question_answer(
             self.ctx, "Q-001", "Use 14 days.", self.answerer(), no_change=["FEAT-001"]
@@ -237,12 +237,12 @@ class RecordTests(WorkflowTestCase):
         self.make_question()
         text = self.draft.read_text().replace("status: in-review", "status: draft")
         text = text.replace(
-            "## Open questions\nNone\n", "## Open questions\n- Q-001 Which window\n"
+            "## DoR checklist", "## Open questions\n- Q-001 Which window\n\n## DoR checklist"
         )
         self.draft.write_text(hashing.stamp(text))
         plan = recordops.question_withdraw(self.ctx, "Q-001", "Duplicate")
         recordops.execute(self.ctx, plan, "q-withdraw", "REF:Q-001")
-        self.assertIn("None — resolved:\n- Q-001 → withdrawn: Duplicate", self.draft.read_text())
+        self.assertNotIn("## Open questions", self.draft.read_text())
 
     def test_a_question_can_move_between_stages_with_a_reason(self):
         self.make_question()

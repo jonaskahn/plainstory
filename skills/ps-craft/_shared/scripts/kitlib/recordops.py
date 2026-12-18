@@ -383,9 +383,6 @@ def question_stage(ctx: Ctx, identity: str, stage: str, reason: str) -> Plan:
 
 # ---- writing an outcome back into the feature that named the question --------------------
 
-_RESOLVED_LINE = re.compile(r"^\s*-\s*Q-\d{3}\s*→\s")
-_NONE_LINE = re.compile(r"(?i)^\s*none\b")
-
 
 def _local(ctx: Ctx, affects: Any) -> list[str]:
     """Features of this project that a question names; other projects write their own."""
@@ -399,37 +396,26 @@ def _local(ctx: Ctx, affects: Any) -> list[str]:
     return list(dict.fromkeys(feats))
 
 
-def close_listing(
-    text: str, heading: str, qid: str, outcome: str, cites: str = "", always: bool = False
-) -> str | None:
+def close_listing(text: str, heading: str, qid: str, always: bool = False) -> str | None:
     """Take a closed question out of a `## <heading>` section; None when nothing changes.
 
-    The question's line is dropped. When no open question is left the section reads
-    `None — resolved:` and keeps one `- Q-001 → <outcome>` line per closed question, which is a
-    reasoned None for the lint. `always` records the outcome even when the section never listed
-    the question, as long as no other open question is listed there.
+    The question's line is dropped, and the section goes once no open question is left: its
+    outcome lives in the question's DEC. `always` drops a section with no open question even
+    when it never listed this one.
     """
     match = re.search(rf"(?m)^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text, re.S)
     if match is None:
         return None
     names = re.compile(rf"\b{re.escape(qid)}\b")
     lines = [line.rstrip() for line in match.group(1).splitlines() if line.strip()]
-    done = [line for line in lines if _RESOLVED_LINE.match(line)]
-    if any(names.search(line) for line in done):
-        return None
-    listed = [line for line in lines if line not in done]
-    named = any(names.search(line) for line in listed)
-    live = [line for line in listed if not names.search(line) and not _NONE_LINE.match(line)]
+    named = any(names.search(line) for line in lines)
+    live = [line for line in lines if not names.search(line)]
     if not named and (live or not always):
         return None
-    if live:
-        body = "\n".join(live)
-    else:
-        one = " ".join(outcome.split())[:160]
-        entry = f"- {qid} → {one}" + (f" ({cites})" if cites else "")
-        body = "None — resolved:\n" + "\n".join([*done, entry])
+    if not live:
+        return text[: match.start()] + text[match.end() :]
     tail = "\n\n" if match.end(1) < len(text) else "\n"
-    return text[: match.start(1)] + "\n" + body + tail + text[match.end(1) :]
+    return text[: match.start(1)] + "\n" + "\n".join(live) + tail + text[match.end(1) :]
 
 
 def _write_back(ctx: Ctx, plan: Plan, fm: dict[str, Any], qid: str, outcome: str) -> list[str]:
@@ -439,7 +425,6 @@ def _write_back(ctx: Ctx, plan: Plan, fm: dict[str, Any], qid: str, outcome: str
     amendment and a change request. A dev-stage question is never written into the feature.
     """
     feats = _local(ctx, fm.get("affects"))
-    cites = " ".join(str(c) for c in fm.get("raised_from") or [])
     dev = str(fm.get("stage", "spec")).lower() == "dev"
     touched: list[str] = []
 
@@ -447,7 +432,7 @@ def _write_back(ctx: Ctx, plan: Plan, fm: dict[str, Any], qid: str, outcome: str
         if not path.is_file():
             return
         text = plan.rewrites.get(path) or path.read_text(encoding="utf-8")
-        new = close_listing(text, heading, qid, outcome, cites, always)
+        new = close_listing(text, heading, qid, always)
         if new is None:
             return
         plan.rewrites[path] = hashing.stamp(new) if restamp else new

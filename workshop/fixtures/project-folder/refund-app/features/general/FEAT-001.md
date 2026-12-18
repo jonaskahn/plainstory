@@ -29,9 +29,6 @@ Then no request is created.
 ## Business rules
 - BR-001 window is 14 days. Example: 6 days -> eligible.
 
-## Edge cases and error behavior
-None — none defined.
-
 ## Non-functional
 - NFR-DOM-001: response p95 below 900 ms. Example: measured over 10 minutes.
 
@@ -40,12 +37,6 @@ States: default, empty, loading, error.
 
 ## Out of scope
 No payout — reason: finance owns it.
-
-## Dependencies and relations
-None — no dependency.
-
-## Open questions
-None
 
 ## DoR checklist
 - [x] Goal links a BO.

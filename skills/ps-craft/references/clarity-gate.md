@@ -7,8 +7,8 @@ conflict. A coder who meets one has to guess. This gate runs twice:
    idea is answered. `record.py accept-split --idea IDEA-<slug>` refuses otherwise.
 2. **Before the feature is accepted** (end of Feature, before tasks are final): every question
    on the feature is closed. Lint L-083 (open business questions) and L-014 (any
-   `[NEEDS CLARIFICATION]` marker) refuse review otherwise. The accept refuses while the Open
-   questions section is not `None`; lint L-018 checks it again at publish.
+   `[NEEDS CLARIFICATION]` marker) refuse review otherwise. The accept refuses while the feature
+   still has an Open questions section; lint L-018 checks it again at publish.
 
 ## Two kinds of questions
 

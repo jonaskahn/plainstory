@@ -48,12 +48,6 @@ Then the message "The 14-day refund window for this order has ended." is shown
 ## Out of scope
 - Partial-item refunds — separate allocation rules.
 
-## Dependencies and relations
-- None
-
-## Open questions
-None
-
 ## DoR checklist
 - [x] Goal links BO-001
 - [x] Concrete acceptance criteria

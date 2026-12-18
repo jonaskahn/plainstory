@@ -16,21 +16,7 @@ _FILLER = (
     re.compile(r"per-AC result", re.I),
     re.compile(r"observable:", re.I),
 )
-_NONE = re.compile(r"(?i)\A\s*none\s*\Z")
-_REASONED = re.compile(r"(?i)\Anone\s*[—–-]\s*\S")
-_NONE_SECTIONS = (
-    "Edge cases and error behavior",
-    "Non-functional",
-    "UI/UX",
-    "Out of scope",
-    "Dependencies and relations",
-    "Open questions",
-)
-_PLACEHOLDER = "None — not yet compiled."
-
-
-def is_reasoned_none(text: str) -> bool:
-    return bool(_REASONED.match(text.strip()))
+_OPTIONAL = tuple(n for n in schema.FEATURE_SECTIONS if n not in schema.FEATURE_REQUIRED)
 
 
 def checks(doc, ctx, emit) -> None:
@@ -134,41 +120,17 @@ def _frontmatter(doc, emit) -> None:
 
 
 def _nones(doc, ctx, emit) -> None:
+    """L-078: a section with nothing to say is left out, never written as None."""
+    for name in _OPTIONAL:
+        if name in doc.sec and doc.text(name).strip().lower().startswith("none"):
+            emit("L-078", f"{name} says None; drop the section", doc.line(name), doc.spec_id)
     legacy = [str(item) for item in doc.fm.get("legacy_ids") or []]
     coverage = _load_coverage(ctx.base, doc.spec_id) if legacy else None
-    for name in _NONE_SECTIONS:
-        if name not in doc.sec:
-            continue
-        text = doc.text(name).strip()
-        if not text:
-            continue
-        if _NONE.match(text):
-            emit(
-                "L-078",
-                f"{name} is bare None; drop the section, or say None — and why",
-                doc.line(name),
-                doc.spec_id,
-            )
-        elif text.lower().startswith("none") and legacy and not cite.find(text):
-            emit("L-078", f"{name} cites no source line", doc.line(name), doc.spec_id)
     if coverage is None:
         return
     kinds = {row.get("disposition") for row in coverage.get("items") or []}
-    ui = doc.text("UI/UX").strip()
-    if "ui" in kinds and ui.lower().startswith("none"):
-        emit("L-078", "UI/UX says None while the coverage map has a mockup", doc.line("UI/UX"))
-    questions = doc.text("Open questions").strip()
-    resolved = re.search(r"(?i)resolved", questions) is not None
-    if (
-        any(row.get("disposition") == "q" for row in coverage.get("items") or [])
-        and questions.lower().startswith("none")
-        and not resolved
-    ):
-        emit(
-            "L-078",
-            "Open questions says None while the coverage map has a gap",
-            doc.line("Open questions"),
-        )
+    if "ui" in kinds and not doc.text("UI/UX").strip():
+        emit("L-078", "UI/UX is missing while the coverage map has a mockup", doc.line("UI/UX"))
 
 
 def _coverage(doc, ctx, emit) -> None:

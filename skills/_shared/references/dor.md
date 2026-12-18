@@ -1,7 +1,7 @@
 # Ready for a human review
 
 A feature needs Goal and Acceptance criteria; any other section appears only when it has real
-content, and an absent one passes its check.
+content, and an absent one passes its check. No section is written as None.
 `review.py` writes the checklist to `review/FEAT-NNN/dor.md` and refuses the accept
 while a check fails. Before asking for review, check:
 
@@ -11,10 +11,10 @@ while a check fails. Before asking for review, check:
   input is covered. Withdrawn IDs stay tombstoned. A catalogue import is sized by
   `compile_feature.py split` (3–7 criteria, one actor, one screen).
 - Rules carry key numbers and a worked example. NFRs state a condition and a method.
-- UI names its states, or no-UI scope is explicit. Every supplied mockup, Figma link,
+- UI names its states; a feature with no UI has no UI/UX section. Every supplied mockup, Figma link,
   screenshot or diagram is in `assets:` and in the UI/UX Visuals list.
 - Dependencies are real IDs. Cross-scope IDs are qualified.
-- No open question: rule in `stop-and-ask.md`.
+- No open question, so no Open questions section: rule in `stop-and-ask.md`.
 - The `summary:` line, when present, holds no second copy of the criteria.
 - Review lint passes.
 

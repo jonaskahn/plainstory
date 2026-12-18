@@ -7,7 +7,7 @@ aliases: []
 status: ready-to-publish
 bo: [BO-001]
 signoffs:
-  - PO | Mira Chen | 2026-11-10 | https://approval.example/returns/1 | sha256:635df67d3285689a4350d1891ce59836ceefb6ddb4f9d2db9e534ad46a7e530c
+  - PO | Mira Chen | 2026-11-10 | https://approval.example/returns/1 | sha256:2abdf37ccfcde233ba22193393022acc84168eac18925d5d325d7dc41946da99
 ---
 ## Goal
 As a buyer with a delivered parcel, I want to request a return so that I can recover its price. Business objective: BO-001.
@@ -32,10 +32,6 @@ Then no request is created and "Return period ended" is displayed
 States: default, empty, loading, error.
 ## Out of scope
 - Automatic reimbursement — reason: inspection determines the amount.
-## Dependencies and relations
-None — no dependency recorded.
-## Open questions
-None — no open question.
 ## DoR checklist
 - [x] Observable examples and return window are recorded.
 ## Identity

@@ -121,7 +121,7 @@ RULE_HELP = {
     "L-015": "Move implementation choices (SQL, endpoint, React) out of requirements.",
     "L-016": "The status must be valid for the document type.",
     "L-017": "AC IDs must match the feature, number 1..N, and keep withdrawn ones as tombstones.",
-    "L-018": "Open questions must be gone or read `None` before publish or ready-for-dev.",
+    "L-018": "Open questions are resolved, and the section gone, before publish or ready-for-dev.",
     "L-024": "Diagrams use full borders; a lone border on one side is not allowed.",
     "L-037": "A feature maps to exactly one Tracker key and a published feature has a mapping.",
     "L-038": "A snapshot needs the feature sections in order. DoR and Identity may follow.",
@@ -156,7 +156,7 @@ RULE_HELP = {
     "L-074": "Template filler (angle brackets, 'is exercised', 'per-AC result') cannot ship.",
     "L-075": "A Then line must not repeat its Given line.",
     "L-077": "Front matter lists must match the body, and derived Jira fields are not stored.",
-    "L-078": "None needs a reason. A compiled feature also cites the source span it searched.",
+    "L-078": "A section with nothing to say is left out, never written as None.",
     "L-080": "Bundle features that share an actor and a screen. More than 7 criteria warns.",
     "L-083": "A business question that names this feature is still open; answer it before review.",
     "L-085": "A built feature does not change in place; a change to it is a nested CR inside it.",
@@ -772,12 +772,8 @@ def lint_document(doc, ctx):
                 emit("L-008", f"{acid}: add a number or observable literal", ac.line, acid)
         # Only Goal and Acceptance criteria are required: an absent section is not checked.
         ui = doc.text("UI/UX")
-        if (
-            ui.strip()
-            and not re.search(r"\bNone\s*[—–-]\s*\S", ui, re.I)
-            and not all(
-                re.search(rf"\b{s}\b", ui, re.I) for s in ("default", "empty", "loading", "error")
-            )
+        if ui.strip() and not all(
+            re.search(rf"\b{s}\b", ui, re.I) for s in ("default", "empty", "loading", "error")
         ):
             emit("L-012", "list the four UI states, or drop the section", doc.line("UI/UX"))
         registry = task_validation.asset_rows(ctx.base)
@@ -795,7 +791,7 @@ def lint_document(doc, ctx):
                     "L-067", f"add {asset} ({kind}) to assets: and UI/UX", doc.line("UI/UX"), asset
                 )
         scope_out = doc.text("Out of scope")
-        if scope_out.strip() and not feature_lint.is_reasoned_none(scope_out):
+        if scope_out.strip():
             items = [line for line in scope_out.splitlines() if re.match(r"\s*[-*] ", line)]
             if not items or any(not re.search(r"reason:\s*\S", line, re.I) for line in items):
                 emit(
@@ -804,9 +800,10 @@ def lint_document(doc, ctx):
                     doc.line("Out of scope"),
                 )
         questions = doc.text("Open questions").strip()
-        resolved = questions in ("", "None") or feature_lint.is_reasoned_none(questions)
-        if fm["status"] in {"ready-to-publish", "published", "ready-for-dev"} and not resolved:
-            emit("L-018", "resolve Open questions to None", doc.line("Open questions"))
+        if fm["status"] in {"ready-to-publish", "published", "ready-for-dev"} and questions:
+            emit(
+                "L-018", "resolve the questions, then drop the section", doc.line("Open questions")
+            )
     markers = doc.body.count("[NEEDS CLARIFICATION")
     # A draft may carry up to three while it is written; review and publish need none, so no
     # open question reaches the tasks or an implementing agent.
@@ -870,11 +867,7 @@ def lint_document(doc, ctx):
     nfr_text = (
         doc.text("Non-functional") if doc.feature_doc else doc.body if fm["type"] == "nfr" else ""
     )
-    stated_none = bool(doc.feature_doc and feature_lint.is_reasoned_none(nfr_text))
-    if stated_none:
-        nfr_items = []  # "None — reason": no NFR was stated for this feature
-    else:
-        nfr_items = [s for s in re.split(r"\n(?=\s*[-*] )", nfr_text) if s.strip()]
+    nfr_items = [s for s in re.split(r"\n(?=\s*[-*] )", nfr_text) if s.strip()]
     for item in nfr_items:
         metric = re.search(
             r"\b(response|latency|time|uptime|availability|throughput|contrast|wcag|retain|retention|rto|rpo|error|rate|records|requests|percentile|p\d+)\b",

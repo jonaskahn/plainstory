@@ -97,15 +97,14 @@ def feature_text(scope, feat, title, extra=""):
         "  Example: 1,200,000 VND at day 9 yields 600,000 VND.",
     )
     text = text.replace(
-        "- NFR-REF-001: p95 response time is below 2 seconds at 200 concurrent users for "
-        "15 minutes.",
-        "None — no measurable limit applies.",
+        "## Non-functional\n- NFR-REF-001: p95 response time is below 2 seconds at 200 "
+        "concurrent users for 15 minutes.\n\n",
+        "",
     )
     text = text.replace(
         "- Partial-item refunds — separate allocation rules.",
         "- Partial-item refunds — reason: separate allocation rules.",
     )
-    text = text.replace("## Open questions\nNone\n", "## Open questions\nNone — all answered.\n")
     return text.replace("bo: [BO-001]\n", "bo: [BO-001]\n" + extra)
 
 

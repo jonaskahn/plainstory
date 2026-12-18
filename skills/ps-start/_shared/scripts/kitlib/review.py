@@ -150,8 +150,8 @@ def _write_dor(draft_path: Path, text: str) -> None:
     ac = markdown.ac_blocks(sections.get("Acceptance criteria"))
 
     def absent_or(text: str, ok: bool) -> bool:
-        # Only Goal and Acceptance criteria are required; an absent or empty section passes.
-        return not text.strip() or text.strip().lower().startswith("none") or ok
+        # Only Goal and Acceptance criteria are required; an absent section passes.
+        return not text.strip() or ok
 
     # A business objective is checked at publish (L-005), not here.
     checks = [
@@ -164,7 +164,7 @@ def _write_dor(draft_path: Path, text: str) -> None:
                 ui, all(word in ui.lower() for word in ("default", "empty", "loading", "error"))
             ),
         ),
-        ("Open questions are resolved", absent_or(questions, questions.strip() == "None")),
+        ("No open question is left", not questions.strip()),
         ("Goal has no placeholder brackets", "<" not in goal),
     ]
     lines = ["# Definition of ready", ""]
