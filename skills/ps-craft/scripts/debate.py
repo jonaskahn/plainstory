@@ -25,6 +25,13 @@ list per project kind.
     debate.py seal  --feat FEAT-NNN    after fixes: bind the record to the current hash
     debate.py check --feat FEAT-NNN    validate the record; finalizable or not, open disputes
 
+An idea brief is reviewed the same way during Discover: give `--idea IDEA-<slug>` in place of
+`--feat`, and `--checkpoint gap|intent|synthesis|purpose` (default gap). One `gap` reviewer
+reads the brief and its research; critics are `critic:<viewpoint>` reviewers written for this
+idea (`critic:sceptical-buyer`, `critic:pre-mortem`), at most three, plus personas from the
+brief's People. Files go to review/IDEA-<slug>/IDEA-<slug>.<checkpoint>.*. No pack: disputes
+go to the owner before the Purpose card (`discover.py agree`).
+
 Common: --cwd <project> [--scope S]. Files go to features/FEAT-NNN/review/. Nothing here approves:
 only `review.py accept` records the owner's finalize, and it requires a passing check.
 Exit codes: 0 ok (check: finalizable), 1 check not finalizable, 2 usage or file error.
@@ -47,7 +54,16 @@ if not (_shared / "kitlib").is_dir():
 if str(_shared) not in sys.path:
     sys.path.insert(0, str(_shared))
 
-from kitlib import frontmatter, fsio, hashing, live, markdown, paths, workspace  # noqa: E402
+from kitlib import (  # noqa: E402
+    frontmatter,
+    fsio,
+    hashing,
+    live,
+    markdown,
+    paths,
+    purpose,
+    workspace,
+)
 
 # Two lenses every review reads the feature through, from the BA's side of delivery.
 ROLES = ("delivery", "quality")
@@ -58,6 +74,11 @@ MAX_LENSES = 3
 # really works?), so they have their own cap and do not use up a lens.
 MAX_PERSONAS = 2
 DOMAIN_LENS = re.compile(r"^domain:[a-z][a-z0-9-]{1,30}$")
+# A critic of an idea brief: a viewpoint written for this idea, not taken from a list.
+CRITIC_LENS = re.compile(r"^critic:[a-z][a-z0-9-]{1,40}$")
+# The reviewer every idea brief gets, and the checkpoints of Discover where one runs.
+IDEA_ROLES = ("gap",)
+CHECKPOINTS = ("gap", "intent", "synthesis", "purpose")
 PERSONA_LENS = re.compile(r"^persona:[a-z][a-z0-9-]{1,40}$")
 # Words that open a People line without naming who it is.
 _ARTICLES = ("a", "an", "the", "our", "each", "every")
@@ -250,6 +271,19 @@ ROLE_BRIEF = {
     "the existing system does today.",
     "quality": "Check each AC for edge cases. Could anyone say from the text alone what passes and "
     "what fails? List vague criteria, missing negative cases, unmeasurable NFRs, absent examples.",
+    "gap": "Find what the idea brief misses: what similar products all have (table stakes) that "
+    "it lacks, people it does not cover (who pays, who operates the other side), what happens on "
+    "a bad day, and claims its research does not support. Then a pre-mortem: it is a year later "
+    "and the idea failed; list the likeliest reasons the brief does not answer.",
+}
+# What a reviewer of an idea brief looks at, by Discover checkpoint.
+CHECKPOINT_FOCUS = {
+    "gap": "The whole brief and its research, before the owner agrees the Purpose card.",
+    "intent": "The Intent section: do the job stories and the outcome say one clear thing a "
+    "team could build toward, and do they fit the People, Today and Problem sections?",
+    "synthesis": "The Research section and the research file: does every claim rest on a cited "
+    "source, and does the brief draw only what the evidence supports?",
+    "purpose": "The Purpose card: would you agree it as written, knowing everything above it?",
 }
 # How a reviewer whose rebuttal came back answers it, once. The author's evidence either
 # settles the finding (withdrawn) or it does not (holds); the owner reads both sides.
@@ -267,7 +301,19 @@ def _git(cwd: Path, *args: str) -> str:
     return done.stdout if done.returncode == 0 else ""
 
 
-def _paths(base: Path, feat: str) -> dict[str, Path]:
+def is_idea(target: str) -> bool:
+    return target.startswith("IDEA-")
+
+
+def _paths(base: Path, feat: str, checkpoint: str = "gap") -> dict[str, Path]:
+    if is_idea(feat):
+        folder = paths.review_dir(base, feat)
+        return {
+            "feature": purpose.brief_path(base, feat),
+            "pack": folder / f"{feat}.{checkpoint}.pack.md",
+            "brief": folder / f"{feat}.{checkpoint}.brief.md",
+            "debate": folder / f"{feat}.{checkpoint}.debate.md",
+        }
     return {
         "feature": paths.feature_doc(base, feat),
         "pack": paths.review_dir(base, feat) / f"{feat}.pack.md",
@@ -369,14 +415,19 @@ def is_persona(name: str) -> bool:
 
 
 def check_lenses(names: list[str] | None, core: tuple[str, ...] = ROLES) -> list[str]:
-    """Lens names as given, validated, without repeats and without a core reviewer again."""
+    """Lens names as given, validated, without repeats and without a core reviewer again.
+
+    `critic:<viewpoint>` is for an idea brief only (its core is the gap reviewer)."""
     found: list[str] = []
+    critics = tuple(core) == IDEA_ROLES
     for raw in names or []:
         name = raw.strip().lower()
-        if name not in LENSES and not DOMAIN_LENS.match(name) and not PERSONA_LENS.match(name):
+        known = name in LENSES or DOMAIN_LENS.match(name) or PERSONA_LENS.match(name)
+        if not known and not (critics and CRITIC_LENS.match(name)):
             raise ValueError(
                 f"unknown lens '{raw}': choose from {', '.join(LENSES)}, or write "
                 "domain:<field> or persona:<role from the idea brief's People>"
+                + (", or critic:<viewpoint> for this idea" if critics else "")
             )
         if name not in found and name not in core:
             found.append(name)
@@ -403,11 +454,28 @@ def lens_brief(name: str, person: str = "") -> str:
             "List steps they could not do, would skip or work around, words they would not "
             "understand, and cases from their day the criteria leave out."
         )
+    if name == "critic:pre-mortem":
+        return (
+            "It is a year later and this idea failed. Write the likeliest reasons, each tied to "
+            "a line of the brief that does not answer it or to a source that contradicts it."
+        )
+    if name.startswith("critic:"):
+        view = name.split(":", 1)[1].replace("-", " ")
+        return (
+            f"Act as a {view}. Challenge the idea brief from that viewpoint: what would you "
+            "not believe, not pay for, not use, or not allow? List each point with the line "
+            "or source it rests on."
+        )
     field = name.split(":", 1)[1].replace("-", " ")
     return (
         f"Act as an expert in {field}. Judge the feature against how that field really works: "
         "list rules, terms, cases and limits it gets wrong or leaves out."
     )
+
+
+def _owner_fm(target: str, fm: dict) -> dict:
+    """Front matter that names the idea brief: an idea brief names itself."""
+    return {**fm, "idea": target} if is_idea(target) else fm
 
 
 def _idea_file(base: Path, fm: dict) -> Path | None:
@@ -504,9 +572,10 @@ def lenses(base: Path, feat: str, core: tuple[str, ...] = ROLES) -> dict:
     """
     feature_doc = _paths(base, feat)["feature"]
     parsed = frontmatter.parse(feature_doc.read_text(encoding="utf-8"))
+    owner = _owner_fm(feat, parsed.fm or {})
     files = [feature_doc]
-    idea = _idea_file(base, parsed.fm or {})
-    if idea:
+    idea = _idea_file(base, owner)
+    if idea and idea != feature_doc:
         files.append(idea)
     hits: dict[str, list[str]] = {}
     for path in files:
@@ -524,9 +593,9 @@ def lenses(base: Path, feat: str, core: tuple[str, ...] = ROLES) -> dict:
         {"lens": name, "lines": len(hits[name]), "evidence": hits[name][:3]}
         for name in ranked[:MAX_LENSES]
     ]
-    found_people = people(base, parsed.fm or {})
+    found_people = people(base, owner)
     return {
-        "feature": feat,
+        ("idea" if is_idea(feat) else "feature"): feat,
         "core": list(core),
         "suggested": suggested,
         "also_seen": [{"lens": n, "lines": len(hits[n])} for n in ranked[MAX_LENSES:]],
@@ -548,6 +617,77 @@ def lenses(base: Path, feat: str, core: tuple[str, ...] = ROLES) -> dict:
             )
         ),
     }
+
+
+def _idea_files(base: Path, idea: str) -> list[str]:
+    """The brief, its research and press release if any, and every source either cites."""
+    brief_file = purpose.brief_path(base, idea)
+    found = [
+        brief_file,
+        base / paths.ANALYSIS / "research" / f"{idea}.md",
+        brief_file.with_name(f"{idea}.prfaq.md"),
+    ]
+    found = [f for f in found if f.is_file()]
+    text = " ".join(f.read_text(encoding="utf-8") for f in found)
+    files = [f.relative_to(base).as_posix() for f in found]
+    for s in sorted(set(re.findall(r"SRC-\d{4}", text))):
+        files += [x.relative_to(base).as_posix() for x in (base / paths.SOURCES).glob(f"{s}--*.md")]
+    return files
+
+
+def idea_brief(
+    base: Path, idea: str, checkpoint: str = "gap", chosen: list[str] | None = None
+) -> Path:
+    """The reviewer brief for an idea brief at one Discover checkpoint."""
+    chosen = check_lenses(chosen, IDEA_ROLES)
+    p = _paths(base, idea, checkpoint)
+    who = personas_for(base, {"idea": idea}, chosen)
+    picked = [n for n in chosen if not is_persona(n)]
+    lines = [
+        f"# Reviewer brief — {idea}, {checkpoint} checkpoint",
+        "",
+        "You did not write this idea brief. You have no chat history. Judge only the files below.",
+        "Report problems only, each with evidence (a quoted line, L<number> of the brief, a SRC",
+        "cite or a Q-NNN). No praise, no style nits, at most 8 findings, most severe first.",
+        "",
+        "## Look at",
+        CHECKPOINT_FOCUS[checkpoint],
+        "",
+        "## Read only",
+        *(f"- {f}" for f in _idea_files(base, idea)),
+        "",
+        "## Reviewer",
+        f"- gap: {ROLE_BRIEF['gap']}",
+        *(
+            ["", "## Critics for this idea (one more reviewer each)"]
+            + [f"- {name}: {lens_brief(name)}" for name in picked]
+            if picked
+            else []
+        ),
+        *(
+            ["", "## Personas from the brief's People (one more reviewer each)"]
+            + [
+                f"- {name}: {lens_brief(name, entry['text'])} ({entry['line']})"
+                for name, entry in who.items()
+            ]
+            if who
+            else []
+        ),
+        "",
+        "## Severity",
+        "- blocker: the purpose, the people or the direction would be wrong.",
+        "- major: a section is likely wrong, or a real gap the owner should decide on.",
+        "- minor: clarity; safe to agree as is.",
+        "",
+        "## Output: rows for the Findings table",
+        "| # | Role | Severity | Finding | Evidence | Response | Resolution | Reply |",
+        "Leave Response, Resolution and Reply empty; the author fills the first two.",
+        "",
+        "## Reply to a rebuttal (once)",
+        REPLY_RULE,
+    ]
+    fsio.atomic_write(p["brief"], "\n".join(lines) + "\n")
+    return p["brief"]
 
 
 def brief(
@@ -622,10 +762,12 @@ def start(
     independence: str,
     chosen: list[str] | None = None,
     core: tuple[str, ...] = ROLES,
+    checkpoint: str = "gap",
 ) -> Path:
     chosen = check_lenses(chosen, core)
-    p = _paths(base, feat)
-    personas_for(base, frontmatter.parse(p["feature"].read_text(encoding="utf-8")).fm or {}, chosen)
+    p = _paths(base, feat, checkpoint)
+    fm = frontmatter.parse(p["feature"].read_text(encoding="utf-8")).fm or {}
+    personas_for(base, _owner_fm(feat, fm), chosen)
     digest = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
     if p["debate"].is_file():
         old = p["debate"].read_text(encoding="utf-8")
@@ -643,9 +785,10 @@ def start(
         earlier = earlier.replace("## Verdict", "## Earlier verdict", 1)
     else:
         earlier = ""
+    subject = f"idea: {feat}\ncheckpoint: {checkpoint}" if is_idea(feat) else f"feature: {feat}"
     text = (
         "---\n"
-        f'kind: debate\nfeature: {feat}\nreviewed_hash: {digest}\nfinal_hash: ""\n'
+        f'kind: debate\n{subject}\nreviewed_hash: {digest}\nfinal_hash: ""\n'
         f"independence: {independence}\nrounds: 0\ndate: {datetime.date.today().isoformat()}\n"
         f"core: [{', '.join(core)}]\n"
         f"lenses: [{', '.join(chosen)}]\n"
@@ -704,9 +847,9 @@ def _reply_kind(reply: str) -> str:
     return ""
 
 
-def rebuttals(base: Path, feat: str) -> dict[str, list[dict[str, str]]]:
+def rebuttals(base: Path, feat: str, checkpoint: str = "gap") -> dict[str, list[dict[str, str]]]:
     """Each reviewer's rebutted blockers and majors still waiting for its one reply."""
-    p = _paths(base, feat)
+    p = _paths(base, feat, checkpoint)
     if not p["debate"].is_file():
         raise ValueError("no debate record; run `debate.py start` first")
     out: dict[str, list[dict[str, str]]] = {}
@@ -718,15 +861,15 @@ def rebuttals(base: Path, feat: str) -> dict[str, list[dict[str, str]]]:
     return out
 
 
-def check(base: Path, feat: str) -> dict:
-    p = _paths(base, feat)
+def check(base: Path, feat: str, checkpoint: str = "gap") -> dict:
+    p = _paths(base, feat, checkpoint)
     if not p["debate"].is_file():
         return {"finalizable": False, "findings": ["no debate record; run the independent review"]}
     parsed = frontmatter.parse(p["debate"].read_text(encoding="utf-8"))
     fm = parsed.fm or {}
     now = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
     rows = _rows(parsed.body)
-    problems, disputes = [], []
+    problems, disputes, notes = [], [], []
     # A finding may come from a core role or from a lens this record was started with. Records
     # from before light depth had a critic name no core: they were delivery and quality.
     core = tuple(str(x).lower() for x in (fm.get("core") or ROLES))
@@ -782,26 +925,30 @@ def check(base: Path, feat: str) -> dict:
     if not rows and str(fm.get("rounds", "0")) == "0":
         problems.append("no findings and no round recorded; run the reviewers")
     final = str(fm.get("final_hash") or "")
+    # An idea brief keeps growing through Discover: a later edit is a note, not a failure.
+    drift = notes if is_idea(feat) else problems
     if counts["accepted"] and final != now:
         problems.append("fixes were accepted: run `debate.py seal` after editing the draft")
     elif final and final != now:
-        problems.append("the draft changed after sealing; review the change again")
+        drift.append("the draft changed after sealing; review the change again")
     elif not counts["accepted"] and fm.get("reviewed_hash") != now and final != now:
-        problems.append("the draft changed after review; review the change again")
+        drift.append("the draft changed after review; review the change again")
+    subject = {"idea": feat, "checkpoint": checkpoint} if is_idea(feat) else {"feature": feat}
     return {
-        "feature": feat,
+        **subject,
         "independence": fm.get("independence", "unknown"),
         "core": list(core),
         "lenses": extra,
         "counts": counts,
         "disputes": disputes,
         "findings": problems,
+        **({"notes": notes} if is_idea(feat) else {}),
         "finalizable": not problems and counts["blocker_open"] == 0,
     }
 
 
-def seal(base: Path, feat: str) -> str:
-    p = _paths(base, feat)
+def seal(base: Path, feat: str, checkpoint: str = "gap") -> str:
+    p = _paths(base, feat, checkpoint)
     text = p["debate"].read_text(encoding="utf-8")
     now = hashing.draft_hash(p["feature"].read_text(encoding="utf-8"))
     text = re.sub(r"^final_hash:.*$", f"final_hash: {now}", text, count=1, flags=re.M)
@@ -810,6 +957,38 @@ def seal(base: Path, feat: str) -> str:
     text = re.sub(r"^rounds:.*$", f"rounds: {rounds}", text, count=1, flags=re.M)
     fsio.atomic_write(p["debate"], text)
     return now
+
+
+def _idea_main(args, base: Path) -> int:
+    """The same commands for an idea brief at one Discover checkpoint; no pack."""
+    idea = args.idea.split(":")[-1]
+    if not is_idea(idea):
+        raise ValueError(f"{args.idea} is not an idea brief ID (IDEA-<slug>)")
+    if not purpose.brief_path(base, idea).is_file():
+        raise ValueError(f"{idea} has no brief in analysis/ideas/")
+    point = args.checkpoint or "gap"
+    if args.command == "pack":
+        raise ValueError(
+            "an idea brief has no review pack: show the disputes from `check` to the owner "
+            "before the Purpose card"
+        )
+    if args.command == "check":
+        result = check(base, idea, point)
+        print(json.dumps(result, indent=2))
+        return 0 if result["finalizable"] else 1
+    if args.command == "lenses":
+        print(json.dumps(lenses(base, idea, IDEA_ROLES), indent=2))
+        return 0
+    if args.command == "rebuttals":
+        print(json.dumps(rebuttals(base, idea, point), indent=2))
+        return 0
+    out = {
+        "brief": lambda: idea_brief(base, idea, point, args.lens),
+        "start": lambda: start(base, idea, args.independence, args.lens, IDEA_ROLES, point),
+        "seal": lambda: seal(base, idea, point),
+    }[args.command]()
+    print(out.relative_to(base).as_posix() if isinstance(out, Path) else out)
+    return 0
 
 
 @live.fresh_after
@@ -825,11 +1004,19 @@ def main(argv=None):
         action="append",
         default=[],
         help=(
-            "an extra reviewer for this feature (brief, start): a lens, domain:<field> or "
+            "an extra reviewer (brief, start): a lens, domain:<field>, critic:<viewpoint> "
+            "(idea brief only) or "
             "persona:<role from the idea brief's People>; repeat for more"
         ),
     )
-    parser.add_argument("--feat", required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--feat")
+    target.add_argument("--idea", help="an idea brief reviewed during Discover (IDEA-<slug>)")
+    parser.add_argument(
+        "--checkpoint",
+        choices=CHECKPOINTS,
+        help="with --idea: the Discover checkpoint this review is for (default gap)",
+    )
     parser.add_argument("--cwd", default=".")
     parser.add_argument("--scope")
     parser.add_argument("--independence", choices=["subagent", "same-session"], default="subagent")
@@ -839,8 +1026,12 @@ def main(argv=None):
         root = workspace.find_root(cwd)
         if root is None:
             raise ValueError("no workspace")
-        scope = workspace.resolve(root, args.scope, args.feat, cwd)
+        scope = workspace.resolve(root, args.scope, args.feat or args.idea, cwd)
         base = workspace.scope_dir(root, scope)
+        if args.idea:
+            return _idea_main(args, base)
+        if args.checkpoint:
+            raise ValueError("--checkpoint is for an idea brief (--idea)")
         feat = args.feat.split(":")[-1]
         if not _paths(base, feat)["feature"].is_file():
             raise ValueError(f"no feature for {feat}")
