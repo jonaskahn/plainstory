@@ -9,13 +9,16 @@ purpose the owner agrees with, and a Decisions table in it with every choice mad
 
 ## How to run the conversation
 
-- Ask **one or two questions per turn**, never a wall of them. Each question gets 2–4
-  options, a **recommended answer** and what each option changes. The user can reply
-  "ok" to take your recommendation.
+- Ask **one or two questions per turn**, never a wall of them. Open a new idea with 2–3 open
+  questions and no options, because early options steer. After that, each question gets 2–4
+  options, a **recommended answer** and what each option changes. The user can reply "ok" to
+  take your recommendation.
+- Ask about past facts, not opinions: "the last time this happened", not "would you use it".
 - First read what you have (the message, attached files, mockups, earlier Q/DEC records and Decisions rows).
   Do not re-ask facts a source states, but ask once whether the source is still current.
   Still confirm any proposed solution, scope or priority with the owner.
-- Adapt. The next question comes from the last answer, not from a fixed list.
+- Adapt. The next question comes from the last answer and the coverage scan
+  (`references/coverage.md`), not from a fixed list.
 - Write the brief as you go and show it when it changes shape. The user corrects a
   document faster than they answer abstract questions.
 - Say "unknown" when something is unknown. Never invent a number, a date, a user group or a
@@ -35,21 +38,41 @@ People and Success per outcome and note them: each is a likely group at Shape. N
 groups or the split to match a source.
 
 
-## The ground to cover (in roughly this order, skip what is already clear)
+## What to cover
 
-| Area | What you need to know | Typical question |
-|---|---|---|
-| Purpose | Why this exists, in one sentence | "If this works perfectly, what changes for whom?" |
-| People | Who has the problem, who pays, who operates it | "Who uses it daily? Who decides to buy or adopt it?" |
-| Today | How they cope now, and what that costs | "What do they do today instead: phone, Zalo, Excel, an existing tool?" |
-| Pain | The worst part of today, how often, how costly | "Which part hurts most? How often does it happen?" |
-| Why now | What changed, what happens if nothing is built | "What happens if we do nothing for six months?" |
-| Value and appetite | What it is worth and how much effort it deserves | "Is this a two-week pilot or a three-month product?" |
-| Constraints | Existing systems, rules, money, people, deadlines | "Which systems must it live with? (HR system, Jira, payment, ...)" |
-| Success | How you would know it worked | "What would you check after a month to call it a success?" |
-| Riskiest assumption | The belief that kills the idea if it is wrong | "What must be true for this to work that we have not checked?" |
+There is no fixed list of areas. `references/coverage.md` says how to find this idea's open
+points at three levels and ask about the one that matters most:
 
-`references/question-bank.md` has ready-made questions per area and per kind of product.
+- **Common**: what almost every idea must settle (purpose, people, today, pain, success, the
+  riskiest assumption).
+- **Regular**: what this kind of idea usually needs; name them for this idea, with a reason.
+- **Explorer**: creative angles, offered once after the other two are settled.
+
+`references/question-bank.md` has examples of good wording, not questions to ask in order.
+
+## The Discover loop
+
+A bare idea with no documents needs more than a conversation: the owner knows their intent,
+not the market. Discover runs these steps, in order, and loops back when one finds something
+new.
+
+| Step | What it does | Skipped when |
+| --- | --- | --- |
+| 1. Interview | Open questions first, then options; past facts, not opinions (`coverage.md`) | never |
+| 2. Intent check | Job stories and a one-line outcome played back to the owner (`references/intent-check.md`) | never |
+| 3. Assumptions map | What the idea rests on, ranked by importance and evidence (`intent-check.md`) | never; three lines for a small idea |
+| 4. Research | Web research on the open points that matter, every finding cited (`references/research-tracks.md`) | the owner declines, or the material they brought covers it: record the reason with `discover.py decide` |
+| 5. Synthesis | Findings go into the brief as evidence; what research could not settle becomes a question | no research ran |
+| 6. Gap review | What similar products all have, people not covered, how it could fail (`references/critics.md`) | `depth: light`, unless research found table stakes the brief lacks |
+| 7. Critics | Optional independent reviewers at a checkpoint (`references/critics.md`) | unless proposed and the owner says yes, or the owner asks |
+| 8. Purpose card | The owner agrees the brief (below) | never |
+
+- A new question, or a changed intent, from steps 2–7 goes back to the interview for that
+  point only.
+- Research runs once after the intent check, then on demand for a point marked
+  `Unknown — open question`. At most two research rounds per idea: whatever is still unknown
+  stays an open Q record.
+- Research can also run on its own, for one idea or one open point, when the owner asks.
 
 ## Mockups and spec sections are a hypothesis, not the requirement
 
@@ -113,9 +136,11 @@ document, an existing system, a rule?" Import anything new as a source and re-ch
 Discover is done when you can fill the brief's **Purpose card** and the owner agrees:
 
 - One-sentence purpose: actor, situation, result, and why it matters.
+- An Intent section the owner confirmed (job stories and the one-line outcome).
 - The direction chosen (build / configure / test first / do less), with the reason.
 - The appetite: light or full process, and the rough size of the first release.
 - The value: how it makes or saves money (blocking at `depth: full`).
+- Every Riskiest assumption line cites evidence (`SRC-NNNN`), a planned test, or a Q.
 - No open **blocking** question on the idea (`references/clarity-gate.md`).
 
 Check it with `scripts/discover.py check IDEA-<slug>`, then record the owner's yes with
@@ -127,11 +152,15 @@ question on the idea is open.
 
 ## Depth
 
-- `depth: light` (a wrong feature is cheap to fix): cover Purpose, People, Today, Pain, Success
-  and the riskiest assumption. Usually 4–8 short exchanges.
+- `depth: light` (a wrong feature is cheap to fix): the common level, plus the regular points
+  you named for this idea. Research on the tracks the owner agrees; a gap review only when
+  research found table stakes the brief lacks. Usually 4–8 short exchanges.
 - `depth: full` (a wrong feature is costly for this idea, for a reason you can name from the
-  idea itself): cover every area. Consider an interview, observation or a workshop when the
-  conversation cannot settle a conflict between roles.
+  idea itself): the common and regular levels, research on the agreed tracks, and a gap
+  review. Consider an interview, observation or a workshop when the conversation cannot
+  settle a conflict between roles.
+- Either depth: offer the explorer level once, and propose critics where
+  `references/critics.md` says so.
 
 ## Sources are material, not the analysis
 

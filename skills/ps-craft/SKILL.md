@@ -82,19 +82,20 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    Intended = `observed`. Sources disagree → `divergent` plus a Q. Show every row; `confirm
    <target> --confirmed-by-owner` only after the owner confirmed what was shown.
 3. **Discover** (`references/discover.md`). Start the brief from `assets/idea-brief.md` at once.
-   One or two questions per turn, each with options and a recommended answer
-   (`references/question-bank.md`): purpose, people, today's workaround, the worst pain, why
-   now, value and appetite, constraints and existing systems, success, the riskiest
-   assumption, and **the whole scope wanted now**. Mockups and spec sections are a hypothesis:
-   map each to the pain it removes; they never set the split. Offer 2–3 directions (build /
-   configure / test first / do less). Push back once where you see a risk. A question the owner
-   answers in the conversation becomes a row of the brief's Decisions table (`discover.py
-   decide IDEA-<slug> --question … --answer … --by <who>`; create the brief file first), with
-   no Q or DEC file. A question left open, or waiting on someone, is a Q record (`record.py q
-   new --affects IDEA-<slug>` with `--option`, `--default`, `--default-why`); its later answer
-   goes through `record.py q answer` (it writes the DEC). Never invent a number, user group or non-goal: unknown stays `Unknown —
-   open question` (the real Q ID only after `record.py q new` returns it). Run
-   `scripts/discover.py check` until no errors; talk through each `discuss` point.
+   Run the Discover loop: interview at the level the matter needs (`references/coverage.md`:
+   Common, Regular, Explorer), open questions first, then one or two per turn with options and
+   a recommended answer; intent check and assumptions map; research where evidence is missing
+   (or on its own); gap review; critics only on the owner's yes. Cover **the whole
+   scope wanted now**. Mockups and spec sections are a hypothesis: map each to the
+   pain it removes; they never set the split. Offer 2–3 directions (build / configure / test
+   first / do less); push back once where you see a risk. An answered question becomes a
+   row of the brief's Decisions table (`discover.py decide IDEA-<slug> --question … --answer …
+   --by <who>`; create the brief file first), with no Q or DEC file. A question left open is a
+   Q record (`record.py q new --affects IDEA-<slug>` with `--option`, `--default`,
+   `--default-why`); its answer goes through `record.py q answer`. Never invent a number, user
+   group or non-goal: unknown stays `Unknown — open question` (the real Q ID only after
+   `record.py q new` returns it). Run `scripts/discover.py check` until no errors; talk
+   through each `discuss` point.
    **Stop: the owner agrees the brief, led by its Purpose card** (`discover.py show
    IDEA-<slug>`, then `discover.py agree IDEA-<slug> --hash <shown> --by <who>`; also from the
    console's "Agree the purpose").
