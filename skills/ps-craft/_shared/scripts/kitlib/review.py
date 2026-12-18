@@ -148,26 +148,23 @@ def _write_dor(draft_path: Path, text: str) -> None:
     goal, rules, nfr = section("Goal"), section("Business rules"), section("Non-functional")
     ui, questions = section("UI/UX"), section("Open questions")
     ac = markdown.ac_blocks(sections.get("Acceptance criteria"))
+
+    def absent_or(text: str, ok: bool) -> bool:
+        # Only Goal and Acceptance criteria are required; an absent or empty section passes.
+        return not text.strip() or text.strip().lower().startswith("none") or ok
+
     # A business objective is checked at publish (L-005), not here.
     checks = [
         ("At least two acceptance criteria", len(ac) >= 2),
+        ("Rules have a worked example", absent_or(rules, "Example:" in rules)),
+        ("Non-functional states a measure", absent_or(nfr, any(c.isdigit() for c in nfr))),
         (
-            "Rules have a worked example or an explicit none",
-            "Example:" in rules or rules.strip().lower().startswith("none"),
+            "UI names the four states",
+            absent_or(
+                ui, all(word in ui.lower() for word in ("default", "empty", "loading", "error"))
+            ),
         ),
-        (
-            "Non-functional states a measure or an explicit none",
-            any(char.isdigit() for char in nfr) or nfr.strip().lower().startswith("none"),
-        ),
-        (
-            "UI names the four states or an explicit none",
-            all(word in ui.lower() for word in ("default", "empty", "loading", "error"))
-            or ui.strip().lower().startswith("none"),
-        ),
-        (
-            "Open questions are resolved or explicitly none",
-            questions.strip() == "None" or questions.strip().lower().startswith("none"),
-        ),
+        ("Open questions are resolved", absent_or(questions, questions.strip() == "None")),
         ("Goal has no placeholder brackets", "<" not in goal),
     ]
     lines = ["# Definition of ready", ""]

@@ -22,5 +22,7 @@ Then the response is fast
 - Response time is below 900 ms under 80 concurrent buyers.
 ## UI/UX
 None — this entry is handled by the support desk.
+## Out of scope
+- Exchanges for another size
 ## Open questions
 None

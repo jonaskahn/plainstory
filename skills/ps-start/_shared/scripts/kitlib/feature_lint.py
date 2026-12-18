@@ -142,7 +142,12 @@ def _nones(doc, ctx, emit) -> None:
         if not text:
             continue
         if _NONE.match(text):
-            emit("L-078", f"{name} is bare None; say None — and why", doc.line(name), doc.spec_id)
+            emit(
+                "L-078",
+                f"{name} is bare None; drop the section, or say None — and why",
+                doc.line(name),
+                doc.spec_id,
+            )
         elif text.lower().startswith("none") and legacy and not cite.find(text):
             emit("L-078", f"{name} cites no source line", doc.line(name), doc.spec_id)
     if coverage is None:

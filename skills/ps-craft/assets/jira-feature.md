@@ -28,7 +28,7 @@ As a <role>, I want <capability>, so that <outcome>. Business objective: <BO-ID>
 
 ## Context
 
-<Required content or None — reason, with a source citation when the feature was compiled.>
+<Background the team needs, with a source citation when the feature was compiled.>
 
 ## Acceptance criteria
 
@@ -50,7 +50,7 @@ As a <role>, I want <capability>, so that <outcome>. Business objective: <BO-ID>
 
 ## Edge cases and error behavior
 
-<Required content or None — reason.>
+<Each edge case or error and what the user sees.>
 
 ## Non-functional
 
@@ -58,17 +58,17 @@ As a <role>, I want <capability>, so that <outcome>. Business objective: <BO-ID>
 
 ## UI/UX
 
-<Four UI states (default, empty, loading, error) or None — reason.>
+<Four UI states: default, empty, loading, error.>
 
-Visuals: <one line per mockup, Figma link, screenshot or diagram, or None — no visual supplied>
+Visuals: <one line per mockup, Figma link, screenshot or diagram>
 
 ## Out of scope
 
-<Required content or None — reason.>
+- <Excluded capability> — reason: <why>.
 
 ## Dependencies and relations
 
-<Required content or None — reason.>
+<Features, systems or contracts this one needs.>
 
 ## Open questions
 

@@ -113,15 +113,15 @@ RULE_HELP = {
     "L-007": "Each AC needs Given, When and Then in that order.",
     "L-008": "Each AC needs an observable detail: a number or a quoted literal.",
     "L-009": "Vague words (fast, robust, some) need an actor, threshold and condition.",
-    "L-010": "An NFR needs a metric, a numeric threshold and a condition, or `None — reason`.",
+    "L-010": "An NFR needs a metric, a numeric threshold and a condition.",
     "L-011": "Each business rule needs a worked `Example:` line.",
-    "L-012": "List the four UI states or `None` with a reason.",
-    "L-013": "Add at least one exclusion to Out of scope with a `reason:`.",
+    "L-012": "A UI/UX section lists the four UI states.",
+    "L-013": "Each exclusion in Out of scope has a `reason:`.",
     "L-014": "Resolve `[NEEDS CLARIFICATION]`: over three block a draft, any blocks review.",
     "L-015": "Move implementation choices (SQL, endpoint, React) out of requirements.",
     "L-016": "The status must be valid for the document type.",
     "L-017": "AC IDs must match the feature, number 1..N, and keep withdrawn ones as tombstones.",
-    "L-018": "Open questions must read `None` before publish or ready-for-dev.",
+    "L-018": "Open questions must be gone or read `None` before publish or ready-for-dev.",
     "L-024": "Diagrams use full borders; a lone border on one side is not allowed.",
     "L-037": "A feature maps to exactly one Tracker key and a published feature has a mapping.",
     "L-038": "A snapshot needs the feature sections in order. DoR and Identity may follow.",
@@ -770,11 +770,16 @@ def lint_document(doc, ctx):
                 r'\d|"[^"\n]+"|“[^”\n]+”|(?<!\w)\x27[^\x27\n]+\x27|\x60[^\x60\n]+\x60', ac.text
             ):
                 emit("L-008", f"{acid}: add a number or observable literal", ac.line, acid)
+        # Only Goal and Acceptance criteria are required: an absent section is not checked.
         ui = doc.text("UI/UX")
-        if not re.search(r"\bNone\s*[—–-]\s*\S", ui, re.I) and not all(
-            re.search(rf"\b{s}\b", ui, re.I) for s in ("default", "empty", "loading", "error")
+        if (
+            ui.strip()
+            and not re.search(r"\bNone\s*[—–-]\s*\S", ui, re.I)
+            and not all(
+                re.search(rf"\b{s}\b", ui, re.I) for s in ("default", "empty", "loading", "error")
+            )
         ):
-            emit("L-012", "list four UI states or None with a reason", doc.line("UI/UX"))
+            emit("L-012", "list the four UI states, or drop the section", doc.line("UI/UX"))
         registry = task_validation.asset_rows(ctx.base)
         listed = [r.id for v in sequence(fm.get("assets")) for r in ids.find_refs(str(v))]
         shown = doc.text("Context") + "\n" + doc.text("UI/UX")
@@ -790,12 +795,16 @@ def lint_document(doc, ctx):
                     "L-067", f"add {asset} ({kind}) to assets: and UI/UX", doc.line("UI/UX"), asset
                 )
         scope_out = doc.text("Out of scope")
-        if not feature_lint.is_reasoned_none(scope_out):
+        if scope_out.strip() and not feature_lint.is_reasoned_none(scope_out):
             items = [line for line in scope_out.splitlines() if re.match(r"\s*[-*] ", line)]
             if not items or any(not re.search(r"reason:\s*\S", line, re.I) for line in items):
-                emit("L-013", "add at least one exclusion with reason:", doc.line("Out of scope"))
+                emit(
+                    "L-013",
+                    "give each exclusion a reason:, or drop the section",
+                    doc.line("Out of scope"),
+                )
         questions = doc.text("Open questions").strip()
-        resolved = questions == "None" or feature_lint.is_reasoned_none(questions)
+        resolved = questions in ("", "None") or feature_lint.is_reasoned_none(questions)
         if fm["status"] in {"ready-to-publish", "published", "ready-for-dev"} and not resolved:
             emit("L-018", "resolve Open questions to None", doc.line("Open questions"))
     markers = doc.body.count("[NEEDS CLARIFICATION")
@@ -866,12 +875,6 @@ def lint_document(doc, ctx):
         nfr_items = []  # "None — reason": no NFR was stated for this feature
     else:
         nfr_items = [s for s in re.split(r"\n(?=\s*[-*] )", nfr_text) if s.strip()]
-    if doc.feature_doc and not nfr_items and not stated_none:
-        emit(
-            "L-010",
-            "supply metric, threshold and operating condition",
-            doc.line("Non-functional"),
-        )
     for item in nfr_items:
         metric = re.search(
             r"\b(response|latency|time|uptime|availability|throughput|contrast|wcag|retain|retention|rto|rpo|error|rate|records|requests|percentile|p\d+)\b",

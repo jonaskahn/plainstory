@@ -16,6 +16,9 @@
 - `ps-craft` accept: `review.py accept` confirms the feature's tasks in the same step when they
   were written for the accepted draft, its group is accepted and the task check passes; its
   `tasks` answer says what is left otherwise. A change in place needs one yes, not two.
+- Features: only Goal and Acceptance criteria are required. Any other section is written only
+  when it has real content, with no `None — reason` filler; the lints and the readiness
+  checklist skip a section that is absent.
 
 ## 0.1.0
 

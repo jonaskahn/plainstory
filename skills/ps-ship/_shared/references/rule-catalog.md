@@ -27,7 +27,7 @@ Exit 0 pass; 2 usage or unexpected checker failure. No network.
 | Records and folders | L-058 unknown top-level folder (warning); L-059 a question without `affects`; L-060 a decision without decider and evidence; L-061 decider not in the manifest approvers (both a warning when sign-off is optional, an error when required) |
 | Graph and order | L-048 task trace; L-049 graph stale or missing; L-050 a dependency breaks the work order (later group, missing feature, cycle; across projects: an unknown project, a feature with no feature, a cycle through any project); L-053 absolute registry path |
 | Acceptance criteria | L-006 at least two active criteria; L-005 BO reference; L-007 Given/When/Then order; L-008 observable literal; L-014 clarification markers; L-017 numbered AC heading |
-| Business rules and NFRs | L-010 metric, threshold, condition; L-011 worked example; L-012 UI states; L-013 exclusions with reason |
+| Business rules and NFRs | L-010 metric, threshold, condition; L-011 worked example; L-012 UI states; L-013 exclusions with reason (each only when its section is present: a feature needs only Goal and Acceptance criteria) |
 | Wording and leakage | L-009 vague word, ambiguous pronoun, unqualified "secure"; L-015 implementation choice; L-024 lone-side borders in a diagram |
 | Publish contract | L-018 open questions resolved; L-037; L-045 (met by a fresh accept when sign-off is optional) |
 | Snapshot and drift | L-038 snapshot sections; L-039 contract checks; L-041/L-042 published draft changed without a CR; L-044 Jira status mapping |

@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kitlib import frontmatter, graph, hashing, recap, schema, tables, workspace
+from kitlib import frontmatter, graph, hashing, recap, review, schema, tables, workspace
 from tests.support import put, put_tasks
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -152,6 +152,22 @@ class RuleTests(unittest.TestCase):
         self.check_rule(
             "L-018", doc(GOOD.replace("## Open questions\nNone", "## Open questions\nWho decides?"))
         )
+
+    def test_lean_feature_needs_only_goal_and_criteria(self):
+        head, rest = GOOD.split("## Context", 1)
+        criteria = "## Acceptance criteria" + rest.split("## Acceptance criteria", 1)[1]
+        lean = head + criteria.split("## Business rules", 1)[0]
+        rules = {f.rule for f in self.findings(doc(lean))}
+        self.assertFalse(rules & {"L-010", "L-012", "L-013", "L-018"}, rules)
+        self.assertTrue(schema.feature_section_names(["Goal", "Acceptance criteria"]))
+        self.assertTrue(schema.feature_section_names(["Goal", "Acceptance criteria", "Identity"]))
+        self.assertFalse(schema.feature_section_names(["Goal", "Context"]))
+        self.assertFalse(schema.feature_section_names(["Acceptance criteria", "Goal"]))
+        self.assertFalse(schema.feature_section_names(["Goal", "Goal", "Acceptance criteria"]))
+        draft = self.base / "features/general/FEAT-001.md"
+        draft.parent.mkdir(parents=True, exist_ok=True)
+        review._write_dor(draft, lean)
+        self.assertNotIn("- [ ]", (self.base / "review/FEAT-001/dor.md").read_text())
 
     def test_l024(self):
         self.check_rule(
