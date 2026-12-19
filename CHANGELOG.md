@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.1)
+## 0.2.1 — Udon
 
 - `ps-craft` Discover: questions adapt to the matter instead of a fixed list. A coverage scan
   marks each area Clear, Partial or Missing, and the interview works at three levels: Common
