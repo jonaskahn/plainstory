@@ -262,7 +262,7 @@ LENSES: dict[str, tuple[str, tuple[str, ...]]] = {
 SEVERITY = ("blocker", "major", "minor")
 RESPONSE = ("accepted", "rebutted", "open")
 EVIDENCE = re.compile(
-    r"(AC-\d{3}-\d+|BR-\d{3}|N?FR-[A-Z]{2,5}-\d{3}|SRC-\d{4}:L\d+|CODE:\S+|Q-\d{3}|L\d+|§)"
+    r"(AC-\d{3}-\d+|BR-\d{3}|N?FR-[A-Z]{2,5}-\d{3}|SRC-\d{4}:L\d+|Q-\d{3}|L\d+|§)"
 )
 
 ROLE_BRIEF = {
@@ -333,20 +333,6 @@ def _questions(base: Path, feat: str) -> list[str]:
     return out
 
 
-def _analyses(base: Path, feat: str, fm: dict) -> list[str]:
-    """Analysis files for this feature: by target, or cited by path in it or its target."""
-    target = str(fm.get("changes") or "").split(":")[-1]
-    texts = [_paths(base, f)["feature"] for f in (feat, target) if f]
-    cited = " ".join(t.read_text(encoding="utf-8") for t in texts if t.is_file())
-    out = []
-    for a in sorted((base / paths.ANALYSIS / "as-is").glob("*.analysis.md")):
-        rel = a.relative_to(base).as_posix()
-        afm = frontmatter.parse(a.read_text(encoding="utf-8")).fm or {}
-        if rel in cited or str(afm.get("target", "")).split(":")[-1] in (feat, target):
-            out.append(rel)
-    return out
-
-
 def pack(base: Path, feat: str) -> Path:
     p = _paths(base, feat)
     feature_doc = p["feature"].read_text(encoding="utf-8")
@@ -381,9 +367,6 @@ def pack(base: Path, feat: str) -> Path:
         lines.append("First review: the whole feature is new to you.")
     qs = _questions(base, feat)
     lines += ["", "## Assumptions and open questions", *(f"- {q}" for q in qs or ["None"])]
-    if fm.get("changes") or fm.get("origin") == "as-is":
-        lines += ["", "## Existing behaviour", "Read the analysis gap table before finalizing:"]
-        lines += [f"- {a}" for a in _analyses(base, feat, fm)] or ["- None found"]
     result = check(base, feat) if p["debate"].is_file() else None
     lines += ["", "## Independent review"]
     if result is None:
@@ -705,7 +688,6 @@ def brief(
     if fm.get("changes"):
         t = str(fm["changes"]).split(":")[-1]
         files.append(paths.feature_doc(base, t).relative_to(base).as_posix())
-    files += _analyses(base, feat, fm)
     idea = _idea_file(base, fm)
     if who and idea is not None:
         # A persona needs the brief's People and Today to know how its person really works.

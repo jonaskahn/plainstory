@@ -1,13 +1,13 @@
 ---
 name: ps-craft
-description: "Turns raw material (notes, docs, tickets, mockups, existing behaviour) into features with acceptance criteria and their tasks, plus questions, decisions, change requests and diagrams. Works through conversation: discover the need, split it into groups and milestones, write each feature, review it for the owner's accept, then write and confirm its tasks. Explains technical concerns in plain words with a suggested approach and records the owner's choice. Use when importing material, analysing existing behaviour, shaping an idea, writing, reviewing or changing a feature (FEAT-001), splitting tasks, or drawing a diagram. Runs through confirmed tasks unless a step is named. Do NOT use for publishing to Jira, GitHub or GitLab or syncing status (use ps-ship), opening the console (use ps-view), or writing code."
+description: "Turns raw material (notes, docs, tickets, mockups, a legacy register) into features with acceptance criteria and their tasks, plus questions, decisions, change requests and diagrams. Works through conversation: discover the need, split it into groups and milestones, write each feature, review it for the owner's accept, then write and confirm its tasks. Explains technical concerns in plain words with a suggested approach and records the owner's choice. Use when importing material, shaping an idea, writing, reviewing or changing a feature (FEAT-001), splitting tasks, or drawing a diagram. Runs through confirmed tasks unless a step is named. Do NOT use for publishing to Jira, GitHub or GitLab or syncing status (use ps-ship), opening the console (use ps-view), or writing code."
 ---
 
 # ps-craft
 
 Paths: every path here is inside this skill's own folder, the one that holds this SKILL.md. `_shared/…` means `<skill folder>/_shared/…`; there is no `skills/_shared/`. Never resolve these paths from the project's working directory.
 
-The BA role. Phases: intake → as-is → **discover** → shape → features → review → tasks.
+The BA role. Phases: intake → **discover** → shape → features → review → tasks.
 Most effort goes into Discover: understand the problem, offer perspectives, push back, and
 settle every open question before anything is split. Quality first: nothing is split with a
 blocking question open, nothing is accepted with an open question, no feature gets tasks
@@ -32,7 +32,7 @@ Every other file only when a step or a table below names it.
 
 `inputs/sources/` snapshots and raw copies, `inputs/assets/`, the material profile
 (`.metadata/material/`) and its map (`analysis/material/MAP.md`) through `scripts/intake.py`,
-`analysis/` (ideas, as-is), `features/<group>/FEAT-NNN.md`
+`analysis/` (ideas, research, material), `features/<group>/FEAT-NNN.md`
 (the feature and its `## Tasks`), `diagrams/`, `review/FEAT-NNN/`, feature front matter labels (milestone, tags),
 `questions/`, `decisions/`, `changes/` and reservations only via `_shared/scripts/record.py` (`--dry-run` first), registry
 rows and RTM columns via scripts. Never an `INDEX.md`: `finish.py` generates every board.
@@ -45,9 +45,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 
 0. **Existing project.** Before a new feature, changed scope or new source, follow
    `references/repository-context.md`: offer scan / selected material / describe; ask before
-   the first scan; reconcile with current items before reserving IDs. When a phase needs
-   code, run `scripts/analyze.py roots`; list detected unregistered roots, ask once, then
-   `roots --add <path> ...`. No code anywhere is fine.
+   the first scan; reconcile with current items before reserving IDs.
 1. **Intake** (idea text, files, tracker issues, email). Before Discover, import everything the
    user gave or pointed to. When ps-start did not ask, ask once "What material do you have
    for this?" (several picks, "nothing yet" is fine).
@@ -70,15 +68,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
      quoting both sources (`record.py q new --raised-from SRC-…`), never a winner. Changed
      logic in an accepted feature → `scripts/impact.py` saves a proposed impact; the change
      itself goes through Changes, below.
-2. **As-is** (code exists, or the request changes, fixes or completes existing behaviour).
-   No `inventory.md`, or the user wants an overview → `scripts/analyze.py inventory`; show the
-   top candidates and let the user pick. Then `scripts/analyze.py area <keywords>`, read only the
-   listed files (docs first, then code and tests, `references/method.md`), and
-   `scripts/analyze.py new <FEAT-NNN|slug>`. One Criteria row per observable behaviour; cite
-   code with `scripts/analyze.py cite <root>/<path> --lines A-B`. Code-only behaviour:
-   Intended = `observed`. Sources disagree → `divergent` plus a Q. Show every row; `confirm
-   <target> --confirmed-by-owner` only after the owner confirmed what was shown.
-3. **Discover** (`references/discover.md`). Start the brief from `assets/idea-brief.md` at once.
+2. **Discover** (`references/discover.md`). Start the brief from `assets/idea-brief.md` at once.
    Run the Discover loop: interview at the level the matter needs (`references/coverage.md`:
    Common, Regular, Explorer), open questions first, then a few per turn with options and
    a recommended answer; intent check and assumptions map; research where evidence is missing
@@ -96,7 +86,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    **Stop: the owner agrees the brief, led by its Purpose card** (`discover.py show
    IDEA-<slug>`, then `discover.py agree IDEA-<slug> --hash <shown> --by <who>`; also from the
    console's "Agree the purpose").
-4. **Shape: plan everything, cut milestones.** Split the whole scope into the fewest slices that
+3. **Shape: plan everything, cut milestones.** Split the whole scope into the fewest slices that
    each ship alone, one thin end-to-end slice first (`references/invest.md`). Then milestones:
    **first ask whether they already exist** (on the tracker or in the person's plan). Yes: use
    theirs, by their names. No: suggest a set (`m1` is the smallest outcome a person can use;
@@ -114,7 +104,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    name; another project's feature in `depends_on` keeps its prefix
    (`_shared/references/projects.md`). A feature in the wrong group: `record.py regroup FEAT-NNN
    --group '<name>'`; in the wrong milestone: `record.py label FEAT-NNN --milestone <m>`.
-5. **Features round (parallel).** `_shared/scripts/chain.py gate features` (exit 1 while an
+4. **Features round (parallel).** `_shared/scripts/chain.py gate features` (exit 1 while an
    earlier group's features are not all accepted). Write every feature of the group in one
    `_shared/scripts/batch.py` run, one worker per feature, `workers` at a time. Each starts
    once what it `depends_on` is settled (`references/parallel-spec.md`). Write one feature
@@ -140,9 +130,9 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    - **Clarity gate** (`references/clarity-gate.md`): one clear purpose, ships alone, zero
      open questions or unresolved conflicts, every assumption labelled and owner-accepted.
      Not clear → ask now, or back to Discover.
-6. **Review.** No feature named → every row of `graph.py board --station review --format
+5. **Review.** No feature named → every row of `graph.py board --station review --format
    json`. Machine gates first: `_shared/scripts/ps_lint.py --gate review` and DoR; a failing
-   gate sends the item back to step 5. Then the independent review (`references/debate.md`);
+   gate sends the item back to step 4. Then the independent review (`references/debate.md`);
    `debate.py` reads the depth and briefs the core reviewers it calls for. Pick up to three lenses and up to
    two personas (`persona:<role>`, someone from the idea brief's People, walking the criteria in
    their real usage context), and say why in a line each (`scripts/debate.py lenses` is a hint
@@ -158,7 +148,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    hash are confirmed in the same accept once the group is accepted and `chain.py check`
    passes; otherwise it says what is left. `signoff: required`: `verify`, then `promote`. A
    changed draft after the accept opens a fresh round; the old hash never carries over.
-7. **Tasks.** Gate: `_shared/scripts/chain.py gate tasks --feat FEAT-NNN`. Current milestone
+6. **Tasks.** Gate: `_shared/scripts/chain.py gate tasks --feat FEAT-NNN`. Current milestone
    first. Write all ready features in one `batch.py --round tasks` run. Format:
    `references/task-format.md` (lean: Traces to, Depends on, one-line Do; no file names; the
    feature's `draft_hash` as `tasks_hash`). Output: the `## Tasks` section at the end of
@@ -205,7 +195,7 @@ build team can settle it). Never keep a technical concern only in the chat.
 ## Stop when
 
 The Purpose card, the split and its milestones, the finalize, the tasks confirm, a blocking
-question, a technical concern's outcome, a scope-changing choice, ambiguous scope, registration of code roots, sensitive
+question, a technical concern's outcome, a scope-changing choice, ambiguous scope, sensitive
 retention, leakage that needs the owner's wording, a change request whose base hash is stale.
 
 ## Finish
@@ -242,7 +232,6 @@ around it (`handoff.md`, "Hand back").
 | Citations: stamp, quote, verify, rebase | _shared/references/capabilities/citations.md |
 | Lint gates, exit codes, findings | _shared/references/capabilities/quality.md |
 | When a diagram is drawn at each step; SVG and PNG twin | _shared/references/capabilities/visuals.md |
-| How to read code for behaviour, statuses, confidence | references/method.md |
 | Existing repository docs, new features and reconciliation | references/repository-context.md |
 | Writing ACs, rules, NFR thresholds | references/ac-writing.md; references/ears.md; references/business-rules.md; references/nfr-defaults.md |
 | Drawing (chip says needs or check) | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md |
@@ -251,4 +240,4 @@ around it (`handoff.md`, "Hand back").
 | Debate roles, lenses and personas picked per feature, the reviewer's reply, rounds, severity, independence | references/debate.md |
 | Formal sign-off evidence | references/approval-evidence.md |
 | Gate table by sign-off mode | _shared/references/governance.md |
-| A step above is unclear or a script errors | the phase's file: discover/shape references/procedure.md; intake references/ingest-procedure.md; as-is references/analyze-procedure.md; features and tasks references/feature-procedure.md; review references/review-procedure.md |
+| A step above is unclear or a script errors | the phase's file: discover/shape references/procedure.md; intake references/ingest-procedure.md; features and tasks references/feature-procedure.md; review references/review-procedure.md |

@@ -26,8 +26,8 @@ import subprocess  # noqa: E402
 from kitlib import activity, live, paths, recap, workspace  # noqa: E402
 
 # One row per public skill. ps-craft runs the BA line, so it takes the union of every phase
-# gate: the narrowest gate that still lets its automatic review pass. Its `analyze` flag runs
-# the gap-table check for the items it was given, and its `status` flag saves the board.
+# gate: the narrowest gate that still lets its automatic review pass. Its `status` flag saves
+# the board.
 CONF = {
     "ps-start": {"gate": "draft", "data": ["project"], "status": True, "style": []},
     "ps-craft": {
@@ -35,7 +35,6 @@ CONF = {
         "data": ["sources", "registry", "quality", "tasks"],
         "style": ["analysis/", "epics/", "features/"],
         "status": True,
-        "analyze": True,
     },
     "ps-ship": {"gate": "publish", "data": ["registry", "quality"], "style": []},
 }
@@ -282,49 +281,6 @@ def main(argv=None):
             base,
         )
         report["checkpoint"] = _tail(cp.stdout + cp.stderr, 2)
-
-    # ps-craft: the gap table for the named items, not the board, decides what comes next.
-    # No item was given, so the phase gates alone decide; fall through to the text hand-off.
-    if conf.get("analyze") and a.item:
-        scripts = _skill_scripts(a.skill)
-        results = {}
-        for item in a.item:
-            done = _run([str(scripts / "analyze.py"), "check", item, "--cwd", str(base), *sc], base)
-            try:
-                results[item] = json.loads(done.stdout)
-            except ValueError:
-                results[item] = {"findings": _tail(done.stderr, 2) or ["check failed"], "ask": []}
-        report["analysis"] = results
-        findings = [f"{i}: {f}" for i, r in results.items() for f in r.get("findings", [])]
-        asks = [{"item": i, **q} for i, r in results.items() for q in r.get("ask", [])]
-        if findings and not a.repaired:
-            handoff = {"mode": "repair", "reason": "; ".join(findings[:4])}
-        elif findings:
-            handoff = {
-                "mode": "stop",
-                "reason": "analysis still invalid: " + "; ".join(findings[:3]),
-            }
-        elif asks:
-            handoff = {
-                "mode": "stop",
-                "reason": "confirm the displayed analysis rows; evidence is not owner acceptance",
-                "waiting": asks,
-            }
-        else:
-            handoff = {
-                "mode": "continue",
-                "next_skill": "ps-craft",
-                "items": a.item,
-                "reason": "; ".join(f"{i}: {r['recommend']}" for i, r in results.items()),
-            }
-        handoff["say"] = (
-            f"→ ps-craft for {', '.join(a.item)}"
-            if handoff["mode"] == "continue"
-            else "Paused: " + handoff["reason"]
-        )
-        report["handoff"] = handoff
-        print(json.dumps(report, indent=2, sort_keys=True))
-        return 0
 
     cmd = [f"{s}/handoff.py", "next", "--cwd", str(base), *sc, "--done", a.skill]
     if len(a.item) == 1:

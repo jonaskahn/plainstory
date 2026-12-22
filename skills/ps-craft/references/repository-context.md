@@ -17,7 +17,7 @@ already chose explicitly this session:
 2. Selected material: user names files, directories or existing Plainstory items; no broad scan.
 3. Describe first: the user's message is the description when it already states the change.
    Otherwise ask actor, desired outcome and must-not-change constraints; inspect only the
-   relevant area after agreeing the scope. Unknown answers stay unknown.
+   relevant documents after agreeing the scope. Unknown answers stay unknown.
 
 No answer means no scan. In any phase the user can request evidence, correct an
 interpretation, change scope or leave a decision unresolved. Asking is not restricted to
@@ -52,7 +52,7 @@ existing groups, features with their tasks, plans and records with scope-qualifi
 Mentioned IDs and filename/title overlap are candidate matches only. Verify aliases, source
 citations and scope in the graph; identical titles or numeric IDs never establish identity.
 
-Show three categories: documented intent, observed implementation, unresolved context.
+Show two categories: documented intent and unresolved context.
 For each relevant document/finding ask for one action, with evidence and consequences:
 - Link as evidence to a confirmed existing item.
 - Extend an unpublished feature, following its current review/approval rules.
@@ -71,13 +71,8 @@ and link through existing source/trace fields. Reuse matching snapshots rather t
 second copy. Published conflicts become Q/CR proposals, not automatic winners. Discovery
 writes no graph relation automatically. New items follow feature → tasks.
 
-## Analyse the requested delta
-
-Register only confirmed code roots. Run inventory/area for the agreed area, then read docs,
-relevant code and tests. An unread area is unknown, not missing. Cite exact evidence; static
-code does not prove a deployed result. Existing plans show intent, not execution or completion.
-Show all analysis rows for confirmation; `check` never accepts a row. After the owner confirms
-the displayed current analysis, use `analyze.py confirm <target> --confirmed-by-owner`.
+Plainstory reads documents, never code. An unread document is unknown, not missing. Existing
+plans show intent, not execution or completion.
 
 ps-craft remains BA: it never chooses tools or changes the code. Review, runtime installs, workspace upgrades and
 publication keep their own fresh confirmations.

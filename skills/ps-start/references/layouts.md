@@ -31,7 +31,6 @@ there is used; several are an ask (exit 3) that lists them, answered with `--cwd
     ├─ analysis/         what we understood
     │  ├─ ideas/         IDEA-<slug>.md briefs
     │  ├─ material/      MAP.md, the picture of the imported material
-    │  ├─ as-is/         <target>.analysis.md, how existing behaviour works
     │  ├─ baseline/      the legacy register
     │  └─ candidates/    worker files, assignment.tsv
     ├─ features/         what we build

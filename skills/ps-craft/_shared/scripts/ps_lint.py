@@ -1065,7 +1065,6 @@ def discover(base, ignore=()):
         "console",
         "node_modules",
         "tasks",
-        "as-is",  # analysis files: checked by ps-craft (analyze.py check)
         "material",  # the generated material map: written by ps-craft (intake.py)
         "review",  # review packs and debate records: checked by ps-craft
         *(str(i).strip("/") for i in ignore),

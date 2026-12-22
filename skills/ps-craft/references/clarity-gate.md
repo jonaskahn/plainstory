@@ -28,8 +28,7 @@ for non-blocking items and always shows as `agent`. A blocking question needs `h
   matters. If it needs "and" to describe two results, it is two features or one too big.
 - **It ships alone** once its `depends_on` features are done: it can be built, tested and shown
   with nothing else. If not, merge it with its partner or reslice.
-- **Zero open questions** on it, and zero unresolved source conflicts (`divergent` rows in an
-  as-is analysis have a DEC).
+- **Zero open questions** on it, and zero unresolved source conflicts (each has a DEC).
 - **Every assumption is labelled** with its Q record and the owner's acceptance.
 - **Every acceptance criterion is testable** and traces to a source, an answered Q or a DEC.
 

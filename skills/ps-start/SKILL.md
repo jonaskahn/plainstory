@@ -100,7 +100,6 @@ resulting state.
 | Route table, edge states | references/routing.md |
 | Register or legacy baseline present | references/brownfield.md |
 | Adopt an existing repository or add a feature; discovery and reconciliation | ../ps-craft/references/repository-context.md |
-| Existing code or feature; gap shapes | ../ps-craft/references/method.md |
 | The project folder; folders; boards; manifest fields | references/layouts.md; references/manifest-schema.md |
 | Groups, milestones, tags, rounds, waves, changes | _shared/references/chain.md |
 | Spec history with the code or local only; what git ignores | _shared/references/checkpoint.md |

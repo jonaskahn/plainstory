@@ -1,4 +1,4 @@
-"""Pre-ship verification rows (kitlib.analysis) and status pulled from Jira (ps-ship)."""
+"""Status pulled from Jira (ps-ship)."""
 
 import sys
 import tempfile
@@ -8,9 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills" / "_shared" / "scripts"))
 sys.path.insert(0, str(ROOT / "skills" / "ps-ship" / "scripts"))
-
-# kitlib must be imported before status_sync: status_sync prepends its own _shared on import.
-from kitlib import analysis  # noqa: E402,I001
 
 import status_sync  # noqa: E402
 
@@ -35,9 +32,8 @@ class Workspace(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.base = Path(self.tmp.name)
-        for d in ("features/general", "analysis/as-is", ".metadata", "code/src"):
+        for d in ("features/general", ".metadata"):
             (self.base / d).mkdir(parents=True)
-        (self.base / "code/src/S.java").write_text("int W = 10;\n")
         (self.base / ".metadata/id-registry.md").write_text(REGISTRY)
 
     def tearDown(self):
@@ -48,30 +44,6 @@ class Workspace(unittest.TestCase):
             self.base / "features/general/FEAT-003.md",
             FEATURE.format(status=status, extra=extra),
         )
-
-
-class Verify(Workspace):
-    def table(self, rows):
-        path = self.base / "analysis/as-is/FEAT-003.verify.analysis.md"
-        path.write_text(
-            "---\nkind: analysis\nverifies: FEAT-003\ntarget: FEAT-003\nstatus: draft\n---\n\n"
-            "## Criteria\n\n| # | Criterion | Intended | Actual | Status | Confidence | Notes |\n"
-            "| --- | --- | --- | --- | --- | --- | --- |\n" + rows + "\n## Conflicts\n\nNone\n"
-        )
-        return analysis.check(path, {"code": self.base / "code"})
-
-    def test_every_ac_needs_a_row_and_done(self):
-        self.feature_doc()
-        c = analysis.cite({"code": self.base / "code"}, "code/src/S.java", 1)
-        r = self.table(f"| AC-003-1 | x | AC-003-1 | {c} | done | high | |\n")
-        self.assertFalse(r["verified"])
-        self.assertIn("AC-003-2: no verification row", " ".join(r["findings"]))
-        r = self.table(
-            f"| AC-003-1 | x | AC-003-1 | {c} | done | high | |\n"
-            f"| AC-003-2 | y | AC-003-2 | {c} | done | high | |\n"
-        )
-        self.assertTrue(r["verified"])
-        self.assertIn("can be marked done", r["recommend"])
 
 
 class Sync(Workspace):

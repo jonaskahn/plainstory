@@ -9,11 +9,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from kitlib import analysis, discovery, frontmatter, workspace
+from kitlib import discovery, frontmatter, workspace
 from tests.support import put
 
 REPO = Path(__file__).resolve().parents[2]
-ANALYZE = REPO / "skills/ps-craft/scripts/analyze.py"
 DISCOVER = REPO / "skills/ps-craft/scripts/discover_docs.py"
 
 
@@ -224,75 +223,3 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(
             start.report(self.repo)["context_intake"], discovery.offer(start.glance(self.repo))
         )
-
-    def test_analysis_check_never_accepts_high_confidence_evidence(self):
-        code = put(self.repo / "test_refund.py", "assert refund(31) is False\n")
-        cite = analysis.cite({"repo": self.repo}, "repo/" + code.name, 1)
-        text = (
-            "---\nkind: analysis\nstatus: draft\n---\n## Criteria\n"
-            "| # | Criterion | Intended | Actual | Status | Confidence | Notes |\n"
-            "| --- | --- | --- | --- | --- | --- | --- |\n"
-            + f"| C-1 | Reject late | owner | {cite} | done | high | |\n"
-        )
-        target = put(self.repo / "refund.analysis.md", text)
-        result = analysis.check(target, {"repo": self.repo})
-        self.assertEqual(result["auto_accepted"], [])
-        self.assertEqual(result["ask"][0]["row"], "C-1")
-
-    def test_area_and_inventory_include_root_plans_and_nested_text_docs(self):
-        spec = importlib.util.spec_from_file_location("discovery_analyze", ANALYZE)
-        analyze = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(analyze)
-        base = self.init()
-        put(self.repo / "PLAN.md", "# Refund rollout\nRefund limit\n")
-        put(self.repo / "plans/refund.rst", "# Refund requirements\n")
-        roots = {"repo": self.repo}
-        from kitlib import inventory
-
-        docs = inventory.scan_docs(analyze._doc_folders(base, roots))
-        self.assertEqual(len(docs), 2)
-        self.assertTrue(any(d["at"].startswith("repo/PLAN.md:") for d in docs))
-        found = analyze.cmd_area(base, roots, ["refund"], 25)
-        self.assertTrue(any(p.startswith("repo/PLAN.md:L") for p in found["docs"]))
-        self.assertTrue(any(p.startswith("repo/plans/refund.rst:L") for p in found["docs"]))
-
-    def test_analysis_confirmation_is_bound_to_the_displayed_content(self):
-        base = self.init()
-        text = (
-            "---\nkind: analysis\nstatus: draft\n---\n## Criteria\n"
-            "| # | Criterion | Intended | Actual | Status | Confidence | Notes |\n"
-            "| --- | --- | --- | --- | --- | --- | --- |\n"
-            "| C-1 | Refund rule | owner | None | missing | low | |\n"
-        )
-        target = put(base / "analysis/as-is/refund.analysis.md", text)
-        result = subprocess.run(
-            [
-                sys.executable,
-                str(ANALYZE),
-                "confirm",
-                "refund",
-                "--cwd",
-                str(self.repo),
-                "--confirmed-by-owner",
-            ],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        confirmed = analysis.check(target, {})
-        self.assertTrue(confirmed["owner_confirmed"])
-        self.assertEqual(confirmed["ask"], [])
-        target.write_text(target.read_text().replace("Refund rule", "Different rule"))
-        self.assertFalse(analysis.check(target, {})["owner_confirmed"])
-        self.assertEqual(len(analysis.check(target, {})["ask"]), 1)
-
-    def test_confirm_without_owner_choice_is_refused_without_writes(self):
-        self.init()
-        result = subprocess.run(
-            [sys.executable, str(ANALYZE), "confirm", "refund", "--cwd", str(self.repo)],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("ask the owner", result.stderr)
-        self.assertFalse((self.repo / "refunds/analysis/as-is/refund.analysis.md").exists())

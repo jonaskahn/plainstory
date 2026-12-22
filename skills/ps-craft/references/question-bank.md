@@ -82,7 +82,7 @@ data, community). Examples:
 - **Data or AI feature**: where does the data come from, how fresh, who corrects a wrong
   answer, and what is the cost of a wrong answer?
 - **Change to an existing system**: what must not change? Who depends on the current
-  behaviour? Use the as-is analysis first.
+  behaviour? Ask for the documents that describe it first.
 
 ## Explorer level
 

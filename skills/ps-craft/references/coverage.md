@@ -67,7 +67,7 @@ Pick from what the idea is. These are starting points; write the point this idea
 - **Data or AI feature**: where the data comes from and how fresh it is; who corrects a wrong
   answer; what a wrong answer costs.
 - **Change to an existing system**: what must not change; who depends on today's behaviour
-  (run the as-is analysis first).
+  (ask for the documents or register that describe it).
 - **Money moves**: who is paid, when, in which currency; refunds; what is charged twice.
 - **Personal data**: what is collected, who sees it, how long it is kept.
 - **Content or community**: who creates, who moderates, what happens with abuse.

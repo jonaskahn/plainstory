@@ -6,7 +6,7 @@ own prerequisites. One role, plus publishing and viewing:
 
 | Station | Skill | What runs |
 | --- | --- | --- |
-| shape, spec, review, tasks | ps-craft | BA: sources, as-is, split, feature, review, then tasks |
+| shape, spec, review, tasks | ps-craft | BA: sources, split, feature, review, then tasks |
 | deliver | none | the team builds from the confirmed tasks; task statuses follow the tracker on request |
 | publish | ps-ship | optional: the project's tracker (Jira, GitHub, GitLab), only when asked |
 
@@ -19,7 +19,6 @@ own prerequisites. One role, plus publishing and viewing:
 | A change to a feature ("change FEAT-004", "the refund window is now 30 days") | ps-craft: `record.py change --of FEAT-NNN` takes the path (`_shared/references/chain.md`, Changes). |
 | Missing, older or stale graph | Rebuild it (`graph_cmd`); the graph is generated, so this needs no question. |
 | Sources registered or imported, nothing shaped | ps-craft intake and shape (references/brownfield.md); `action` names the step. |
-| Code beside or inside the workspace, no specs yet; or a request to analyse, change, fix or complete existing behaviour | ps-craft as-is: register code roots, light inventory, then a gap table for the chosen feature. |
 | "continue", "next", "go on", "resume" with no item | Follow `handoff` from `start.py` (`_shared/references/handoff.md`): under `flow: auto` run its `next_skill` for its `items`, station by station, until a human decision or a blocker. |
 | No BA work is runnable | `handoff` is `done` (`_shared/references/handoff.md`, The role boundary). Offer view board, publish (only when configured), stop here. |
 | Several active candidates at different stations | Under `flow: auto` the whole-scope run takes them station by station (`handoff`). Otherwise, or when `handoff` stops, show the board and the ranked top three with reasons (advice only), then ask which item. |

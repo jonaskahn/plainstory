@@ -41,7 +41,7 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
 
 ## Shape
 
-1. Propose slices and milestones as SKILL.md step 4 says (`references/invest.md`). Milestones
+1. Propose slices and milestones as SKILL.md step 3 says (`references/invest.md`). Milestones
    on a tracker are Jira versions or GitHub or GitLab milestones: keep their names and put each
    slice in one. One outcome is usually one group. Ask "Accept these features and milestones in
    group <name>?".

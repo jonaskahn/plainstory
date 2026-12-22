@@ -79,7 +79,7 @@ migration path, a load the design cannot carry) is not fixed in the feature: exp
 owner in plain words with the approach you suggest, then record their choice as a DEC, or as an
 open Q when they park it (ps-craft SKILL.md, Technical concerns).
 
-For a nested CR, all roles also read the feature and any as-is analysis: regression
+For a nested CR, all roles also read the feature it changes: regression
 guards, delta correctness, migration of existing data.
 
 ## Severity
