@@ -698,7 +698,7 @@ def brief(
         f"# Reviewer brief — {feat}",
         "",
         "You did not write this feature. You have no chat history. Judge only the files below.",
-        "Report problems only, each with evidence (an AC/BR/NFR ID, a SRC or CODE cite, or a",
+        "Report problems only, each with evidence (an AC/BR/NFR ID, a SRC cite, or a",
         "quoted line). No praise, no style nits, at most 8 findings, most severe first.",
         "",
         "## Read only",
