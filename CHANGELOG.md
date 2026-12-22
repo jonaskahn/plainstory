@@ -13,6 +13,12 @@
   - Shared references point only at files the skill ships, or name the sibling that ships
     them; `validate.py` checks it (V141).
   - Procedures drop steps their SKILL.md already states.
+- Plainstory reads documents, never code:
+  - `ps-craft` loses its As-is step: `analyze.py`, the analysis method and template, and
+    `merge.py v1` are gone, and a feature no longer becomes version 1 from code.
+  - Code roots, the code inventory, the `code:` field in `project.yaml` and
+    `workspace.py init --code` are gone; `ps-start` no longer looks for code or app folders.
+  - Doc discovery moves to `discover_docs.py --cwd <folder> --confirm-scan`, unchanged otherwise.
 
 ## 0.2.1 — Udon
 

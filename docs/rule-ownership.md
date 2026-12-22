@@ -10,7 +10,7 @@ Short warnings at an action boundary are deliberate; full procedures have one ow
 | --- | --- | --- |
 | Runtime root, untrusted input, stable identity | shared kernel; untrusted-content; citation capability | Every SKILL reads kernel first (V140); runtime-root, source and citation validation stay intact |
 | Authority, station flow, artifact output | shared station | Station skills (start, craft, ship) read it first; view neither ships nor reads it |
-| Analysis first, stated intent, discovery offer | shared analysis | craft reads it first; start reads it when intake begins |
+| Analysis first, stated intent, discovery offer | shared analysis | craft reads it first; start reads it when intake begins; analysis reads documents, never code; doc discovery is `discover_docs.py` |
 | Sign-off modes, review depth and reviewers, current approval | shared governance | craft review/debate and ship preconditions; imported or remembered approval never counts |
 | Independent review | craft debate; review scripts | Entry point and checklist point to current pack/hash; explicit recorded skip only |
 | BA-only gates: what may hold a feature, an accept or tasks | shared kernel (Gates); chain | Craft gates read BA state only; builds, task statuses, `dev` questions and pending DECs never hold a feature, an accept or tasks |
