@@ -185,7 +185,7 @@ sync; offer to pull it fresh (ps-ship status sync) before you edit.
 - Accepted or in development, **not done on the tracker**: in place, top down (the feature,
   then its tasks); the owner accepts again, which confirms the updated tasks too; the next
   publish updates the same items.
-- **Done on the tracker**, shipped, or an as-is version 1: never edited. Propose a change
+- **Done on the tracker** or shipped: never edited. Propose a change
   request and open it (`changes/CR-NNN.md`, linked both ways) only on the person's yes.
 
 Content never changes through `return-spec`/`return-review`.
@@ -228,7 +228,7 @@ around it (`handoff.md`, "Hand back").
 | Clear before tasks: blocking vs non-blocking, assumptions, conflicts | references/clarity-gate.md |
 | Slicing; optional INVEST table check | references/invest.md; scripts/invest.py check |
 | Groups, milestones, tags, rounds, waves, boards | _shared/references/chain.md |
-| Any change to a feature; version 1, CR | references/change-fix.md; scripts/merge.py --help; scripts/cr.py --help |
+| Any change to a feature; CR | references/change-fix.md; scripts/cr.py --help |
 | Advisory technology-word scan | scripts/leakage.py; references/leakage-words.md |
 | Legacy register | scripts/baseline.py --help |
 | Batch intake: budget, learning order, understanding JSON, categories, learning and filing | references/intake-batches.md; scripts/intake.py --help |

@@ -400,18 +400,6 @@ class FormalReviewGate(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("git"), "git needed")
-class MergeCli(unittest.TestCase):
-    def test_help_runs(self):
-        done = subprocess.run(
-            [sys.executable, str(ROOT / "skills/ps-craft/scripts/merge.py"), "--help"],
-            capture_output=True,
-            text=True,
-        )
-        self.assertEqual(done.returncode, 0)
-        self.assertIn("v1", done.stdout)
-
-
-@unittest.skipUnless(shutil.which("git"), "git needed")
 class PromotionDebateGate(unittest.TestCase):
     """`review.py promote` obeys the same independent-review gate as `accept`."""
 

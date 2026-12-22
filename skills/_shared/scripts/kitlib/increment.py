@@ -86,16 +86,7 @@ def touched(base: Path, feat: str) -> list[str]:
         reasons.append(on_tracker)
     elif state in BUILT:
         reasons.append(f"feature is {state}: every task is done on the tracker")
-    if state in ACCEPTED and _origin(base, feat) == "as-is":
-        reasons.append("version 1 of a feature live before the kit")
     return reasons
-
-
-def _origin(base: Path, feat: str) -> str:
-    doc = paths.feature_doc(base, feat)
-    if not doc.is_file():
-        return ""
-    return str((frontmatter.parse(doc.read_text(encoding="utf-8")).fm or {}).get("origin") or "")
 
 
 def refusal(feat: str, what: str = "change") -> str:
@@ -126,7 +117,7 @@ DELTA_STUB = (
 def route(base: Path, feat: str) -> str:
     """How a change to the feature lands: `edit` (not accepted yet: edit the draft, no record),
     `in-place` (accepted, maybe in development, not done on the tracker: a CR, then edit feature
-    and tasks), `nested` (done on the tracker, or version 1 of a feature live before the kit: a
+    and tasks), `nested` (done on the tracker: a
     nested CR inside the feature carries the change, opened only on the person's yes)."""
     state = status(base, feat)
     if not state:

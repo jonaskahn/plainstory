@@ -19,7 +19,7 @@
 | Decision | `DEC-NNN`, in `decisions/`: what was decided, by whom, on what evidence, and which features it affects. A technical concern the owner settles becomes a DEC; one they park stays an open Q. |
 | Amendment | `AMD-NNN`. A wording change an answered question implies; it blocks the review gate until applied or rejected. |
 | Change request | `CR-NNN`, opened by `record.py change`; the feature keeps its FEAT ID. Not done on the tracker: an in-place CR (`changes/CR-NNN--<slug>.md`), then the feature and tasks are edited, accepted again and republished over the same items. Done on the tracker: a CR proposed first and opened only on the person's yes, one file `changes/CR-NNN.md` with delta criteria (`CR-NNN-AC-n`) and its own `## Tasks`, linked both ways (`feat:` on the CR, `changes:` on the feature) and on the tracker. |
-| Touched | The scripts' word for a feature done on the tracker at the last status sync (`.metadata/tracker-status.json`), `done` or `shipped` locally, or version 1 of an as-is feature. Its changes go through a CR. |
+| Touched | The scripts' word for a feature done on the tracker at the last status sync (`.metadata/tracker-status.json`), `done` or `shipped` locally. Its changes go through a CR. |
 | Status sync | ps-ship's `status_sync.py`, run only when the person asks: reads each published item's status and writes it onto the local tasks. Never writes the tracker. |
 | Status map | `tracker.status_map` in `project.yaml`: the person's answer for each tracker status the seeds do not cover, asked once. |
 | PNG twin | `diagrams/FEAT-001.flow.png` beside `FEAT-001.flow.svg`: made before a publish (or by `render_diagram.py png`), attached in Jira or listed for the person to upload. The Markdown keeps the SVG. |

@@ -321,16 +321,6 @@ class ChangeTests(Base):
         self.assertEqual(kind, "nested")
         self.assertEqual(len(plan.made), 1, "only the change request: same feature ID")
 
-    def test_version_1_of_a_live_feature_changes_through_a_nested_cr(self):
-        text = self.draft.read_text()
-        self.draft.write_text(text.replace("\n---\n", "\norigin: as-is\n---\n", 1))
-        self.assertIn(
-            "version 1 of a feature live before the kit", increment.touched(self.base, "FEAT-001")
-        )
-        self.assertEqual(increment.route(self.base, "FEAT-001"), "nested")
-        plan, kind = recordops.change_of(self.ctx(), "FEAT-001", "Allow 7 days", "", {})
-        self.assertEqual(kind, "nested")
-
     def test_a_nested_change_needs_the_feature_done_on_the_tracker(self):
         with self.assertRaisesRegex(recordops.RecordError, "change it in place"):
             recordops.nested_change(self.ctx(), "FEAT-001", "x change", "", {})

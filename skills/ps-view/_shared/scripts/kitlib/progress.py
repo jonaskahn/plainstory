@@ -203,15 +203,15 @@ def counts(states) -> str:
     return f"{sum(1 for s in active if s == 'done')}/{len(active)} done"
 
 
-def delivery_state(status: str, *, shipped: bool = False, as_is: bool = False) -> str:
+def delivery_state(status: str, *, shipped: bool = False) -> str:
     """The delivery state a feature shows in its tracker, from its status and a few file facts.
 
     spec and review are never synced; withdrawn and superseded both read withdrawn.
     """
     if status in INACTIVE:
         return "withdrawn"
-    if shipped or (as_is and status in (*ACCEPTED, "in-development")):
-        return "shipped"  # a merged change, or version 1 of a live feature
+    if shipped:
+        return "shipped"  # a merged change
     if status in ("in-development", "done"):
         return status
     if status in ACCEPTED:
@@ -227,7 +227,6 @@ def feature_delivery_state(base: Path, feat: str) -> str:
     return delivery_state(
         str(fm.get("status", "draft")),
         shipped=bool(fm.get("shipped") or fm.get("merged_into")),
-        as_is=fm.get("origin") == "as-is",
     )
 
 
