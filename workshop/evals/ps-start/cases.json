@@ -148,7 +148,7 @@
       "id": "adopt-existing-code",
       "prompt": "set up Plainstory in this repo; it already has code and a docs folder",
       "assertions": [
-        "offers the context scan and runs analyze.py discover only after a yes",
+        "offers the context scan and runs discover_docs.py only after a yes",
         "reconciles existing work instead of replacing it",
         "writes nothing into the repository before the owner's yes"
       ]

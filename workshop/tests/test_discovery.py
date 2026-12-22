@@ -14,6 +14,7 @@ from tests.support import put
 
 REPO = Path(__file__).resolve().parents[2]
 ANALYZE = REPO / "skills/ps-craft/scripts/analyze.py"
+DISCOVER = REPO / "skills/ps-craft/scripts/discover_docs.py"
 
 
 class DiscoveryTests(unittest.TestCase):
@@ -177,7 +178,7 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_cli_works_before_setup_and_requires_scan_choice(self):
         put(self.repo / "README.md", "# Hello")
-        cmd = [sys.executable, str(ANALYZE), "discover", "--cwd", str(self.repo)]
+        cmd = [sys.executable, str(DISCOVER), "--cwd", str(self.repo)]
         result = subprocess.run(cmd, capture_output=True, text=True)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertEqual(json.loads(result.stdout)["state"], "consent_required")

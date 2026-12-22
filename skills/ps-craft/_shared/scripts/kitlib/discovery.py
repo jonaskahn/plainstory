@@ -7,7 +7,7 @@ import os
 import re
 from pathlib import Path
 
-from kitlib import frontmatter, inventory, paths, workspace
+from kitlib import frontmatter, paths, workspace
 
 DOC_EXT = {".md", ".mdx", ".rst", ".txt", ".adoc"}
 DOC_DIRS = {
@@ -23,12 +23,128 @@ DOC_DIRS = {
     "adrs",
     "architecture",
 }
-SKIP = inventory.SKIP | {"raw", "secrets", "credentials", "private"}
+BUILD_DIRS = {
+    ".git",
+    "node_modules",
+    ".venv",
+    "venv",
+    "dist",
+    "build",
+    "target",
+    ".next",
+    ".nuxt",
+    "coverage",
+    "__pycache__",
+    ".gradle",
+    ".idea",
+    ".dart_tool",
+    "vendor",
+    "bin",
+    "obj",
+}
+SKIP = BUILD_DIRS | {"raw", "secrets", "credentials", "private"}
 SENSITIVE = re.compile(r"(?:secret|credential|password|token|private[-_]?key)", re.I)
 IDENTITY = re.compile(r"\b(?:EPIC-\d{3}|FEAT-\d{3}|TASK-\d{3}-\d+|IMPL-\d{3})\b")
 MAX_DEPTH = 6
 MAX_ENTRIES = 20000
-MAX_BYTES = inventory.MAX_BYTES
+MAX_BYTES = 300_000
+
+
+STOP = {
+    "api",
+    "v1",
+    "v2",
+    "v3",
+    "index",
+    "page",
+    "pages",
+    "screen",
+    "view",
+    "controller",
+    "service",
+    "test",
+    "tests",
+    "spec",
+    "id",
+    "app",
+    "src",
+    "main",
+    "java",
+    "com",
+    "org",
+    "lib",
+    "util",
+    "utils",
+    "helper",
+    "helpers",
+    "component",
+    "components",
+    "the",
+    "and",
+    "for",
+    "with",
+    "should",
+    "when",
+    "then",
+    "given",
+    "new",
+    "get",
+    "post",
+    "put",
+    "delete",
+    "patch",
+    "list",
+    "create",
+    "update",
+    "find",
+    "all",
+    "by",
+    "to",
+    "of",
+    "in",
+    "on",
+    "is",
+    "a",
+    "an",
+    "it",
+    "be",
+    "returns",
+    "return",
+    "can",
+    "not",
+    "route",
+    "routes",
+    "router",
+    "model",
+    "models",
+    "entity",
+    "dto",
+    "impl",
+    "default",
+    "base",
+    "core",
+    "common",
+    "config",
+    "module",
+    "layout",
+    "home",
+    "root",
+}
+
+
+def _words(text: str) -> list[str]:
+    text = re.sub(r"[:{<\[].*?[}>\]]", " ", text)  # drop path parameters
+    text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
+    out = []
+    for w in re.split(r"[^A-Za-z0-9]+", text.lower()):
+        if len(w) < 3 or w in STOP or w.isdigit():
+            continue
+        if w.endswith("ies") and len(w) > 4:
+            w = w[:-3] + "y"
+        elif w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+            w = w[:-1]
+        out.append(w)
+    return out
 
 
 def offer(surface: dict | None = None) -> dict:
@@ -70,7 +186,7 @@ def offer(surface: dict | None = None) -> dict:
         "options": options,
         "unanswered": "do not scan; leave context unresolved",
         "consent_required": True,
-        "command": "analyze.py discover --cwd <repository> --confirm-scan",
+        "command": "discover_docs.py --cwd <repository> --confirm-scan",
     }
 
 
@@ -194,11 +310,11 @@ def discover(
         # Do not emit raw target text: the agent reads selected files only after review.
         text = (repo / doc["path"]).read_text(encoding="utf-8", errors="replace")
         references = sorted(set(IDENTITY.findall(text)))
-        words = set(inventory._words(Path(doc["path"]).stem))
+        words = set(_words(Path(doc["path"]).stem))
         matches = []
         for item in items:
             exact = item["id"] in references
-            overlap = words & set(inventory._words(item["title"]))
+            overlap = words & set(_words(item["title"]))
             if exact or overlap:
                 matches.append(
                     {

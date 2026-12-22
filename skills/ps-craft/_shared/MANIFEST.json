@@ -61,7 +61,7 @@
   "scripts/kitlib/dataformat.py": "0188a8e4266c",
   "scripts/kitlib/decisionlog.py": "8e9843feb270",
   "scripts/kitlib/deps.py": "5687c5caf89b",
-  "scripts/kitlib/discovery.py": "326ff7ad37ce",
+  "scripts/kitlib/discovery.py": "572fd54ad907",
   "scripts/kitlib/featdoc.py": "a0f49c188361",
   "scripts/kitlib/feature_lint.py": "ee19740d53bf",
   "scripts/kitlib/frontmatter.py": "8f5e22fd72e7",

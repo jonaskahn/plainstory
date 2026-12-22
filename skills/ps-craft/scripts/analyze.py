@@ -142,7 +142,7 @@ def main(argv=None):
     )
     parser.add_argument(
         "command",
-        choices=["discover", "roots", "inventory", "area", "cite", "new", "check", "confirm"],
+        choices=["roots", "inventory", "area", "cite", "new", "check", "confirm"],
     )
     parser.add_argument("args", nargs="*")
     parser.add_argument("--cwd", default=".")
@@ -153,12 +153,6 @@ def main(argv=None):
     parser.add_argument("--verify", action="store_true", help="new: verify a change before ship")
     parser.add_argument("--limit", type=int, default=25)
     parser.add_argument(
-        "--confirm-scan", action="store_true", help="discover: user approved this repository scan"
-    )
-    parser.add_argument("--batch-size", type=int, default=50)
-    parser.add_argument("--offset", type=int, default=0)
-    parser.add_argument("--snapshot", help="discover: fingerprint returned by the first batch")
-    parser.add_argument(
         "--confirmed-by-owner",
         action="store_true",
         help="confirm: owner confirmed the displayed analysis",
@@ -167,17 +161,6 @@ def main(argv=None):
     a = parser.parse_args(argv)
     try:
         cwd = Path(a.cwd).resolve()
-        if a.command == "discover":
-            result = discovery.discover(
-                cwd,
-                consent=a.confirm_scan,
-                scope=a.scope,
-                batch_size=a.batch_size,
-                offset=a.offset,
-                snapshot=a.snapshot,
-            )
-            _print(result, a.format)
-            return 3 if result["state"] == "consent_required" else 0
         root = workspace.find_root(cwd)
         if root is None:
             raise ValueError("no workspace; run ps-start first")

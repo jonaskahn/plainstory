@@ -494,7 +494,6 @@
     "scripts/kitlib/increment.py",
     "scripts/kitlib/index.py",
     "scripts/kitlib/ingest_impact.py",
-    "scripts/kitlib/inventory.py",
     "scripts/kitlib/invest.py",
     "scripts/kitlib/labels.py",
     "scripts/kitlib/lifecycle.py",

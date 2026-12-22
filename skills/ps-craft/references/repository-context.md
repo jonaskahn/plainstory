@@ -25,7 +25,7 @@ initial intake. Never ask a question with only free text and no options.
 
 ## Discovery and coverage
 
-After consent: `scripts/analyze.py discover --cwd <repository> --confirm-scan`.
+After consent: `scripts/discover_docs.py --cwd <repository> --confirm-scan`.
 It also works before setup, and writes and imports nothing. Without the flag it returns the
 options and exit 3 without reading repository documents. Output is a proposal,
 never an accepted link. `start.py` exposes the same offer as `context_intake` in every state.

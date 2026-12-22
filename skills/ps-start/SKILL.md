@@ -51,7 +51,7 @@ issue.
    proposes them with the first split. A raw idea or mockup goes to ps-craft Discover first.
 4. **Existing project** (a feature added or changed, with or without a project folder). Read
    `surface` and offer `context_intake`; the options name what the glance found. Scan only on
-   a yes: load ps-craft and run `../ps-craft/scripts/analyze.py discover --cwd <repository>
+   a yes: load ps-craft and run `../ps-craft/scripts/discover_docs.py --cwd <repository>
    --confirm-scan`, then follow `../ps-craft/references/repository-context.md`. Existing work
    is reconciled, never replaced. On resume ask only about new gaps or changed evidence.
 5. **Route** by `handoff` (`references/routing.md`). `handoff.mode: continue` → load
