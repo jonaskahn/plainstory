@@ -158,9 +158,8 @@ def offer(surface: dict | None = None) -> dict:
     if seen.get("readme"):
         found.append("README")
     found.extend(seen.get("docs") or [])
-    found.extend(seen.get("code") or [])
     if seen.get("empty"):
-        question = "This folder has no code or docs. How should we start?"
+        question = "This folder has no docs. How should we start?"
         options = [
             "use the change described in this conversation",
             "use selected files or Plainstory items",
@@ -282,7 +281,7 @@ def discover(
     cwd = cwd.resolve()
     spec_root = workspace.find_root(cwd)
     repo = (
-        workspace.code_repo_root(spec_root)
+        workspace.host_root(spec_root)
         if spec_root and cwd.is_relative_to(spec_root.resolve())
         else cwd
     )

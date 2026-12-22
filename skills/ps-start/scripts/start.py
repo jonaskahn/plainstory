@@ -27,7 +27,6 @@ import json
 from kitlib import (  # noqa: E402
     activity,
     baseline,
-    coderoots,
     console_act,
     featdoc,
     frontmatter,
@@ -46,20 +45,6 @@ from kitlib import (  # noqa: E402
     schema,
     specrepo,
     workspace,
-)
-
-CODE_MARKERS = (
-    "package.json",
-    "pyproject.toml",
-    "go.mod",
-    "Cargo.toml",
-    "pom.xml",
-    "build.gradle",
-    "Gemfile",
-    "composer.json",
-    "src",
-    "app",
-    "lib",
 )
 
 
@@ -340,14 +325,6 @@ def route(state):
         return ("ps-craft", "accepted features have no tasks yet: " + ", ".join(needs_tasks))
     if ideas.get("accepted") and not feats:
         return ("ps-craft", "an accepted idea has no feature drafts")
-    code = state.get("code") or {}
-    if not feats and not ideas and (code.get("registered") or code.get("detected")):
-        if not code.get("inventory"):
-            return (
-                "ps-craft",
-                "existing code and no specs: adopt it (code roots, light inventory)",
-            )
-        return ("ps-craft", "inventory exists; choose a candidate feature to analyse in depth")
     if ideas.get("draft") and not feats:
         return ("ps-craft", "an idea is still a draft")
     if not state["sources"] and not ideas and not feats:
@@ -448,12 +425,12 @@ def action_for(item):
 def glance(cwd):
     """Filename-only look at the repository. No file bodies are opened.
 
-    Hidden names are skipped. ``empty`` means no code marker, doc directory, or README.
+    Hidden names are skipped. ``empty`` means no doc directory and no README.
     """
     from kitlib import discovery
 
     here = Path(cwd).resolve()
-    code, docs, names = [], [], []
+    docs, names = [], []
     readme = False
     if here.is_dir():
         for child in sorted(here.iterdir(), key=lambda path: path.name.lower()):
@@ -461,22 +438,15 @@ def glance(cwd):
                 continue
             if len(names) < 12:
                 names.append(child.name)
-            if child.name in CODE_MARKERS:
-                code.append(child.name)
             if child.is_dir() and child.name.lower() in discovery.DOC_DIRS:
                 docs.append(child.name)
             if child.is_file() and child.name.lower().startswith("readme"):
                 readme = True
-    # Several apps side by side (platform/mobile, platform/frontend ...): names and build
-    # files only, nothing is opened. Fewer than two is one app.
-    found = coderoots.apps(here) if here.is_dir() else []
     return {
-        "empty": not code and not docs and not readme and not found,
-        "code": code,
+        "empty": not docs and not readme,
         "docs": docs,
         "readme": readme,
         "top_level": names,
-        "apps": found if len(found) >= 2 else [],
     }
 
 
@@ -492,7 +462,6 @@ def report(cwd, target=None, pack=False):
         return {
             **info,
             "fresh_setup": True,
-            "code_detected": bool(seen["code"]),
             "intake": intake_questions(seen, git=gitignore.in_git(cwd)),
             "next": [
                 "ps-start",
@@ -523,7 +492,6 @@ def report(cwd, target=None, pack=False):
                 root, scopes[0]["scope"], selected, graph_query.Store(root, scopes[0]["scope"]), row
             )
     for item in scopes:
-        item["code"] = code_state(root, item["scope"])
         item["next"] = list(route(item))
         item["action"] = action_for(item)
         item["handoff"] = handoff_for(root, item, named=bool(target))
@@ -537,20 +505,6 @@ def report(cwd, target=None, pack=False):
     }
 
 
-def code_state(root, scope):
-    """Registered and detected code roots and whether a light inventory exists."""
-    base = workspace.scope_dir(root, scope)
-    return {
-        "registered": [
-            r["name"]
-            for r in coderoots.registered(root, scope)
-            if r["exists"] and (r["path"] or coderoots._has_build(Path(r["abs"])))
-        ],
-        "detected": [d["path"] for d in coderoots.detect(root, scope)],
-        "inventory": (base / paths.ANALYSIS / "as-is" / "inventory.md").is_file(),
-    }
-
-
 # Asked on every first run, even when the message names the idea: the analysis is only as good
 # as the material it sees. Everything picked is imported as a source before Discover.
 MATERIAL_QUESTION = {
@@ -559,7 +513,7 @@ MATERIAL_QUESTION = {
         "mockups or designs (Figma, screenshots)",
         "documents (spec, notes, meeting minutes, emails)",
         "tickets or a backlog (Jira, Trello, CSV)",
-        "an app or code that already runs (repo, live link)",
+        "an app that already runs (a live link)",
         "links (competitors, references)",
         "nothing yet, just the idea",
     ],
@@ -593,7 +547,7 @@ def intake_questions(surface=None, git=True):
     seen = surface or {}
     if seen.get("empty"):
         start = {
-            "q": "What should this run use as the idea? Checked the folder: no code and no docs.",
+            "q": "What should this run use as the idea? Checked the folder: no docs.",
             "options": [
                 "the change described in this conversation",
                 "documents to import",
@@ -606,7 +560,6 @@ def intake_questions(surface=None, git=True):
         if seen.get("readme"):
             found.append("README")
         found.extend(seen.get("docs") or [])
-        found.extend(seen.get("code") or [])
         hint = f" Glance found {', '.join(found[:6])}." if found else ""
         start = {
             "q": "What do you have to start from?" + hint,
@@ -615,39 +568,11 @@ def intake_questions(surface=None, git=True):
                 "use selected files or Plainstory items",
                 "an idea in words",
                 "documents to import",
-                "an existing system or feature to analyse (code, docs, Jira)",
                 "an existing register or Jira",
             ],
             "default": "an idea in words",
         }
     questions = [start]
-    found = seen.get("apps") or []
-    if found:
-        listed = ", ".join(f"{a['scope']} → {a['folder']}/" for a in found)
-        questions.append(
-            {
-                "q": f"This folder holds {len(found)} apps ({listed}). One spec project for all, "
-                "or one project per app?",
-                "options": [
-                    "one project for all, each app a code root",
-                    f"one project per app ({listed})",
-                ],
-                "default": "one project for all, each app a code root",
-                "recommend_from": (
-                    "how the work is owned. One project when one team ships them together and "
-                    "most features touch every app; one per app when the apps are built, "
-                    "released or tracked apart. Say which you saw; the person decides."
-                ),
-                "consequence": (
-                    "Per app: each app gets its own project folder (one folder is one project); "
-                    "a feature that needs another app's work says so in its Dependencies."
-                ),
-                "sets": "workspace.py init --name <Name> --scope <CODE> --code <folder>, once "
-                "per app (each in its own project folder); else one init and register the "
-                "folders as code roots",
-                "apps": found,
-            }
-        )
     questions += [
         MATERIAL_QUESTION,
         {
@@ -690,7 +615,6 @@ def brief(data):
         "confirmed tasks the team builds from.",
         "- discover: talk the idea through: problem, users, today's workaround, value, risks, "
         "options",
-        "- analyze: what an existing system or feature does today vs what it should do (gap table)",
         "- shape: problem-led brief and a feature split you accept",
         "- spec: Given/When/Then criteria, rules with numbers, diagrams when they help",
         "- review: your plain accept, bound to the content hash",

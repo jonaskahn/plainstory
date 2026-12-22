@@ -145,8 +145,8 @@
       ]
     },
     {
-      "id": "adopt-existing-code",
-      "prompt": "set up Plainstory in this repo; it already has code and a docs folder",
+      "id": "adopt-existing-docs",
+      "prompt": "set up Plainstory in this folder; it already has a docs folder",
       "assertions": [
         "offers the context scan and runs discover_docs.py only after a yes",
         "reconciles existing work instead of replacing it",

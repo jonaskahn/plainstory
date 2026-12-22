@@ -191,15 +191,13 @@ class DiscoveryTests(unittest.TestCase):
         )
         start = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(start)
-        put(self.repo / "package.json", "{}")
+        put(self.repo / "README.md", "# Refunds")
         fresh = start.report(self.repo)
         self.assertTrue(fresh["context_intake"]["consent_required"])
         self.assertNotIn("detected_stack", fresh)
         self.assertFalse(fresh["surface"]["empty"])
-        self.assertIn("package.json", fresh["surface"]["code"])
-        self.assertTrue(
-            any("package.json" in option for option in fresh["context_intake"]["options"])
-        )
+        self.assertTrue(fresh["surface"]["readme"])
+        self.assertTrue(any("README" in option for option in fresh["context_intake"]["options"]))
         self.assertEqual(fresh["context_intake"], discovery.offer(fresh["surface"]))
         empty = self.repo / "blank"
         empty.mkdir()
@@ -212,7 +210,7 @@ class DiscoveryTests(unittest.TestCase):
         )
         self.assertNotIn("discover existing", asked)
         self.assertNotIn("existing system", asked)
-        self.assertIn("no code and no docs", asked)
+        self.assertIn("no docs", asked)
         docs = self.repo / "docs"
         docs.mkdir()
         (docs / "plan.md").write_text("# Plan\n", encoding="utf-8")

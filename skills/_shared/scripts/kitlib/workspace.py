@@ -110,8 +110,8 @@ def layout_of(root: Path | None) -> str | None:
     return None if root is None else "folder"
 
 
-def code_repo_root(root: Path) -> Path:
-    """The folder the project folder lives in; a `code:` path is read from there."""
+def host_root(root: Path) -> Path:
+    """The folder the project folder lives in."""
     return root.resolve().parent
 
 
@@ -120,42 +120,25 @@ def safe_join(base: Path, relative: str) -> Path:
     text = str(relative).strip()
     pure = PurePosixPath(text.replace("\\", "/"))
     if not text or pure.is_absolute() or ".." in pure.parts or (len(text) > 1 and text[1] == ":"):
-        raise WorkspaceError(f"path must be relative and stay inside the code root: {relative!r}")
+        raise WorkspaceError(f"path must be relative and stay inside its base folder: {relative!r}")
     resolved_base = base.resolve()
     resolved = (resolved_base / pure).resolve()
     try:
         resolved.relative_to(resolved_base)
     except ValueError as exc:
-        raise WorkspaceError(f"path escapes the code root: {relative!r}") from exc
+        raise WorkspaceError(f"path escapes its base folder: {relative!r}") from exc
     return resolved
-
-
-def code_root(root: Path, scope: str | None = None) -> Path | None:
-    """The code folder the project owns (`code:` in project.yaml), or None."""
-    rel = load(root / FLAT_MANIFEST).get("code")
-    if rel in (None, ""):
-        return None
-    return safe_join(code_repo_root(root), str(rel))
 
 
 def detect(start: Path) -> dict[str, Any]:
     root = find_root(start)
     scopes = list_scopes(root) if root else []
-    code_roots: dict[str, str | None] = {}
-    for scope in scopes:
-        try:
-            found = code_root(root, scope) if root else None
-        except WorkspaceError:
-            found = None
-        code_roots[scope] = str(found) if found else None
     return {
         "mode": mode_of(root),
         "root": str(root) if root else None,
         "spec_root": str(root) if root else None,
         "name": str(load(root / FLAT_MANIFEST).get("name") or "") if root else None,
         "layout": layout_of(root),
-        "code_repo_root": str(code_repo_root(root)) if root else None,
-        "code_roots": code_roots,
         "scopes": scopes,
     }
 
@@ -194,13 +177,10 @@ def project_manifest(
     site: str,
     project_key: str,
     approvers: list[dict[str, str]],
-    code: str | None = None,
     output: str = schema.DEFAULT_OUTPUT,
     governance: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     manifest: dict[str, Any] = {MARKER_KEY: MARKER, "scope": scope, "name": name}
-    if code:
-        manifest["code"] = code
     manifest.update(
         {
             "governance": {**schema.DEFAULT_GOVERNANCE, **(governance or {})},
@@ -391,7 +371,6 @@ def init(
     site: str = "TBD",
     project_key: str = "TBD",
     approvers: list[dict[str, str]] | None = None,
-    code: str | None = None,
     output: str = schema.DEFAULT_OUTPUT,
     governance: dict[str, str] | None = None,
     repo_mode: str = "shared",
@@ -413,8 +392,6 @@ def init(
     root = project.resolve()
     if (root / FLAT_MANIFEST).exists():
         raise WorkspaceError(f"{root} already holds a project manifest")
-    if code:
-        safe_join(code_repo_root(root), code)
     if repo_mode not in ("shared", "local"):
         raise WorkspaceError("repo must be 'shared' or 'local'")
     if repo_mode == "local":
@@ -426,9 +403,7 @@ def init(
         specrepo.switch(root, "local", apply=True)
     root.mkdir(parents=True, exist_ok=True)
     created: list[str] = []
-    manifest = project_manifest(
-        scope, name, site, project_key, approvers or [], code, output, governance
-    )
+    manifest = project_manifest(scope, name, site, project_key, approvers or [], output, governance)
     _write_new(root / FLAT_MANIFEST, miniyaml.dumps(manifest), created, root)
     for folder in schema.SCOPE_DIRS:
         _make_folder(root, folder, created, root)
@@ -705,7 +680,6 @@ def _build_parser() -> argparse.ArgumentParser:
     init_cmd.add_argument("--jira-site", default="TBD")
     init_cmd.add_argument("--project-key", default="TBD")
     init_cmd.add_argument("--approver", action="append", default=[], help="role|name|account-id")
-    init_cmd.add_argument("--code", help="code folder this project owns, relative to the repo")
     init_cmd.add_argument(
         "--output", default="markdown", choices=list(schema.OUTPUT_CHOICES), help="delivery target"
     )
@@ -828,7 +802,6 @@ def main(argv: list[str] | None = None) -> int:
                 args.jira_site,
                 args.project_key,
                 approvers,
-                args.code,
                 args.output,
                 {
                     "signoff": args.signoff,

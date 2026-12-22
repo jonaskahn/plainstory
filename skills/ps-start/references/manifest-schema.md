@@ -8,7 +8,6 @@
 | `kit` | Always `plainstory`: the marker that makes the folder a Plainstory project. |
 | `scope` | The project key, 2–5 uppercase letters: the prefix of every ID (`REF:FEAT-001`). |
 | `name` | Display name. |
-| `code` | Code folder this project owns (relative to the repository). |
 | `groups` | The work groups in work order: `- {name: refunds, goal: "money back without a call"}`. A group is the folder `features/<name>/`. Added by `record.py accept-split --group` and `workspace.py group add`; reordered with `workspace.py group order`. Free text, grows as features come. See `_shared/references/chain.md`. |
 | `tracker` | `kind` (`jira`, `github`, `gitlab`) and its settings: Jira `site`, `project_key`; GitHub `repo`, `project`, `project_owner`, `issue_types`; GitLab `site`, `project`, `status`; plus `status_sync`. `TBD` until the user supplies them (`workspace.py tracker set`; `_shared/references/tracker.md`). |
 | `status_map` | Under `tracker:`. The saved answers for tracker statuses the seeds do not cover: a list of `{tracker: <status>, local: not-started\|in-progress\|blocked\|done}`, matched case-insensitively. Written by `../ps-ship/scripts/status_sync.py map "In QA=in-progress"` (`_shared/references/tracker.md`). |

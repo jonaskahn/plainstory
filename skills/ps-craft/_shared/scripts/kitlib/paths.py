@@ -86,7 +86,6 @@ RTM = f"{GENERATED}/rtm.md"
 STATUS = f"{GENERATED}/status.md"
 LINT_REPORT = f"{GENERATED}/lint-report.md"
 DRIFT_REPORT = f"{GENERATED}/drift-report.md"
-INVENTORY = f"{GENERATED}/inventory.json"
 
 # Run.
 SCRATCH = f"{RUN}/work"

@@ -88,43 +88,6 @@ class AppsTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.repo = Path(temp.name)
 
-    def apps_here(self):
-        for folder, marker in (
-            ("mobile", "pubspec.yaml"),
-            ("frontend", "package.json"),
-            ("backend", "pom.xml"),
-        ):
-            put(self.repo / folder / marker, "x\n")
-        put(self.repo / "docs/README.md", "# docs\n")
-
-    def test_app_folders_are_found_from_names_and_build_files_alone(self):
-        from kitlib import coderoots
-
-        self.apps_here()
-        found = {a["folder"]: (a["scope"], a["kind"]) for a in coderoots.apps(self.repo)}
-        self.assertEqual(
-            found,
-            {
-                "backend": ("API", "service"),
-                "frontend": ("WEB", "web"),
-                "mobile": ("MOB", "mobile"),
-            },
-        )
-        lone = self.repo / "lone"
-        put(lone / "package.json", "{}\n")
-        self.assertEqual(coderoots.apps(lone), [], "one app at the root is not a program")
-
-    def test_intake_asks_one_project_or_one_per_app(self):
-        from tests.test_analysis_first import SKILLS, _load
-
-        start = _load(SKILLS / "ps-start/scripts/start.py", "start_apps")
-        self.apps_here()
-        seen = start.glance(self.repo)
-        self.assertEqual(len(seen["apps"]), 3)
-        question = next(q for q in start.intake_questions(seen) if "apps" in q)
-        self.assertIn("MOB → mobile/", question["q"])
-        self.assertEqual(question["default"], "one project for all, each app a code root")
-
 
 if __name__ == "__main__":
     unittest.main()

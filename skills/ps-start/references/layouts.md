@@ -9,8 +9,7 @@ one work model, feature → tasks, worked one group at a time (`_shared/referenc
 
 `<project>/project.yaml` marks the folder (`kit: plainstory`) and holds the project's name, its
 key (`scope`, the ID prefix such as `RP`), governance and groups. All spec paths are relative
-to the project folder. A project may name its code folder (`code: ../app`); code roots are
-read-only evidence.
+to the project folder.
 
 ## Finding the project
 

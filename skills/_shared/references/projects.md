@@ -7,11 +7,9 @@ tracked apart each get their own project folder, side by side: `platform/mobile-
 
 ## Setting it up
 
-- **Several apps in one folder.** `start.py` lists them in `surface.apps` from folder names and
-  build files alone (nothing is opened), and intake asks once: one project for all (each app a
-  code root), or one project per app. One project stays the default. For one project per app,
-  run `workspace.py init --name Mobile --scope MOB --code mobile` once per app, each in its own
-  project folder, with the codes the person confirmed.
+- **One project per app.** One project stays the default. When the person wants one project
+  per app, run `workspace.py init --name Mobile --scope MOB` once per app, each in its own
+  project folder, with the keys the person confirmed.
 - **Finding the project.** Scripts walk up from the current folder to the nearest
   `project.yaml` with `kit: plainstory`; if none, they look in the folders just below. When
   several project folders sit side by side there, the script asks which one (`--cwd <folder>`).
@@ -21,7 +19,7 @@ tracked apart each get their own project folder, side by side: `platform/mobile-
 
 Shape splits work that touches several apps into one feature per project, under the same
 group name: "Login" becomes `API:FEAT-003` in one project folder and `MOB:FEAT-002` in another.
-Each has one owner, one code root and one tracker project.
+Each has one owner and one tracker project.
 
 - IDs are per project: `MOB:FEAT-001` and `API:FEAT-001` are different features. Inside its own
   project an ID needs no prefix; an ID with another project's prefix names something that is

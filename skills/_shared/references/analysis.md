@@ -33,8 +33,8 @@ anything is split, accepted or tasked.
   conflict closes before the feature is accepted (`ps-craft/references/clarity-gate.md`).
 
 ## What the user said
-- The current user message is stated intent. A filename glance (names, code markers, doc
-  directories, a README) is context, not a discovery scan. Do not ask the user to retype either.
+- The current user message is stated intent. A filename glance (names, doc directories, a
+  README) is context, not a discovery scan. Do not ask the user to retype either.
   Still never guess identity, scope boundaries, business rules, thresholds, dependencies,
   completion, or approval. Defaults are recommendations, not answers. Leave unanswered decisions
   open; continue only independent work. Never assume or accept automatically, even with

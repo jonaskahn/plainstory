@@ -165,7 +165,7 @@ question on the idea is open.
 
 ## Sources are material, not the analysis
 
-Whatever the user brings (a spec, a mockup, Jira tickets, emails, meeting notes, code) is
+Whatever the user brings (a spec, a mockup, Jira tickets, emails, meeting notes) is
 evidence to read critically, not a structure to copy.
 
 - **Extract, don't mirror.** Pull out facts (with their source), proposals (someone's idea of a

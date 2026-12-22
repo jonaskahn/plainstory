@@ -8,11 +8,9 @@ No skill repeats these rules.
 - Resolve `references/`, `scripts/`, `assets/` and `_shared/` against the loaded skill directory, never the session working directory. `_shared/` is the skill's own bundled copy (`<skill folder>/_shared/`).
 - Use only shipped scripts; never download or generate runtime code.
 - Write only inside the project folder (the one whose `project.yaml` has `kit: plainstory`)
-  unless asked. Registered code roots
-  (`code_roots`) are read-only evidence.
+  unless asked. Plainstory reads documents, never code.
 - Every kit file lives inside the project folder: briefs, features, tasks, review packs,
-  records, reports, scratch. Never write one at the repo root or in a code folder.
-  Never reshape the code's folders to match the spec.
+  records, reports, scratch. Never write one outside it.
 - Git is optional. Inside a repository, Git tracks authored files and `.metadata/` truth and
   ignores what scripts rebuild:
   `.metadata/generated/`, `.metadata/run/`, every `INDEX.md`, the review pack,
