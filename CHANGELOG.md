@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Rule conflicts and repeats:
+  - `settled` is defined in the kernel for run items and for features.
+  - Drafts are written as you go; nothing is relied on until the owner confirms it.
+  - `flow: guided` asks its one confirm; the "no bare continue?" rule is for `flow: auto`.
+  - A draft or in-review feature is edited directly; an answered question's amendment is
+    closed with `record.py amend apply`.
+  - Question limits, the role boundary and review depth each have one owner; other files point
+    to it.
+  - Shared references point only at files the skill ships, or name the sibling that ships
+    them; `validate.py` checks it (V141).
+  - Procedures drop steps their SKILL.md already states.
+
 ## 0.2.1 — Udon
 
 - `ps-craft` Discover: questions adapt to the matter instead of a fixed list. A coverage scan

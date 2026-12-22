@@ -11,12 +11,12 @@ Short warnings at an action boundary are deliberate; full procedures have one ow
 | Runtime root, untrusted input, stable identity | shared kernel; untrusted-content; citation capability | Every SKILL reads kernel first (V140); runtime-root, source and citation validation stay intact |
 | Authority, station flow, artifact output | shared station | Station skills (start, craft, ship) read it first; view neither ships nor reads it |
 | Analysis first, stated intent, discovery offer | shared analysis | craft reads it first; start reads it when intake begins |
-| Sign-off modes and current approval | shared governance | craft review/debate and ship preconditions; imported or remembered approval never counts |
+| Sign-off modes, review depth and reviewers, current approval | shared governance | craft review/debate and ship preconditions; imported or remembered approval never counts |
 | Independent review | craft debate; review scripts | Entry point and checklist point to current pack/hash; explicit recorded skip only |
 | BA-only gates: what may hold a feature, an accept or tasks | shared kernel (Gates); chain | Craft gates read BA state only; builds, task statuses, `dev` questions and pending DECs never hold a feature, an accept or tasks |
-| Role boundary and automatic flow | shared handoff | start routing and craft completion; confirmed tasks end the BA line and are what the build team receives |
+| Role boundary and automatic flow | shared handoff (The role boundary) | start routing, craft and governance point to it; confirmed tasks end the BA line and are what the build team receives |
 | Lifecycle and status | shared lifecycle/status-map; schema constants | Transition scripts, board and task progress; eligibility is not authorization; an incomplete transaction blocks its target only |
-| Questions and unanswered decisions | shared stop-and-ask | Craft methods supply examples, not alternate defaults; a business question holds its feature; a `dev` question is left for the build team |
+| Questions and unanswered decisions | shared stop-and-ask | Question limits live only here; other files write "(limits: `stop-and-ask.md`)". Craft methods supply examples, not alternate defaults; a business question holds its feature; a `dev` question is left for the build team |
 | Changing a feature (in place, nested CR, version 1) | shared chain (Changes); craft change-fix | `record.py change` is the only path for content; lifecycle `return-*` serves untouched features and never edits content; a touched feature keeps its FEAT ID and takes a nested CR; a change never sets a group's round back |
 | Technical concerns | craft SKILL (Technical concerns) | Explained to the owner in plain words; settled as a DEC, or parked as an open Q |
 | Tasks, field ownership and evidence | shared task-format | craft references are pointers; the task check (`chain.py check`) enforces the contract |
@@ -28,6 +28,7 @@ Short warnings at an action boundary are deliberate; full procedures have one ow
 | Diagram distribution | bundle map and roster | 10 core, 20 full, 25 parked; package inventories tested, parked content preserved |
 | Remote operations | ship publish-protocol/status-sync; shared remote capability | Explicit request, selected levels, current state, exact-plan confirmation, no deletes/forced transitions; the status sync runs only on request and never writes the tracker |
 | Console | view procedure | Metadata plus selected local document previews; person-run actions (answer a question, agree a Purpose, accept a feature or CR, confirm tasks, start a change, apply a decision, move a feature), each checked by the kit's scripts; the agent never advances a stage through it |
+| Pointers to shared references | each bundle | Shipped text names only references its skill ships, or names the sibling skill that does ("ps-craft's `chain.md`"); V141 |
 | Authoring and verification | conventions; Makefile | Compact entry points, conditional specialist loads, format/lint then both suites in Docker |
 
 ## Reading path
