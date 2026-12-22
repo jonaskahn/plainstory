@@ -60,7 +60,7 @@ Stop, say why in one line, and ask (at most five questions, `stop-and-ask.md`) w
 2. **An input is missing**: no source for a needed rule, an unanswered blocking question,
    an ambiguous write scope, sign-off evidence under `required`.
 3. **A check stays red after one repair pass**: lint error, DoR gap, failing task check
-   (`completion.md`, Repair). Never weaken a rule to keep moving.
+   (ps-craft's `completion.md`, Repair). Never weaken a rule to keep moving.
 4. **The state is unknown**: conflicting decisions, an incomplete transaction, an unknown
    station. Inspect; never guess.
 5. **The next step is outside the local pipeline**: publication, a runtime install, a workspace

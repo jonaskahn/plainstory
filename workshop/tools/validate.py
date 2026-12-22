@@ -519,6 +519,38 @@ def _check_shared_closure(skill: Path, root: Path, report: Report) -> None:
                 )
 
 
+SHARED_REFERENCE = re.compile(r"`(?:_shared/references/)?((?:capabilities/)?[\w-]+\.md)`")
+SIBLING_SKILL = re.compile(r"(?<![\w/-])(ps-[a-z]+)")
+
+
+def _check_shared_pointers(skill: Path, root: Path, report: Report) -> None:
+    """A shared reference named in shipped text must ship with the skill (V141).
+
+    Vendored shared text may point at one this skill does not ship only on a line that names a
+    sibling skill shipping it ("ps-craft, and ps-start at intake, also read `analysis.md`")."""
+    source = root / "skills" / "_shared" / "references"
+    if not source.is_dir():
+        return
+    known = {str(p.relative_to(source)) for p in source.rglob("*.md")}
+    shipped_dir = skill / "_shared" / "references"
+    for path in _shipped_markdown(skill):
+        vendored = "_shared" in path.relative_to(skill).parts
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            for name in SHARED_REFERENCE.findall(line):
+                if name not in known or (shipped_dir / name).is_file():
+                    continue
+                if not vendored and f"_shared/references/{name}" not in line:
+                    continue
+                owners = {
+                    s
+                    for s in SIBLING_SKILL.findall(line)
+                    if (root / "skills" / s / "_shared" / "references" / name).is_file()
+                }
+                if vendored and owners:
+                    continue
+                report.add(path, number, "V141", f"{name} is not shipped with {skill.name}")
+
+
 def _record_parser(root: Path):
     path = root / "skills" / "_shared" / "scripts" / "record.py"
     if not path.is_file():
@@ -785,6 +817,7 @@ def validate_skill(
     if not packaged:
         _check_script_mentions(skill, root, report)
         _check_shared_closure(skill, root, report)
+        _check_shared_pointers(skill, root, report)
         _check_record_commands(skill, root, report)
         _check_checkpoint(skill, report)
     if (skill / "scripts" / "draw_types").is_dir():

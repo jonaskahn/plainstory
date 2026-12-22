@@ -5,7 +5,7 @@ Every feature and task has one closed set of states (`kitlib/schema.py`
 (`kitlib/progress.py`), so nobody types them and they never disagree with the tasks.
 Each board (`<folder>/INDEX.md`) shows every item's state and progress
 (`in-progress · 2/5 done`). A group has no status of its own: its **round** (features, tasks,
-done) is computed from its features (`chain.md`).
+done) is computed from its features (ps-craft's `chain.md`).
 
 | Kind | States | Stored in |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ accept exists while sign-off is required).
 
 Status flows from the tracker to the files, when the person asks (ps-ship's status sync). Each
 tracker status maps to one task status: `not-started`, `in-progress`, `blocked` or `done`. The
-seeds per tracker are in `tracker.md` (Status); any other status is asked once and saved in
+seeds per tracker are in ps-ship's `tracker.md` (Status); any other status is asked once and saved in
 `project.yaml` `tracker.status_map`. Lookups ignore case. The feature then follows its tasks
 (below). Jira snapshots are checked against the same map (lint L-044).
 
@@ -68,4 +68,4 @@ A `draft`, `in-review`, `superseded` or `withdrawn` item never moves by itself.
 The mapping is the seeds per tracker (`kitlib/tracker.py`) plus the project's answers in
 `project.yaml` `tracker.status_map`; ps-ship asks for and saves them. The lint capability
 checks status validity. Only ps-craft moves a draft to `ready-to-publish`. A status change
-never implies approval; approval is a hash-bound accept or named evidence (`governance.md`).
+never implies approval; approval is a hash-bound accept or named evidence (ps-craft's `governance.md`).

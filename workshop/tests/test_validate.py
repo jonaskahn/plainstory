@@ -223,6 +223,25 @@ class ValidateTests(unittest.TestCase):
         (self.skill / "references" / "guide.md").write_text("Run _shared/scripts/trace.py set.\n")
         self.assertNotIn("V104", self.codes(self.run_validate()))
 
+    def test_v141_vendored_text_names_an_unshipped_reference(self):
+        (self.root / "skills/_shared/references/chain.md").write_text("# chain\n")
+        vendored = self.skill / "_shared" / "references"
+        vendored.mkdir(parents=True)
+        (vendored / "note.md").write_text("Groups set the order (`chain.md`).\n")
+        self.assertIn("V141", self.codes(self.run_validate()))
+        sibling = self.root / "skills/ps-craft/_shared/references"
+        sibling.mkdir(parents=True)
+        (sibling / "chain.md").write_text("# chain\n")
+        (vendored / "note.md").write_text("Groups set the order (ps-craft's `chain.md`).\n")
+        self.assertNotIn("V141", self.codes(self.run_validate()))
+
+    def test_v141_own_reference_names_an_unshipped_shared_path(self):
+        (self.root / "skills/_shared/references/chain.md").write_text("# chain\n")
+        (self.skill / "references" / "guide.md").write_text(
+            "Read `_shared/references/chain.md` first.\n"
+        )
+        self.assertIn("V141", self.codes(self.run_validate()))
+
     def test_v063_and_v064_eval_sanity(self):
         evals = self.root / "workshop" / "evals" / "ps-demo"
         rows = [{"query": f"q{i}", "should_trigger": i < 8} for i in range(15)]

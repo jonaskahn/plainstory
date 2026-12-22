@@ -164,7 +164,7 @@ every task of the feature and its other CRs, so none collides.
   never holds a sibling's feature or tasks, or a later group. It makes stale only the
   layers of its own feature (or its nested CR).
 - **Content changes only through `record.py change`.** The lifecycle `return-*` transitions
-  (`lifecycle.md`) never edit content. A feature done on the tracker is never stepped back;
+  (ps-start's `lifecycle.md`) never edit content. A feature done on the tracker is never stepped back;
   its nested CR changes it.
 - **Not done means in place.** Until the tracker says done, a feature's wording and tasks are
   updated top down and published again over the same items.

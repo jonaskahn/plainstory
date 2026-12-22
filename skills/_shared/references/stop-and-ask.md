@@ -24,7 +24,7 @@ independent work. A non-blocking question (`--non-blocking`) changes no requirem
 It also closes before review: answered, or closed as a labelled assumption
 (`record.py q answer Q-NNN --answer "Assumed <value>"`), decided by the owner, or by the agent
 and shown as `agent`. A blocking question needs the owner. Never create `status: assumed`.
-Finishing a station alone is not a reason to ask (`handoff.md`), but a decision is due at any
+Finishing a station alone is not a reason to ask (ps-craft's `handoff.md`), but a decision is due at any
 state. The command:
 
 ```sh
@@ -45,10 +45,10 @@ approval or choose a project scope for an external write to keep moving.
   feature, an accept, tasks, a sibling feature or another group. Move a
   question between stages with `record.py q stage Q-001 --to dev --reason "<why>"`.
 - A DEC still pending (`chain.py status` lists it as *to take in*) is taken in top down
-  (`chain.md`, Decisions flow back); it holds no sibling feature or group. Business questions
+  (ps-craft's `chain.md`, Decisions flow back); it holds no sibling feature or group. Business questions
   still hold the feature they name, as above.
 - A question raised after review is a `dev` question unless it changes the feature's meaning. If
-  it does, change the feature through `record.py change` (`chain.md`, Changes) instead. A
+  it does, change the feature through `record.py change` (ps-craft's `chain.md`, Changes) instead. A
   lifecycle step back never edits content.
 
 ## Writing the answer back
@@ -66,7 +66,7 @@ record.py q answer Q-001 --answer "<choice>" <decider and evidence flags> \
 The decision records the outcome per feature (`reflected: {FEAT-001: AMD-003}` or `none`). In
 the same step the question leaves the `Open questions` section of a draft feature. A feature in review keeps its text until the amendment
 (AMD) is applied: edit the draft, then `record.py amend apply AMD-NNN`. An accepted feature or
-later changes through `record.py change` (`chain.md`, Changes: in place while not done on the
+later changes through `record.py change` (ps-craft's `chain.md`, Changes: in place while not done on the
 tracker, a change request under the same feature once done; the answer opens that CR itself). Either
 way it needs a fresh accept. A dev-stage answer never edits the feature. Withdrawing a question
 removes it from the same places.

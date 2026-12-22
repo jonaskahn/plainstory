@@ -59,7 +59,7 @@ the exact dry-run just shown.
 
 The BA line runs in order: discover, shape, features, review (accept), tasks. Confirmed tasks
 end the BA run: they are the delivery. Publish starts only on an
-explicit request (`lifecycle.md`), never as a next step. `handoff.md` is the procedure. The
+explicit request (ps-start's `lifecycle.md`), never as a next step. `handoff.md` is the procedure. The
 answer comes from `_shared/scripts/handoff.py next`, the same in every skill and state.
 
 | `flow` | After a station finishes with no blocker |
