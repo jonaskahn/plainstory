@@ -149,7 +149,7 @@ reserves a new feature.
 
 | The feature is | Path | What happens |
 | --- | --- | --- |
-| `draft` or `in-review` | edit | Edit the feature directly. No record. |
+| `draft` or `in-review` | edit | Edit the feature directly. No record; an answered question's amendment is closed after the edit with `record.py amend apply AMD-NNN`. |
 | accepted, published or `in-development`, **not done on the tracker** | in place | A change request (CR, `subtype: in-place`) records why and the feature's base hash. Then, top down: back up and edit the feature (its approval goes stale), update the tasks and confirm them, and the owner accepts the feature again. A task done on the tracker stays as written; new work is a new task. Published: the CR says `publish: pending`, and the next publish (ps-ship) updates the same items. |
 | **done on the tracker** (its item; or every task, so the feature is `done`), `shipped`, or version 1 of a feature live before the kit (`origin: as-is`) | nested CR, proposed first | The agent proposes it and opens it only on the person's yes. The accepted feature and tasks stay as built. A **nested CR** is one file, `changes/CR-NNN.md`, whose front matter names its feature (`feat: FEAT-NNN`): the **delta criteria** (what is added, changed or withdrawn, with a Must not change list) and, under `## Tasks`, the **delta tasks**. The owner reviews and accepts the delta like a feature; its tasks are confirmed like any tasks. The feature is then the original plus its accepted CR deltas, and lists them (`changes: [CR-NNN]`). Same FEAT ID; no new feature, no `increment_of`. Published, its tasks are new tracker items linked to the done one. |
 
