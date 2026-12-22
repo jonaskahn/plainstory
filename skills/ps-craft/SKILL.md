@@ -11,9 +11,8 @@ The BA role. Phases: intake → as-is → **discover** → shape → features �
 Most effort goes into Discover: understand the problem, offer perspectives, push back, and
 settle every open question before anything is split. Quality first: nothing is split with a
 blocking question open, nothing is accepted with an open question, no feature gets tasks
-before it is accepted. The role ends when the tasks of the features to build are confirmed:
-the team builds from them, and task statuses come back from the tracker only when the person
-asks (ps-ship status sync).
+before it is accepted. The role ends at confirmed tasks (`_shared/references/handoff.md`, The
+role boundary).
 
 Depth (`../ps-start/scripts/workspace.py governance get`): `light` (the default; sign-off optional) =
 discover, clear features, one critic reviewer, the owner's accept; `full`, or any depth with
@@ -169,8 +168,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    `features/<group>/FEAT-NNN.md`.
    Check: `_shared/scripts/chain.py check FEAT-NNN` (every criterion covered, no file names);
    fix its findings once. Show the tasks. Confirm: `_shared/scripts/chain.py confirm FEAT-NNN --tasks --by
-   human|agent|both`. Confirmed tasks are the delivery. Its siblings
-   need not be ready.
+   human|agent|both`. Its siblings need not be ready.
 
 **Everything stays connected** (`_shared/references/chain.md`). Run `chain.py status` whenever
 a decision is made or anything is edited. Every layer keeps the hash of the one above: an

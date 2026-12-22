@@ -21,7 +21,7 @@ own prerequisites. One role, plus publishing and viewing:
 | Sources registered or imported, nothing shaped | ps-craft intake and shape (references/brownfield.md); `action` names the step. |
 | Code beside or inside the workspace, no specs yet; or a request to analyse, change, fix or complete existing behaviour | ps-craft as-is: register code roots, light inventory, then a gap table for the chosen feature. |
 | "continue", "next", "go on", "resume" with no item | Follow `handoff` from `start.py` (`_shared/references/handoff.md`): under `flow: auto` run its `next_skill` for its `items`, station by station, until a human decision or a blocker. |
-| No BA work is runnable | `handoff` is `done`: the accepted features and their confirmed tasks are the delivery. Offer view board, publish (only when configured), stop here. |
+| No BA work is runnable | `handoff` is `done` (`_shared/references/handoff.md`, The role boundary). Offer view board, publish (only when configured), stop here. |
 | Several active candidates at different stations | Under `flow: auto` the whole-scope run takes them station by station (`handoff`). Otherwise, or when `handoff` stops, show the board and the ranked top three with reasons (advice only), then ask which item. |
 | Every active item in one station | Same skill for all: `start.py` answers `batch ps-<station>` for a ps-craft station. Offer the batch in parallel (default) or one pick; ps-craft runs them as one `batch.py` run, one worker per FEAT when the host can (`_shared/references/parallel-writers.md`). |
 | Reserved features with no feature (a new split, or a reopened slice) | ps-craft features round for the current group. |
