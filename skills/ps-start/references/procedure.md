@@ -6,9 +6,9 @@ rules SKILL.md reads first (`_shared/references/kernel.md` and the others its Re
 
 ## Procedure
 
-Step 0, before any Python: run `sh _shared/scripts/runtime.sh check` (Windows: `powershell
--NoProfile -File _shared/scripts/runtime.ps1 check`). It is a shell script because a Python
-check cannot report that Python is missing. If Python is missing, follow Runtimes below before
+Step 0 is SKILL.md step 1, before any Python (Windows: `powershell -NoProfile -File
+_shared/scripts/runtime.ps1 check`). It is a shell script because a Python check cannot
+report that Python is missing. If Python is missing, follow Runtimes below before
 anything else; every other step needs it.
 
 1. Run scripts/start.py --cwd <user project>. Read its JSON: kit version, layout, spec root,

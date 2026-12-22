@@ -41,16 +41,10 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
 
 ## Shape
 
-1. Propose slices (`references/invest.md`): by default one thin end-to-end slice first, and
-   the fewest slices that each ship alone. Then milestones. **First ask whether milestones
-   already exist**, on the tracker (Jira versions, GitHub or GitLab milestones) or in the
-   person's plan. Yes: use theirs, names as they are, and put each slice in one. No: suggest
-   a set (`m1` is the smallest outcome a person can use; each next one adds to it) and let the
-   person confirm it before anything is saved. Give each a one-line goal. Fill the Proposed
-   slices table, Milestone column included. No FEAT IDs yet. Name the
-   group they are worked under: an existing one (`workspace.py group list`) or a new free-text
-   name with a one-line goal. One outcome is usually one group. Ask "Accept these features
-   and milestones in group <name>?".
+1. Propose slices and milestones as SKILL.md step 4 says (`references/invest.md`). Milestones
+   on a tracker are Jira versions or GitHub or GitLab milestones: keep their names and put each
+   slice in one. One outcome is usually one group. Ask "Accept these features and milestones in
+   group <name>?".
 2. Name the business objective the features serve when the evidence names one (`--bo BO-001`).
    Otherwise leave `bo:` empty; this is not a blocking question.
 3. Optional advisory: `scripts/leakage.py <brief>` flags technology words in Problem and
@@ -63,9 +57,7 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    and adds a new group to the work order. It refuses while a blocking question on the
    idea is open. With `signoff: required` pass the approver's role, name and an https
    evidence URL (exit 3: set up approvers). See `_shared/references/governance.md`.
-   Then `../ps-start/scripts/workspace.py milestone add <m> --goal '<outcome>' --from
-   tracker|plan|suggested` per milestone, in order (`tracker`: publish matches the tracker's
-   milestone by this name). Each feature gets its milestone when it is written (`new_feature.py --milestone`).
+   With `milestone add --from tracker`, publish matches the tracker's milestone by this name. Each feature gets its milestone when it is written (`new_feature.py --milestone`).
 
 ## Existing baseline
 
