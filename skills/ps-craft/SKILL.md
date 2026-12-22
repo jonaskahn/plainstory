@@ -83,7 +83,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    <target> --confirmed-by-owner` only after the owner confirmed what was shown.
 3. **Discover** (`references/discover.md`). Start the brief from `assets/idea-brief.md` at once.
    Run the Discover loop: interview at the level the matter needs (`references/coverage.md`:
-   Common, Regular, Explorer), open questions first, then one or two per turn with options and
+   Common, Regular, Explorer), open questions first, then a few per turn with options and
    a recommended answer; intent check and assumptions map; research where evidence is missing
    (or on its own); gap review; critics only on the owner's yes. Cover **the whole
    scope wanted now**. Mockups and spec sections are a hypothesis: map each to the

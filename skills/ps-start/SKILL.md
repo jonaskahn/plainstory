@@ -84,7 +84,7 @@ issue.
 
 A scope or spec-root choice, setup answers, a runtime install, a workspace upgrade, a
 spec-history switch (the dry run is shown, `--apply` waits for a yes), or `handoff.mode` is
-`stop`. At most two questions at routing time; setup questions at most five per message.
+`stop`. Question limits: `_shared/references/stop-and-ask.md`.
 
 ## Finish
 

@@ -62,7 +62,7 @@ still needs and a plain yes accepts nothing; use formal sign-off per feature.
 
 This accept question is the station's human gate and the only stop. Put the other open
 questions (blocking questions of drafts still in spec, sign-off evidence still needed) in the
-same message, at most five at a time (`_shared/references/stop-and-ask.md`). After acceptance
+same message (limits: `_shared/references/stop-and-ask.md`). After acceptance
 the BA role goes on to the tasks; it ends when the tasks are confirmed
 (`_shared/references/handoff.md`). Report accepted items and their confirmed tasks: they
 are the delivery.

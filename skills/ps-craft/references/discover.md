@@ -9,7 +9,8 @@ purpose the owner agrees with, and a Decisions table in it with every choice mad
 
 ## How to run the conversation
 
-- Ask **one or two questions per turn**, never a wall of them. Open a new idea with 2–3 open
+- Ask **a few questions per turn** (limits: `_shared/references/stop-and-ask.md`), never a wall
+  of them. Open a new idea with 2–3 open
   questions and no options, because early options steer. After that, each question gets 2–4
   options, a **recommended answer** and what each option changes. The user can reply "ok" to
   take your recommendation.
