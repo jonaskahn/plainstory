@@ -30,7 +30,7 @@ Each has one owner, one code root and one tracker project.
 ## Waiting for another feature
 
 A feature names what it needs in its front matter: `depends_on: [FEAT-003]` means that feature
-must be done or settled first (every task done or blocked, at least one done). Use it when this
+must be done or settled first (`kernel.md`, Words). Use it when this
 feature needs the other one working: data it writes, a flow it finishes.
 
 - **Who waits.** Tasks are written from the feature alone, so a dependency never holds tasks

@@ -30,6 +30,10 @@ No skill repeats these rules.
 - **Done on the tracker**: the feature's tracker item was done at the last status sync (or
   every task was, so the feature is `done`). Such a feature is not edited: a change is a
   change request, proposed first. Anything else changes in place. ps-craft's `chain.md`, Changes.
+- **Settled**: two uses, one meaning each. A *run item* is settled when `batch.py settle`
+  checked and recorded it; the next run item waits for that, never for a build. A *feature*
+  is settled when every task is done or blocked and at least one is done; a feature that
+  names it in `depends_on` waits for that or for done.
 - **Technical concern**: a technical issue (cache, performance, race, migration, security,
   timeouts, a dependency). Explained to the owner in plain words and settled as a DEC, or kept
   as an open Q (ps-craft SKILL.md, Technical concerns).
