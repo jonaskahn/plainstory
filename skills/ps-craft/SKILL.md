@@ -14,10 +14,8 @@ blocking question open, nothing is accepted with an open question, no feature ge
 before it is accepted. The role ends at confirmed tasks (`_shared/references/handoff.md`, The
 role boundary).
 
-Depth (`../ps-start/scripts/workspace.py governance get`): `light` (the default; sign-off optional) =
-discover, clear features, one critic reviewer, the owner's accept; `full`, or any depth with
-`signoff: required`, = the full independent review (a delivery and a quality reviewer, plus the
-lenses and personas each feature calls for). At either depth a review is skipped only with a
+Depth (`../ps-start/scripts/workspace.py governance get`) sets which reviewers run: `light` (the
+default) or `full` (`_shared/references/governance.md`). A review is skipped only with a
 recorded reason.
 
 Work model (`_shared/references/chain.md`): feature → tasks. Write features one
@@ -145,8 +143,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 6. **Review.** No feature named → every row of `graph.py board --station review --format
    json`. Machine gates first: `_shared/scripts/ps_lint.py --gate review` and DoR; a failing
    gate sends the item back to step 5. Then the independent review (`references/debate.md`);
-   `debate.py` reads the depth and briefs the core reviewers: delivery and quality at `depth:
-   full` or `signoff: required`, one critic at `depth: light`. Pick up to three lenses and up to
+   `debate.py` reads the depth and briefs the core reviewers it calls for. Pick up to three lenses and up to
    two personas (`persona:<role>`, someone from the idea brief's People, walking the criteria in
    their real usage context), and say why in a line each (`scripts/debate.py lenses` is a hint
    and lists the People); at light depth add them only when the feature plainly needs them.

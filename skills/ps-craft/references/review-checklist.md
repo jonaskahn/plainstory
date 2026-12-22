@@ -7,9 +7,9 @@ Run before recording or promoting an approval. Evidence shapes: `approval-eviden
 - [ ] The draft is the resolved feature and its scope matches the manifest.
 - [ ] The lint gate (`_shared/scripts/ps_lint.py --root <project> --gate review`) shows 0 blocking
       errors and `_shared/references/dor.md` is met.
-- [ ] Independent review passes (delivery and quality at `depth: full` or under
-      `signoff: required`; one critic at `depth: light` with sign-off optional), or the owner
-      explicitly supplied a recorded skip reason.
+- [ ] Independent review passes with the reviewers the depth calls for
+      (`_shared/references/governance.md`), or the owner explicitly supplied a recorded skip
+      reason.
 - [ ] Every rebutted blocker or major has its reviewer's one reply; each that holds is in the
       pack with both sides.
 - [ ] Any rewritten criterion was rehashed and the current pack shown again before acceptance.

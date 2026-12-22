@@ -12,8 +12,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    feature reviews only that one.
 1. Resolve scope and identify the current draft. Run review lint and DoR, then follow
    the clarity gate (`references/clarity-gate.md`). Run `references/debate.md` at every
-   depth: brief independent reviewers (delivery and quality at `depth: full`, one critic at
-   `depth: light` with optional sign-off, plus any lenses and personas), record findings and
+   depth: brief the independent reviewers the depth calls for
+   (`_shared/references/governance.md`), plus any lenses and personas, record findings and
    author responses, take each reviewer's one reply to its rebutted blockers and majors, seal
    fixes against the current hash and check the debate; only an explicit
    `--skip-debate "<reason>"` records an exception. Show `scripts/debate.py pack` with the
