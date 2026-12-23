@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Render validated offline HTML or standalone SVG. Exit 0 written, 2 invalid, 3 use prose.
+"""Render validated offline HTML or standalone SVG. Exit 0 written, 2 invalid, 3 use prose,
+4 written but the drawing has faults a reader will see.
 
     render_diagram.py spec.json diagrams/FEAT-001.flow.svg
     render_diagram.py png --scope-root <project> [--all | --feat FEAT-NNN] [--force]
@@ -31,6 +32,7 @@ if not (_shared / "kitlib").is_dir():
     )
 if str(_shared) not in sys.path:
     sys.path.insert(0, str(_shared))
+import draw_check
 import draw_engine
 import draw_legacy
 import draw_page
@@ -40,6 +42,8 @@ from draw_types import LEGACY, MERMAID, STRUCTURED, TEMPLATES, TYPES, available
 
 from kitlib import ids, live, paths, raster  # noqa: E402
 from kitlib.fsio import atomic_write
+
+WIDE = 1500
 
 
 def module(kind):
@@ -71,6 +75,18 @@ def validate(spec):
 def render(spec):
     validate(spec)
     return draw_page.render(spec)
+
+
+def review(spec):
+    """(faults, notes) of the finished drawing: the best of the layouts that were tried."""
+    validate(spec)
+    canvas = draw_engine.build(spec)
+    count = len(draw_check.crossings(canvas))
+    notes = [f"lines cross in {count} place{'s' if count > 1 else ''}"] if count else []
+    width = canvas.bounds[2] - canvas.bounds[0]
+    if width > WIDE:
+        notes.append(f"{round(width)} pixels wide, so the text gets small on a page")
+    return draw_check.faults(canvas), notes
 
 
 def layout(spec):
@@ -168,6 +184,7 @@ def main(argv=None):
             raise ValueError("output must be a separate .html or .svg file")
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
         page, source = render(spec)
+        faults, notes = review(spec)
         output = standalone(page) if args.output.suffix == ".svg" else page
         # Preflight all sidecars before writing any artifact.
         paths = [args.output] + ([args.output.with_suffix(".mmd")] if source is not None else [])
@@ -177,6 +194,16 @@ def main(argv=None):
         if source is not None:
             atomic_write(paths[1], source)
         print(args.output)
+        for row in notes:
+            print(f"note: {row}", file=sys.stderr)
+        for row in faults:
+            print(f"fault: {row}", file=sys.stderr)
+        if faults:
+            print(
+                "No layout draws this cleanly. Shorten the text or split it into two drawings.",
+                file=sys.stderr,
+            )
+            return 4
         return 0
     except ParagraphRequired as exc:
         print(str(exc), file=sys.stderr)
