@@ -102,7 +102,7 @@ def main(argv=None):
         asked = _pngs(ctx, args) if args.command != "levels" else None
         if asked:
             return asked
-        draft = featdoc.without_tasks(ctx.draft.read_text(encoding="utf-8"))
+        draft = featdoc.for_tracker(ctx.draft.read_text(encoding="utf-8"))
         if args.command == "levels":
             # What the scope question may offer for this feature.
             manifest = miniyaml.loads((ctx.base / "project.yaml").read_text(encoding="utf-8"))

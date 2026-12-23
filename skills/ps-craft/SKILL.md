@@ -116,11 +116,13 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
      `record.py accept-split --proposal`, then `compile_feature.py compile`; never add a
      criterion, rule or NFR without a row in `FEAT-NNN.coverage.json`.
    - **Content.** Goal and Acceptance criteria always; any other section only when it has real
-     content, in canonical order. Open with the
-     one-sentence purpose. Derive each Given, When and Then from the agreed Purpose and your
-     analysis. Every fact in it cites a source (`cite.py stamp`), an answered Q or a DEC. A
-     source's proposed solution or NFR is not a requirement until the owner confirms it. A
-     rule has one worked example or a Q.
+     content, in canonical order. Each fact once (`_shared/references/agent-style.md`, Before you
+     write a line). `## Check before you accept`, after the Goal, lists every small choice you
+     made for the owner. Criteria of one shape are one table (`references/ac-writing.md`). Derive
+     each Given, When and Then from the agreed Purpose and your analysis; every fact cites a
+     source (`cite.py stamp`), an answered Q or a DEC. A source's proposed solution or NFR is not
+     a requirement until the owner confirms it. A rule has an example, a criterion that names it,
+     or a Q.
    - **Visuals and links.** `graph.py neighbors FEAT-NNN --dir in --rel supports`; list each
      ASSET in `assets:` and in UI/UX Visuals with the AC it shows. Link dependency lines with
      `_shared/scripts/ps_links.py fix`. Run `scripts/illustration_check.py FEAT-NNN`.
@@ -140,8 +142,8 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    `debate.py brief` and `start --lens <name>`…; run each reviewer as a separate subagent given
    only the brief; answer each row as the author (`accepted` → fix, `rebutted` → evidence,
    `open` → Q); give each reviewer its rebutted blockers and majors once (`debate.py
-   rebuttals`) to reply `withdrawn` or `holds`; then `seal` and `check`. Show `scripts/debate.py pack`, then ask
-   once for the batch: "Finalize FEAT-001 (hash …)? — yes / send back with notes / answer
+   rebuttals`) to reply `withdrawn` or `holds`; then `seal` and `check`. Show `scripts/debate.py pack`, the
+   choices to check first, then ask once for the batch: "Finalize FEAT-001 (hash …)? — yes / send back with notes / answer
    Q-…". On the yes: `scripts/review.py accept --draft <file> --scope-id <S> --manifest <m>
    --hash <hash shown> --by human|agent|both` (it refuses without a passing debate, at light
    depth too, unless `--skip-debate "<reason>"`). Its `tasks` answer: tasks written for this

@@ -23,7 +23,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from kitlib import frontmatter, fsio, markdown, paths
+from kitlib import frontmatter, fsio, markdown, paths, schema
 
 HEADING = "Tasks"
 PREFIX = "tasks_"
@@ -97,6 +97,12 @@ def without_tasks(text: str) -> str:
     if at is None:
         return text
     return text[: len(text) - len(body) + at].rstrip("\n") + "\n"
+
+
+def for_tracker(text: str) -> str:
+    """What a tracker item of the feature says: no tasks (they are items of their own) and no
+    choices to check, which the owner's accept settled."""
+    return markdown.drop_section(without_tasks(text), schema.CHECK_SECTION)
 
 
 def tasks_fm_keys(fm: dict[str, Any]) -> list[str]:

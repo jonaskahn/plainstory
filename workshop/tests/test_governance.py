@@ -388,6 +388,20 @@ class PublishWithoutPlanTests(SoloTestCase):
         self.assertFalse(publish.confirmed("PUBLISH REF:FEAT-001 deadbeef", report))
         self.assertTrue(publish.confirmed("PUBLISH REF:FEAT-001 abcd1234", report))
 
+    def test_the_tracker_never_gets_the_choices_the_accept_settled(self):
+        text = self.draft.read_text()
+        chosen = "## Check before you accept\n\n- The newest request comes first.\n\n"
+        self.draft.write_text(
+            text.replace("## Acceptance criteria", chosen + "## Acceptance criteria")
+        )
+        self.accept()
+        sent = str(publish.payload(self.ctx(), {})["description"])
+        self.assertNotIn("newest request", sent)
+        self.assertNotIn("Check before", sent)
+        self.assertIn("Eligible request", sent)
+        level = publish._item(self.base, {"level": "feature", "id": "REF:FEAT-001"})[1]
+        self.assertNotIn("newest request", level)
+
     def test_required_mode_still_needs_a_formal_sign_off_to_publish(self):
         self.accept()
         self.set_mode("required")

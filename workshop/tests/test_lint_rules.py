@@ -153,6 +153,11 @@ class RuleTests(unittest.TestCase):
         found = {f.rule for f in lint.lint_document(page, self.context([page]))}
         self.assertNotIn("L-011", found)
 
+    def test_the_choices_to_check_come_right_after_the_goal(self):
+        names = ["Goal", schema.CHECK_SECTION, "Acceptance criteria"]
+        self.assertTrue(schema.feature_section_names(names))
+        self.assertFalse(schema.feature_section_names([names[0], names[2], names[1]]))
+
     def test_l012(self):
         self.check_rule(
             "L-012", doc(GOOD.replace("States: default, empty, loading, error.", "A form."))
@@ -263,6 +268,19 @@ class RuleTests(unittest.TestCase):
             doc(snapshot(), "inputs/snapshots/jira/PROJ-14@1.md"),
             registry=registry,
         )
+
+    def test_l041_a_tracker_item_never_carried_the_choices(self):
+        chosen = "## Check before you accept\n\n- The newest request comes first.\n\n"
+        feature = GOOD.replace("## Acceptance criteria", chosen + "## Acceptance criteria", 1)
+        registry = tables.Table(list(schema.REGISTRY_COLUMNS))
+        shot = "inputs/snapshots/jira/PROJ-14@1.md"
+        registry.upsert(
+            "REF:FEAT-001",
+            {"Last published draft hash": hashing.draft_hash(feature), "Last snapshot": shot},
+        )
+        docs = [doc(snapshot(), shot), doc(feature)]
+        ctx = self.context(docs, registry=registry)
+        self.assertNotIn("L-041", {f.rule for f in lint.lint_document(docs[0], ctx)})
 
     def test_l042(self):
         registry = tables.Table(list(schema.REGISTRY_COLUMNS))

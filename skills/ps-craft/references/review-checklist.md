@@ -12,6 +12,8 @@ Run before recording or promoting an approval. Evidence shapes: `approval-eviden
       reason.
 - [ ] Every rebutted blocker or major has its reviewer's one reply; each that holds is in the
       pack with both sides.
+- [ ] The owner saw the choices under `## Check before you accept`, one by one, before the yes. A
+      choice they turn down is changed, then the pack is shown again.
 - [ ] Any rewritten criterion was rehashed and the current pack shown again before acceptance.
 - [ ] Each mockup, link or diagram in UI/UX Visuals matches the AC or state it is listed for;
       a mismatch returns to ps-craft.

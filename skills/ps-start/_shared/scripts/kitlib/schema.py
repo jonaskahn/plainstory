@@ -7,8 +7,12 @@ KIT_NAME = "plainstory"
 # Mirrors pyproject.toml (tools/validate.py checks it) so a running skill can name its version.
 KIT_VERSION = "0.2.1"
 
+# Choices the agent made for the owner, one bullet each: the first thing the owner reads. The
+# accept settles them, so this section never goes to a tracker (kitlib/featdoc.py `for_tracker`).
+CHECK_SECTION = "Check before you accept"
 FEATURE_SECTIONS = [
     "Goal",
+    CHECK_SECTION,
     "Context",
     "Acceptance criteria",
     "Business rules",

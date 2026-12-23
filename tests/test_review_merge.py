@@ -80,6 +80,14 @@ class Debate(unittest.TestCase):
         self.assertEqual(r["findings"], [])
         self.assertNotIn("Second round", debate.brief(self.base, "FEAT-001").read_text())
 
+    def test_the_pack_leads_with_the_goal_and_the_choices_to_check(self):
+        feature = next(self.base.rglob("FEAT-001.md"))
+        text = feature.read_text(encoding="utf-8")
+        chosen = "## Check before you accept\n\n- The newest request comes first.\n\n"
+        feature.write_text(f"{text.rstrip()}\n\n{chosen}", encoding="utf-8")
+        pack = debate.pack(self.base, "FEAT-001").read_text(encoding="utf-8")
+        self.assertLess(pack.index("The newest request"), pack.index("Not yet reviewed"))
+
     def test_a_rebutted_major_waits_for_the_reviewers_one_reply(self):
         self.add(
             "| F-1 | delivery | major | z | AC-001-2 | rebutted | BR-001 says so | |\n"

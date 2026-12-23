@@ -7,6 +7,12 @@ options grounded in that context. If the user already described the change, do n
 type it again. Record answers in question and decision records so the next session does not
 ask again.
 
+**A choice you made yourself.** Some details are too small to stop for: the owner did not state
+them, any sensible answer works and changing it later costs nothing. Choose, and write one bullet
+under the feature's `## Check before you accept`, in plain words: what you chose and what it
+changes. The owner reads it first and their accept settles it. It is never a number, a limit,
+money, a date rule, who may do something, or a conflict between sources: those are questions.
+
 Question limits (the one rule; other files point here): at most five at once; in Discover one
 or two per turn; at routing at most two. Rank by blocking impact, then uncertainty, then rework
 cost.

@@ -10,11 +10,12 @@ conflict. A coder who meets one has to guess. This gate runs twice:
    `[NEEDS CLARIFICATION]` marker) refuse review otherwise. The accept refuses while the feature
    still has an Open questions section; lint L-018 checks it again at publish.
 
-## Two kinds of questions
+## Questions and small choices
 
 | Kind | Example | Rule |
 |---|---|---|
 | Blocking | Pay in the app or at the counter? Who confirms an order? | The owner must answer. No default, no guess. |
+| Small choice | A message text nobody gave, the order of a list | Choose the plain option and list it under `## Check before you accept` (`_shared/references/stop-and-ask.md`). |
 | Non-blocking | Button text, the exact reminder hour, a default page size | May be closed as a **labelled assumption** the owner accepts: "Assumed 09:00 — owner accepted, Q-012". |
 
 A non-blocking assumption closes with who confirmed it: `human` or `both` when the owner said
@@ -29,8 +30,10 @@ for non-blocking items and always shows as `agent`. A blocking question needs `h
 - **It ships alone** once its `depends_on` features are done: it can be built, tested and shown
   with nothing else. If not, merge it with its partner or reslice.
 - **Zero open questions** on it, and zero unresolved source conflicts (each has a DEC).
-- **Every assumption is labelled** with its Q record and the owner's acceptance.
-- **Every acceptance criterion is testable** and traces to a source, an answered Q or a DEC.
+- **Every assumption is in sight**: a bullet under `## Check before you accept`, which the accept
+  covers, or a Q record the owner closed.
+- **Every acceptance criterion is testable** and traces to a source, a choice to check, an
+  answered Q or a DEC.
 
 ## Conflicts
 

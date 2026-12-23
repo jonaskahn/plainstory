@@ -26,11 +26,17 @@ jira_key: null
 
 As a <role>, I want <capability>, so that <outcome>. Business objective: <BO-ID>.
 
+## Check before you accept
+
+<Each choice you made that the owner did not state: one plain bullet, what you chose and what it changes.>
+
 ## Context
 
-<Background the team needs, with a source citation when the feature was compiled.>
+<Background the team needs and cannot see elsewhere, with a source citation when the feature was compiled.>
 
 ## Acceptance criteria
+
+<Criteria that differ only in values: one table, first in this section (ac-writing.md). Delete this line.>
 
 ### AC-NNN-1 — <title>
 
@@ -46,7 +52,7 @@ As a <role>, I want <capability>, so that <outcome>. Business objective: <BO-ID>
 
 ## Business rules
 
-- <BR-ID> <rule with key numbers>. Example: <worked calculation>.
+- <BR-ID> <rule with key numbers>. Example: <worked calculation; leave it out when a criterion names the rule and shows it>.
 
 ## Edge cases and error behavior
 

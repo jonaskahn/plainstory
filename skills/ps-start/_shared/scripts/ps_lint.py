@@ -935,7 +935,7 @@ def lint_document(doc, ctx):
                 d.path for d in ctx.docs if d.snapshot and ctx.feature(d) == ctx.feature(doc)
             )
             latest = latest if latest not in EMPTY else max(candidates, default="")
-            if doc.path == latest and hashing.draft_hash(doc.raw) != published:
+            if doc.path == latest and hashing.draft_hash(doc.raw) not in _published(doc, ctx):
                 emit("L-041", "snapshot description differs from the published hash; record a CR")
         elif hashing.draft_hash(doc.raw) != published:
             emit("L-042", "published draft body changed without a CR")
@@ -1045,6 +1045,15 @@ def lint_document(doc, ctx):
     if doc.path.endswith(".md"):
         feature_lint.checks(doc, ctx, emit)
     return findings
+
+
+def _published(doc, ctx):
+    """The hashes a snapshot of the published feature may have: the feature as accepted, or the
+    text its tracker item was given (kitlib/featdoc.py `for_tracker`)."""
+    published = ctx.cell(doc, "Last published draft hash")
+    texts = [d.raw for d in ctx.docs if ctx.feature(d) == ctx.feature(doc) and not d.snapshot]
+    sent = [featdoc.for_tracker(t) for t in texts if hashing.draft_hash(t) == published]
+    return {published, *(hashing.draft_hash(t) for t in sent)}
 
 
 def definitions_for(docs, scope):

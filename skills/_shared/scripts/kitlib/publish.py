@@ -122,7 +122,7 @@ def identity(ctx: Context, port: jira_port.Port, project: str, feat: str) -> str
 
 def payload(ctx: Context, fields: dict) -> dict:
     """Convert only owned fields; foreign labels and workflow data stay untouched."""
-    draft = featdoc.without_tasks(ctx.draft.read_text(encoding="utf-8"))
+    draft = featdoc.for_tracker(ctx.draft.read_text(encoding="utf-8"))
     fm, body = frontmatter.split(draft)
     owned = dict(fields)
     # A diagram goes as its attached PNG twin; the description says which file to open.
@@ -339,7 +339,7 @@ def _item(base: Path, row: dict) -> tuple[str, str, Path, str]:
     path = paths.feature_doc(base, ident)
     if not path.is_file():
         raise PublishError(f"{row['id']}: no file to publish")
-    parsed = frontmatter.parse(featdoc.without_tasks(path.read_text(encoding="utf-8")))
+    parsed = frontmatter.parse(featdoc.for_tracker(path.read_text(encoding="utf-8")))
     return str((parsed.fm or {}).get("title") or ident), parsed.body.strip(), path.parent, ""
 
 
@@ -912,7 +912,7 @@ def main(argv=None):
         errors = preconditions(ctx)
         if errors:
             raise PublishError("; ".join(errors))
-        draft = featdoc.without_tasks(ctx.draft.read_text(encoding="utf-8"))
+        draft = featdoc.for_tracker(ctx.draft.read_text(encoding="utf-8"))
         if args.command == "verify":
             result = jira_diff.plan("", "", draft, scope_id=ctx.scope_id)
             print(

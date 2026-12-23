@@ -51,8 +51,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    numbers exceed every number used for this FEAT. Withdrawn IDs stay as tombstones, for
    example "~~AC-001-4~~ withdrawn — CR-001".
 6. Rules and quality: a rule sentence may use an EARS pattern (references/ears.md). Policy per
-   references/business-rules.md (key numbers inline, worked example per rule, complete
-   decision table for multiple conditions). A catalogue feature takes an NFR only when the
+   references/business-rules.md (key numbers inline, an example or a
+   criterion that names each rule, complete decision table for multiple conditions). A catalogue feature takes an NFR only when the
    source states it for that feature. A feature with no catalogue id follows
    references/nfr-defaults.md (proposed thresholds need stakeholder agreement).
 7. Illustration, once the criteria exist and before review. A feature that needs a picture
@@ -85,7 +85,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
      the hash, so it goes through a change request".
    The picture restates the criteria and rules and adds none: a fact only the drawing shows is
    a defect.
-8. Unknowns become Q records (limits and command: `_shared/references/stop-and-ask.md`). A blocking
+8. A detail you chose yourself is one bullet under `## Check before you accept`, the first thing
+   the owner reads: what you chose and what it changes. Real unknowns become Q records (limits and command: `_shared/references/stop-and-ask.md`). A blocking
    question found before drafting sends the feature back to Discover. A draft may hold up to
    three `[NEEDS CLARIFICATION: Q-NNN]` markers, only for non-blocking unknowns found while
    writing, each linked to a real Q. Review accepts none (`references/clarity-gate.md`). If
