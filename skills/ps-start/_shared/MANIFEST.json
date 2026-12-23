@@ -1,7 +1,7 @@
 {
  "files": {
   "references/agent-style.md": "08b166387ddc",
-  "references/analysis.md": "cc05ec9dfd09",
+  "references/analysis.md": "dd6d2f76f478",
   "references/asset-kind.md": "e24a3031eb8c",
   "references/capabilities/assets.md": "d80c424454d3",
   "references/capabilities/knowledge.md": "ea057b111b7f",
@@ -14,7 +14,7 @@
   "references/data-format.md": "a6c546807ad1",
   "references/dor.md": "027fb42ebd73",
   "references/governance.md": "c17de48a1437",
-  "references/graph-model.md": "ca625477c92f",
+  "references/graph-model.md": "0ddfef8232b4",
   "references/handoff.md": "2a9a854a1d50",
   "references/kernel.md": "a26fbb305ee5",
   "references/lifecycle.md": "67ba46e6ae2a",

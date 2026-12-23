@@ -33,7 +33,7 @@ the tracker.
 ## Resolutions
 
 resolved, unresolved (no definition), withdrawn (tombstone), scope-not-loaded (project not built), external (tracker or
-snapshot), exists or missing (code path), no-code-root, unsafe-path.
+snapshot).
 
 ## Files
 

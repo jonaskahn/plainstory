@@ -8,10 +8,10 @@ anything is split, accepted or tasked.
 - Understand before you write: purpose, people, today's workaround, pain, value, constraints,
   riskiest assumption (`ps-craft/references/discover.md`). A mockup is one possible solution.
 - The spec's own structure is yours and the owner's: the groups, the split, the item
-  folders. No source decides it. A backlog's epics are not the groups. A document's chapters, a
-  mockup's screens or the code's folders are not the split.
-- Sources are material, not the analysis. Documents, mockups, tickets, emails and code are
-  evidence to cite. Analyse independently. Never copy a source's headings, order, screen list
+  folders. No source decides it. A backlog's epics are not the groups. A document's chapters or a
+  mockup's screens are not the split.
+- Sources are material, not the analysis. Documents, mockups, tickets and emails are evidence
+  to cite; code is never read. Analyse independently. Never copy a source's headings, order, screen list
   or ticket breakdown into groups or features. Never treat a proposed solution in a source as
   the requirement. Facts cite their source; the structure comes from your analysis.
 - Nothing is relied on until the user has discussed and confirmed it: the Purpose card

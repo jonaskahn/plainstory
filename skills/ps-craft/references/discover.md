@@ -176,7 +176,7 @@ evidence to read critically, not a structure to copy.
   option solves it better. A detailed spec can still be wrong, incomplete or out of date.
 - **Look for what is missing.** The other side of the flow, error and bad-day paths, money,
   data ownership, and the people the source does not mention.
-- **Conflicts.** When sources disagree with each other, with the code or with the user, keep
+- **Conflicts.** When sources disagree with each other or with the user, keep
   both claims in a Q and ask. The newer, longer or more senior source is not automatically
   right.
 - **Then discuss.** Show your independent reading (what you think the real need is, and where
