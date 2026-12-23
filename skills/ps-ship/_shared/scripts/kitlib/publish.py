@@ -420,7 +420,11 @@ def change_text(base: Path, cr: str) -> str:
         (name, parts[name].text.strip()) for name in ("Delta", "Delta criteria") if name in parts
     ]
     titles = {"Delta": "What changes", "Delta criteria": "New criteria"}
-    return "\n\n".join(f"## {titles[name]}\n\n{text}" for name, text in found if text)
+    out = [f"## {titles[name]}\n\n{text}" for name, text in found if text]
+    early = [str(f) for f in (frontmatter.parse(whole).fm or {}).get("landed_at_accept") or []]
+    if early:
+        out.append(f"{', '.join(early)}: not done yet, so its own item carries this change.")
+    return "\n\n".join(out)
 
 
 def _changes_line(row: dict, refs: list[str]) -> str:

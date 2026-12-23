@@ -761,6 +761,7 @@ class SeveralOnTheTrackerTests(Several):
         made = next(c for c in runner.calls if c[0] == "POST" and c[1].endswith("/issues"))
         self.assertIn("Changes #11, #12 (CR-001 of FEAT-001, FEAT-002)", made[2]["body"])
         self.assertIn("Waiting for finance", made[2]["body"], "the team reads what changes")
+        self.assertIn("FEAT-003: not done yet, so its own item carries", made[2]["body"])
         told = [c[1].split("/")[-2] for c in runner.calls if c[1].endswith("/comments")]
         self.assertEqual(sorted(told), ["11", "12"])
 
