@@ -146,10 +146,13 @@ _VAR = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\)[^()]*)*))?\
 
 def printable(text: str) -> str:
     """The SVG as a converter without CSS custom properties can draw it: each `var(--x)` is
-    replaced by its value in the first plain `:root` block (the light theme). The theme blocks
-    then only define unused properties, so the picture comes out in light colours everywhere."""
-    block = _ROOT_BLOCK.search(text)
-    values = {k: v.strip() for k, v in _CUSTOM.findall(block.group(1))} if block else {}
+    replaced by its value in the plain `:root` blocks (the light theme; a drawing style adds a
+    block of its own and the last value wins). The theme blocks then only define unused
+    properties, so the picture comes out in light colours everywhere."""
+    text = _static_style(text)  # without the dark theme, only light values are left
+    values: dict[str, str] = {}
+    for block in _ROOT_BLOCK.finditer(text):
+        values.update({k: v.strip() for k, v in _CUSTOM.findall(block.group(1))})
     if not values:
         return text
     for _ in range(5):  # a value may itself use another property
@@ -157,7 +160,7 @@ def printable(text: str) -> str:
         if new == text:
             break
         text = new
-    return _static_style(text)
+    return text
 
 
 _AT_BLOCK = re.compile(r"@(?:media|supports|keyframes)[^{]*\{")

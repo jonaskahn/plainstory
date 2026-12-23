@@ -9,7 +9,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from kitlib import frontmatter, hashing, miniyaml
+from kitlib import frontmatter, hashing, miniyaml, raster
 from tests.draw_full import SCRIPTS, SHELLS  # noqa: E402
 
 sys.path.insert(0, str(SCRIPTS))
@@ -213,6 +213,22 @@ class Redraw(Case):
         self.assertEqual(code, 4)
         self.assertIn("kept as it was", err)
         self.assertEqual(path.with_suffix(".svg").read_text(), before)
+
+
+class PictureCopies(Case):
+    """The PNG a tracker gets is made from plain colours (kitlib/raster.py)."""
+
+    def test_every_style_keeps_its_colours_in_the_copy(self):
+        for style in draw_look.STYLES:
+            with self.subTest(style=style):
+                svg = self.expected(style)
+                defined = set(re.findall(r"(--[\w-]+)\s*:", svg))
+                missing = {v for v in re.findall(r"var\(\s*(--[\w-]+)", svg) if v not in defined}
+                self.assertEqual(missing, set(), "the drawing itself defines every colour")
+                plain = raster.printable(svg)
+                self.assertNotIn("var(", plain)
+                empty = re.findall(r"(?:fill|stroke|color)\s*:\s*(?=;|\})", plain)
+                self.assertEqual(empty, [], "no colour got lost")
 
 
 class Preview(Case):
