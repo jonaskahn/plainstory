@@ -337,6 +337,25 @@ def _belongs(qualified: str, scope: str, feat: str, number: int) -> bool:
     return parsed is not None and parsed[0] == number
 
 
+def _feature_of(qualified: str, scope: str) -> int | None:
+    """The number of the feature an ID belongs to (the feature or one of its criteria)."""
+    ref = ids.parse_ref(qualified)
+    if ref is None or (ref.scope or scope) != scope:
+        return None
+    if ids.matches_type("feature", ref.id):
+        return ids.feat_number(ref.id)
+    parsed = ids.parse_ac(ref.id)
+    return parsed[0] if parsed is not None else None
+
+
+def across(targets: list[str] | set[str], scope: str) -> bool:
+    """A picture that cites two features or more (a group, a milestone, an idea, the project)
+    shows how they fit together. It is no feature's own picture: it never sets a feature's chip
+    and is never embedded in one."""
+    found = {_feature_of(str(t), scope) for t in targets}
+    return len(found - {None}) > 1
+
+
 def _ids_in(feature_doc: str, scope: str) -> tuple[set[str], set[str]]:
     """Live and withdrawn IDs this feature itself defines."""
     parsed = frontmatter.parse(feature_doc)
@@ -437,7 +456,14 @@ def _covering(
     edges_or_ids: list[tuple[str, str, str]], scope: str, feat: str, number: int
 ) -> tuple[bool, list[str]]:
     """(covers this feature, stale qualified ids). Each tuple is (diagram, target, resolution)."""
-    diagrams = {src for src, dst, _res in edges_or_ids if _belongs(dst, scope, feat, number)}
+    cited: dict[str, list[str]] = {}
+    for src, dst, _res in edges_or_ids:
+        cited.setdefault(src, []).append(dst)
+    diagrams = {
+        src
+        for src, dst, _res in edges_or_ids
+        if _belongs(dst, scope, feat, number) and not across(cited[src], scope)
+    }
     if not diagrams:
         return False, []
     stale = sorted(
@@ -526,7 +552,8 @@ def pictures(
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, ValueError):
             continue
-        if not any(_belongs(t, scope, feat, number) for t in graph._spec_ids(data, scope)):  # noqa: SLF001
+        cited = graph._spec_ids(data, scope)  # noqa: SLF001
+        if across(cited, scope) or not any(_belongs(t, scope, feat, number) for t in cited):
             continue
         rows.append(
             {

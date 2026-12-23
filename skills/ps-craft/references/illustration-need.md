@@ -64,6 +64,8 @@ is authoritative.
 | check illustration | Verdict UNSURE, or a picture cites a withdrawn or missing ID |
 
 A picture wins over a dismissal. A stale citation wins over a current one.
+A picture that cites two features or more (a group, a milestone, the project) is no feature's own:
+it never sets a feature's chip and is never embedded in one.
 
 ## Dismissal
 

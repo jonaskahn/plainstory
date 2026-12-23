@@ -102,6 +102,20 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(stale["chip"], illustration.CHECK)
         self.assertEqual(stale["stale"], ["REF:AC-001-3"])
 
+    def test_a_picture_across_features_is_no_features_own(self):
+        root = self.base / "refund"
+        shutil.copytree(FIXTURES / "refund/after-spec", root)
+        (root / "diagrams/refunds.feature-map.json").write_text(
+            json.dumps({"title": "Refunds", "spec_ids": ["FEAT-001", "FEAT-002"]})
+        )
+        (root / "diagrams/refunds.feature-map.svg").write_text("<svg/>\n")
+        for build in (False, True):
+            if build:
+                graph.build(root, "REF")
+            result = illustration.state(root, "FEAT-001")
+            self.assertNotEqual(result["chip"], illustration.ILLUSTRATED)
+            self.assertEqual(result["pictures"], [])
+
     def test_a_fresh_graph_reports_the_same_chip_as_the_json(self):
         root = self.base / "refund"
         shutil.copytree(FIXTURES / "refund/after-spec", root)
