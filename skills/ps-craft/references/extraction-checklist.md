@@ -37,5 +37,5 @@ out `--default`, because only the owner settles which source governs.
 
 Example conflict: policy says 30 days after delivery; an email says 14 days, full refund in
 the first week and half afterward. Keep both citable; approve neither BR until the PO
-answers. Cards need user acceptance. Keep at most three clarification markers per card;
+answers. Cards need user acceptance. Clarification markers per card: limits in `stop-and-ask.md`;
 split the card if more are needed.

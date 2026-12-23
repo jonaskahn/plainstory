@@ -2,7 +2,7 @@
 
 Examples of good wording for Discover (`references/discover.md`) and the clarity gate, grouped
 by the coverage levels of `references/coverage.md`. They are not a list to ask: write each
-question for this idea, from its open points, and ask one or two at a time.
+question for this idea, from its open points, and ask them as `stop-and-ask.md` limits.
 
 ## Format of every question
 

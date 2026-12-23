@@ -89,8 +89,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    a defect.
 8. A detail you chose yourself is one bullet under `## Check before you accept`, the first thing
    the owner reads: what you chose and what it changes. Real unknowns become Q records (limits and command: `_shared/references/stop-and-ask.md`). A blocking
-   question found before drafting sends the feature back to Discover. A draft may hold up to
-   three `[NEEDS CLARIFICATION: Q-NNN]` markers, only for non-blocking unknowns found while
+   question found before drafting sends the feature back to Discover. A draft may hold
+   `[NEEDS CLARIFICATION: Q-NNN]` markers (limits: `stop-and-ask.md`), only for non-blocking unknowns found while
    writing, each linked to a real Q. Review accepts none (`references/clarity-gate.md`). If
    more uncertainty remains, narrow scope or go back to Discover.
    Never bury questions in invented "None" values. Unanswered questions stay open; no default
