@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 624" width="1640" role="img" aria-labelledby="uses-title uses-desc" id="uses-root">
+<title id="uses-title">Four ways in</title>
+<desc id="uses-desc">Four ways in. Shape a new idea: say start a spec for refunds, and get features a team can build without guessing. Make sense of documents: say import this folder, and get one map of the material with every claim cited. Change what was agreed: say change FEAT-004: refunds up to 30 days, and get one request, approved once. Hand work to the team: say publish FEAT-004 to Jira, and get items written from the approved text.</desc>
+<style>
+#uses-root text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+#uses-root .u-title { font-size: 52px; font-weight: 800; }
+#uses-root .u-tag { font-size: 26px; }
+#uses-root .u-card { font-size: 29px; font-weight: 700; }
+#uses-root .u-label { font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+#uses-root .u-say { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 20px; }
+#uses-root .u-get { font-size: 21px; }
+#uses-root .u-mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 21px; }
+#uses-root .u-track { fill: none; stroke-width: 12; stroke-linecap: round; }
+#uses-root .u-stop { stroke-width: 7; }
+#uses-root .u-bg { fill: #ffffff; }
+#uses-root .u-ink { fill: #1a1f26; }
+#uses-root .u-muted { fill: #4b5561; }
+#uses-root .u-own0 { fill: #1f5fd6; }
+#uses-root .u-line0 { stroke: #1f5fd6; }
+#uses-root .u-zone0 { fill: #e6edfa; }
+#uses-root .u-dot0 { fill: #ffffff; stroke: #1f5fd6; }
+#uses-root .u-own1 { fill: #ef7d00; }
+#uses-root .u-line1 { stroke: #ef7d00; }
+#uses-root .u-zone1 { fill: #fdf1e3; }
+#uses-root .u-dot1 { fill: #ffffff; stroke: #ef7d00; }
+#uses-root .u-own2 { fill: #2e9246; }
+#uses-root .u-line2 { stroke: #2e9246; }
+#uses-root .u-zone2 { fill: #e8f3eb; }
+#uses-root .u-dot2 { fill: #ffffff; stroke: #2e9246; }
+#uses-root .u-own3 { fill: #7a4bb5; }
+#uses-root .u-line3 { stroke: #7a4bb5; }
+#uses-root .u-zone3 { fill: #f0ebf7; }
+#uses-root .u-dot3 { fill: #ffffff; stroke: #7a4bb5; }
+@media (prefers-color-scheme: dark) {
+  #uses-root .u-bg { fill: #12161c; }
+  #uses-root .u-ink { fill: #f1f4f8; }
+  #uses-root .u-muted { fill: #aeb8c4; }
+  #uses-root .u-own0 { fill: #6fa3ff; }
+  #uses-root .u-line0 { stroke: #6fa3ff; }
+  #uses-root .u-zone0 { fill: #1f2a3c; }
+  #uses-root .u-dot0 { fill: #12161c; stroke: #6fa3ff; }
+  #uses-root .u-own1 { fill: #ff9b2e; }
+  #uses-root .u-line1 { stroke: #ff9b2e; }
+  #uses-root .u-zone1 { fill: #33291f; }
+  #uses-root .u-dot1 { fill: #12161c; stroke: #ff9b2e; }
+  #uses-root .u-own2 { fill: #5fcf7c; }
+  #uses-root .u-line2 { stroke: #5fcf7c; }
+  #uses-root .u-zone2 { fill: #1d3029; }
+  #uses-root .u-dot2 { fill: #12161c; stroke: #5fcf7c; }
+  #uses-root .u-own3 { fill: #bd93f5; }
+  #uses-root .u-line3 { stroke: #bd93f5; }
+  #uses-root .u-zone3 { fill: #2a283a; }
+  #uses-root .u-dot3 { fill: #12161c; stroke: #bd93f5; }
+}
+</style>
+<rect class="u-bg" width="1640" height="624"/>
+<text x="48" y="80" class="u-title u-ink">Four ways in</text>
+<text x="48" y="122" class="u-tag u-muted">Say it in plain words. Plainstory takes it from there.</text>
+<rect class="u-zone0" x="48" y="160" width="374" height="392" rx="22"/>
+<rect class="u-zone1" x="438" y="160" width="374" height="392" rx="22"/>
+<rect class="u-zone2" x="828" y="160" width="374" height="392" rx="22"/>
+<rect class="u-zone3" x="1218" y="160" width="374" height="392" rx="22"/>
+<path class="u-track u-line0" d="M88 206H398"/>
+<path class="u-track u-line1" d="M478 206H788"/>
+<path class="u-track u-line2" d="M868 206H1178"/>
+<path class="u-track u-line3" d="M1258 206H1568"/>
+<circle class="u-stop u-dot0" cx="88" cy="206" r="15"/>
+<text x="78" y="272" class="u-card u-ink">Shape a new idea</text>
+<text x="78" y="364" class="u-label u-own0">SAY</text>
+<text x="78" y="396" class="u-say u-ink">“start a spec for refunds”</text>
+<text x="78" y="462" class="u-label u-own0">YOU GET</text>
+<text x="78" y="492" class="u-get u-muted">Features a team can</text>
+<text x="78" y="520" class="u-get u-muted">build without guessing</text>
+<circle class="u-stop u-dot1" cx="478" cy="206" r="15"/>
+<text x="468" y="272" class="u-card u-ink">Make sense of</text>
+<text x="468" y="308" class="u-card u-ink">documents</text>
+<text x="468" y="364" class="u-label u-own1">SAY</text>
+<text x="468" y="396" class="u-say u-ink">“import this folder”</text>
+<text x="468" y="462" class="u-label u-own1">YOU GET</text>
+<text x="468" y="492" class="u-get u-muted">One map of the material,</text>
+<text x="468" y="520" class="u-get u-muted">every claim cited</text>
+<circle class="u-stop u-dot2" cx="868" cy="206" r="15"/>
+<text x="858" y="272" class="u-card u-ink">Change what</text>
+<text x="858" y="308" class="u-card u-ink">was agreed</text>
+<text x="858" y="364" class="u-label u-own2">SAY</text>
+<text x="858" y="396" class="u-say u-ink">“change FEAT-004:</text>
+<text x="858" y="424" class="u-say u-ink">refunds up to 30 days”</text>
+<text x="858" y="462" class="u-label u-own2">YOU GET</text>
+<text x="858" y="492" class="u-get u-muted">One request,</text>
+<text x="858" y="520" class="u-get u-muted">approved once</text>
+<circle class="u-stop u-dot3" cx="1258" cy="206" r="15"/>
+<text x="1248" y="272" class="u-card u-ink">Hand work to</text>
+<text x="1248" y="308" class="u-card u-ink">the team</text>
+<text x="1248" y="364" class="u-label u-own3">SAY</text>
+<text x="1248" y="396" class="u-say u-ink">“publish FEAT-004 to Jira”</text>
+<text x="1248" y="462" class="u-label u-own3">YOU GET</text>
+<text x="1248" y="492" class="u-get u-muted">Items written from</text>
+<text x="1248" y="520" class="u-get u-muted">the approved text</text>
+<text x="48" y="600" class="u-mono u-muted">$ npx skills add jonaskahn/plainstory -g</text>
+</svg>
