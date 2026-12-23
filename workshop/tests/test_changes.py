@@ -14,11 +14,15 @@ from kitlib import (
     data_export,
     featdoc,
     frontmatter,
+    hashing,
     increment,
+    landing,
     lifecycle,
+    miniyaml,
     paths,
     progress,
     recordops,
+    review,
 )
 from tests import test_increment
 
@@ -84,6 +88,27 @@ class Nested(test_increment.Base):
     def accept(self, cr):
         plan = recordops.accept_change(self.ctx(), "FEAT-001", cr)
         recordops.execute(self.ctx(), plan, "accept-change", cr)
+        return plan.summary
+
+    def split(self, cr):
+        """The author splits the drafted task in two, one per delta criterion."""
+        first = changes.next_task_number(self.base, "FEAT-001")
+        path = changes.draft_tasks(self.base, "FEAT-001", cr)
+        text = path.read_text()
+        head = text[: text.index("### TASK-")]
+        blocks = [
+            f"### TASK-001-{first + n} — Meet {cr}-AC-{n + 1}\nTraces to: {cr}-AC-{n + 1}\n"
+            f"Do: as {cr}-AC-{n + 1}\n"
+            for n in (0, 1)
+        ]
+        path.write_text(head + "\n".join(blocks))
+        return path
+
+    def deliver(self, cr):
+        for tid in sorted(changes.task_blocks(self.base, "FEAT-001", cr)):
+            changes.set_task_status(self.base, "FEAT-001", cr, tid, "in-progress")
+            result = changes.set_task_status(self.base, "FEAT-001", cr, tid, "done")
+        return result
 
     def setUp(self):
         super().setUp()
@@ -103,7 +128,7 @@ class Nested(test_increment.Base):
     def run_to_build(self, cr):
         self.write(cr)
         self.accept(cr)
-        changes.draft_tasks(self.base, "FEAT-001", cr)
+        self.split(cr)
         changes.confirm_tasks(self.base, "FEAT-001", cr)
 
 
@@ -316,7 +341,7 @@ class CollisionTests(Nested):
         self.assertEqual(changes.next_task_number(self.base, "FEAT-001"), 3)
         self.write(cr)
         self.accept(cr)
-        changes.draft_tasks(self.base, "FEAT-001", cr)
+        self.split(cr)
         held = changes.feature_task_ids(self.base, "FEAT-001")
         self.assertEqual(held["TASK-001-1"], "FEAT-001")
         self.assertEqual(held["TASK-001-3"], cr)
@@ -360,14 +385,24 @@ class CollisionTests(Nested):
 
 
 class ImmutabilityTests(Nested):
-    def test_the_built_feature_is_byte_identical_after_the_whole_flow(self):
+    def test_a_done_feature_takes_its_new_text_only_when_the_change_is_delivered(self):
         cr = self.open()
         self.run_to_build(cr)
-        for tid in sorted(changes.task_blocks(self.base, "FEAT-001", cr)):
-            changes.set_task_status(self.base, "FEAT-001", cr, tid, "in-progress")
-            changes.set_task_status(self.base, "FEAT-001", cr, tid, "done")
-        self.assertEqual(self.snapshot(), self.feature_files)
-        self.assertEqual(progress.status_of(self.draft), "done")
+        self.assertEqual(self.snapshot(), self.feature_files, "accepted, confirmed: untouched")
+        self.deliver(cr)
+        acs = changes.feature_criteria(self.base, "FEAT-001")
+        self.assertEqual(list(acs), ["AC-001-1", "AC-001-2", "AC-001-3"])
+        self.assertIn("1,230,000 VND is stored", acs["AC-001-1"].text)
+        self.assertEqual(acs["AC-001-3"].title, "The amount is shown")
+        text = self.draft.read_text()
+        self.assertNotIn("CR-001-AC", text)
+        fm = frontmatter.parse(text).fm
+        self.assertFalse(review.stale(text, fm["signoffs"]), "still accepted, sign-off or not")
+        self.assertEqual(fm["tasks_hash"], hashing.draft_hash(text))
+        progress.sync(self.root, "REF", "FEAT-001")
+        self.assertEqual(progress.status_of(self.draft), "done", "the CR proved the new criterion")
+        lint = LintTests.run_lint(self)
+        self.assertFalse([f for f in lint if f["rule"] in ("L-042", "L-045", "L-085", "L-086")])
         self.assertTrue(increment.is_done(self.base, "FEAT-001"))
 
     def test_the_scripts_that_edit_a_built_feature_still_refuse(self):
@@ -418,12 +453,360 @@ class GroupRoundTests(Nested):
         self.assertEqual(sorted(featdoc.tasks_ids(self.base)), ["FEAT-001"])
 
 
+class Several(Nested):
+    """One change request changes several features: FEAT-001 is done, FEAT-002 is accepted and not
+    done, FEAT-003 is a draft."""
+
+    def setUp(self):
+        super().setUp()
+        self.sign_off("optional")
+        self.twin("FEAT-002", "ready-to-publish")
+        self.twin("FEAT-003", "draft")
+
+    def sign_off(self, mode):
+        manifest = self.base / "project.yaml"
+        loaded = miniyaml.loads(manifest.read_text())
+        loaded["governance"]["signoff"] = mode
+        manifest.write_text(miniyaml.dumps(loaded))
+
+    def twin(self, feat, status):
+        """A feature like FEAT-001 under another ID, before any of its tasks started."""
+        number = feat.split("-")[1]
+        fm, body = frontmatter.split(self.draft.read_text())
+        body = body.replace("-001-", f"-{number}-").replace("BR-001", f"BR-{number}")
+        body = re.sub(r"\n(Status|Status by): .*", "", body)
+        fm = {**fm, "id": feat, "status": status, "signoffs": []}
+        digest = hashing.draft_hash(frontmatter.render(fm, body))
+        if status != "draft":
+            seen = f"sha256:{hashing.short(digest)} | https://example.test/{number}"
+            fm["signoffs"] = [f"712020:aa11 | comment | {seen} | 2026-01-01"]
+        fm["tasks_hash"] = digest
+        path = self.base / f"features/general/{feat}.md"
+        path.write_text(frontmatter.render(fm, body))
+        return path
+
+    def body(self, feat):
+        return landing.feature_body(self.base, feat)
+
+    def fm(self, feat):
+        return frontmatter.parse(paths.feature_doc(self.base, feat).read_text()).fm
+
+    def rename(self, *feats):
+        plan, kind = recordops.change_of(
+            self.ctx(),
+            list(feats),
+            "Call it Waiting for finance",
+            "Customers read the old words as a fault.",
+            {"decided_by": "self"},
+            words=("Pending approval", "Waiting for finance"),
+        )
+        self.assertEqual(kind, "nested")
+        recordops.execute(self.ctx(), plan, "change-nested", ", ".join(plan.made))
+        return plan.made[0]
+
+    def confirm(self, cr):
+        changes.confirm_tasks(self.base, "FEAT-001", cr)
+
+    def publish(self, feat, key):
+        from kitlib import rtm
+
+        rtm.registry_upsert(
+            self.base / ".metadata/id-registry.md",
+            f"REF:{feat}",
+            {
+                "Tracker key": key,
+                "State": "published",
+                "Last published draft hash": hashing.draft_hash(
+                    paths.feature_doc(self.base, feat).read_text()
+                ),
+            },
+            "ps-ship",
+        )
+
+
+class SeveralFeaturesTests(Several):
+    def test_words_find_their_features_and_make_one_complete_request(self):
+        cr = self.rename()
+        path = paths.cr_file(self.base, cr)
+        fm = frontmatter.parse(path.read_text()).fm
+        self.assertEqual(fm["feat"], "FEAT-001")
+        self.assertEqual(fm["affects"], ["REF:FEAT-001", "REF:FEAT-002", "REF:FEAT-003"])
+        self.assertIn('| FEAT-002 | AC-002-1 | reword | "Pending approval" |', path.read_text())
+        found = changes.check(self.base, "FEAT-001", cr)
+        self.assertEqual(found["findings"], [])
+        self.assertEqual((found["size"]["form"], found["size"]["features"]), ("small", 3))
+        self.assertEqual(found["keep"], ["AC-001-2", "AC-002-2", "AC-003-2"])
+        self.assertLess(len(path.read_text().split()), 160, "a small change is a short request")
+        for feat in ("FEAT-001", "FEAT-002", "FEAT-003"):
+            self.assertEqual(self.fm(feat)["changes"], [cr], "linked both ways")
+            self.assertEqual([s["id"] for s in changes.states(self.base, feat)], [cr])
+            self.assertEqual(changes.locate(self.base, cr, feat)[0], "FEAT-001")
+
+    def test_one_accept_reaches_every_feature_each_in_its_time(self):
+        cr = self.rename()
+        self.accept(cr)
+        for feat in ("FEAT-002", "FEAT-003"):
+            self.assertIn("Waiting for finance", self.body(feat), "not done: new text now")
+            self.assertNotIn("Pending approval", self.body(feat))
+        self.assertIn("Pending approval", self.body("FEAT-001"), "done: once it is delivered")
+        waiting = paths.feature_doc(self.base, "FEAT-002").read_text()
+        self.assertEqual(lifecycle.approval_state(self.base, "FEAT-002", waiting), "fresh")
+        self.assertFalse(self.fm("FEAT-003")["signoffs"], "a draft stays a draft")
+        path = changes.draft_tasks(self.base, "FEAT-001", cr)
+        tasks = featdoc.tasks_body(path.read_text())
+        self.assertEqual(tasks.count("### TASK-"), 1, "one task for one change")
+        self.assertIn("Traces to: CR-001\n", tasks)
+        self.assertEqual(LintTests.run_lint(self, "L-086"), [], "half carried, still sound")
+        self.confirm(cr)
+        self.assertEqual(self.deliver(cr)["status"], "applied")
+        self.assertNotIn("Pending approval", self.body("FEAT-001"))
+        self.assertEqual(self.fm("FEAT-001")["status"], "done")
+
+    def test_a_published_feature_that_is_not_done_waits_for_its_next_publish(self):
+        path = self.twin("FEAT-002", "published")
+        self.publish("FEAT-002", "SHOP-2")
+        said = " ".join(self.accept(self.rename("FEAT-001", "FEAT-002")))
+        self.assertIn("publish FEAT-002 again", said)
+        self.assertEqual(frontmatter.parse(path.read_text()).fm["status"], "ready-to-publish")
+        rows = data_export.export_features(self.root, "REF")["rows"]
+        flags = {r["id"]: r["trackerUpdate"] for r in rows}
+        self.assertTrue(flags["REF:FEAT-002"])
+
+    def test_a_delivered_change_leaves_the_done_item_as_it_was(self):
+        self.publish("FEAT-001", "SHOP-1")
+        cr = self.rename("FEAT-001")
+        self.accept(cr)
+        changes.draft_tasks(self.base, "FEAT-001", cr)
+        self.confirm(cr)
+        self.deliver(cr)
+        rows = data_export.export_features(self.root, "REF")["rows"]
+        flags = {r["id"]: r["trackerUpdate"] for r in rows}
+        self.assertFalse(flags["REF:FEAT-001"], "its change went out as an item of its own")
+
+    def test_a_change_of_features_that_are_not_done_is_applied_on_accept(self):
+        cr = self.rename("FEAT-002", "FEAT-003")
+        plan = recordops.accept_change(self.ctx(), "FEAT-002", cr)
+        recordops.execute(self.ctx(), plan, "accept-change", cr)
+        state = changes.state_of(self.base, "FEAT-002", cr)
+        self.assertEqual((state["status"], state["stage"]), ("applied", "done"))
+        self.assertIn("Waiting for finance", self.body("FEAT-003"))
+        self.assertEqual(changes.sync(self.base, "FEAT-002", cr)["status"], "applied")
+
+    def test_drafts_alone_need_no_request(self):
+        with self.assertRaisesRegex(recordops.RecordError, "edit its feature directly"):
+            self.rename("FEAT-003")
+
+    def test_where_a_formal_sign_off_is_required_a_new_text_asks_for_it_again(self):
+        from kitlib import identity
+
+        cr = self.rename("FEAT-001", "FEAT-002")
+        self.sign_off("required")
+        asked, identity.require_confirmed = identity.require_confirmed, lambda *a, **k: None
+        self.addCleanup(setattr, identity, "require_confirmed", asked)
+        said = " ".join(self.accept(cr))
+        self.assertIn("sign it off again", said)
+        self.assertEqual(
+            lifecycle.approval_state(
+                self.base, "FEAT-002", paths.feature_doc(self.base, "FEAT-002").read_text()
+            ),
+            "stale",
+        )
+        changes.draft_tasks(self.base, "FEAT-001", cr)
+        self.confirm(cr)
+        self.deliver(cr)
+        text = self.draft.read_text()
+        self.assertEqual(lifecycle.approval_state(self.base, "FEAT-001", text), "fresh")
+
+    def test_the_home_is_the_feature_that_is_done(self):
+        cr = self.rename("FEAT-003", "FEAT-001")
+        self.assertEqual(paths.find_cr(self.base, cr)[0], "FEAT-001")
+        notes = changes.check(self.base, "FEAT-001", cr)["notes"]
+        self.assertIn("FEAT-002 also says", " ".join(notes))
+
+    def test_a_request_adds_changes_and_withdraws_across_features(self):
+        cr = self.rename("FEAT-001", "FEAT-002")
+        path = paths.cr_file(self.base, cr)
+        fm = frontmatter.parse(path.read_text()).fm
+        body = (
+            "# Audit rules\n\n## Why\n\nAudit asked.\n\n## Delta\n\n"
+            "| Feature | Target | Action | Was | Now | Source |\n|---|---|---|---|---|---|\n"
+            '| FEAT-001 | BR-001 | reword | "50%" | "60%" | |\n'
+            "| FEAT-001 | AC-001-2 | remove | | | audit 3 |\n"
+            "| FEAT-001 | new | add | | | audit 4 |\n"
+            "| FEAT-002 | AC-002-1 | change | | | audit 5 |\n\n## Delta criteria\n\n"
+            f"### {cr}-AC-1 — Logged\nChanges: new\nGiven a refund\nWhen it is stored\n"
+            f"Then a log line is kept\n\n### {cr}-AC-2 — Stored once\nChanges: AC-002-1\n"
+            "Given a refund\nWhen it is sent twice\nThen one is stored\n"
+        )
+        path.write_text(frontmatter.render(fm, body))
+        found = changes.check(self.base, "FEAT-001", cr)
+        self.assertEqual(found["findings"], [])
+        self.assertEqual(found["size"]["form"], "medium")
+        said = " ".join(self.accept(cr))
+        self.assertIn("update its tasks", said)
+        self.assertIn("then one is stored", self.body("FEAT-002").lower())
+        self.assertEqual(changes.check(self.base, "FEAT-001", cr)["findings"], [])
+        meets = changes.to_build(self.base, "FEAT-001", cr)
+        self.assertEqual(set(meets), {"BR-001", "AC-001-2", f"{cr}-AC-1"})
+        changes.draft_tasks(self.base, "FEAT-001", cr)
+        self.confirm(cr)
+        self.deliver(cr)
+        text = self.body("FEAT-001")
+        self.assertIn("days 8-14 yield 60%", text)
+        self.assertIn(f"~~AC-001-2~~ withdrawn, {cr}", text)
+        self.assertIn("### AC-001-3 — Logged", text)
+        self.assertEqual(set(changes.to_build(self.base, "FEAT-001", cr)), set(meets))
+
+    def test_a_request_of_the_earlier_shape_still_lands(self):
+        """One feature, no Feature column, a Must not change list and one task per criterion."""
+        cr = self.open()
+        self.write(
+            cr,
+            DELTA.replace(
+                "| new | add |", "| AC-001-2 | remove | dropped, ticket 7 |\n| new | add |"
+            ).partition("## Must not change")[0],
+        )
+        self.accept(cr)
+        self.split(cr)
+        self.confirm(cr)
+        self.assertEqual(self.deliver(cr)["status"], "applied")
+        self.assertIn("~~AC-001-2~~", self.body("FEAT-001"))
+
+    def test_what_cannot_be_applied_is_refused_before_the_accept(self):
+        cr = self.rename("FEAT-001", "FEAT-002")
+        path = paths.cr_file(self.base, cr)
+        good = path.read_text()
+
+        def findings(old, new):
+            path.write_text(good.replace(old, new))
+            return " ".join(changes.check(self.base, "FEAT-001", cr)["findings"])
+
+        self.assertIn("does not say", findings('"Pending approval"', '"Never written"'))
+        self.assertIn("Was and under Now", findings('"Waiting for finance"', ""))
+        self.assertIn("BR-009: does not say", findings("AC-002-1 |", "BR-009 |"))
+        self.assertIn("FEAT-009 is not in affects", findings("AC-002-1 |", "AC-009-1 |"))
+        self.assertIn(
+            "names nothing of FEAT-002", findings("| FEAT-002 | AC-002-1", "| - | AC-001-1")
+        )
+
+    def test_another_open_request_stands_unless_it_touches_the_same_text(self):
+        first = self.rename("FEAT-001", "FEAT-002")
+        same = self.open("Same criterion")
+        self.accept(first)
+        changes.draft_tasks(self.base, "FEAT-001", first)
+        self.confirm(first)
+        self.deliver(first)
+        said = " ".join(changes.check(self.base, "FEAT-001", same)["findings"])
+        self.assertIn("feature changed since CR-002", said)
+        changes.rebase(self.base, "FEAT-001", same)
+        said = " ".join(changes.check(self.base, "FEAT-001", same)["findings"])
+        self.assertNotIn("feature changed", said)
+
+    def test_the_console_shows_one_request_with_every_feature(self):
+        cr = self.rename()
+        data = data_export.export_features(self.root, "REF")
+        self.assertEqual([c["id"] for c in data["changes"]], [f"REF:{cr}"], "one row")
+        self.assertEqual(
+            data["changes"][0]["features"], ["REF:FEAT-001", "REF:FEAT-002", "REF:FEAT-003"]
+        )
+        self.assertEqual(
+            [c["id"] for c in console_act.options(self.root, "REF:FEAT-002")["changes"]], [cr]
+        )
+
+
+class SeveralOnTheTrackerTests(Several):
+    """The same request through the tracker: links, the status sync, and what can go wrong."""
+
+    def setUp(self):
+        super().setUp()
+        from kitlib import workspace
+
+        self.twin("FEAT-002", "done")
+        workspace.set_tracker(self.root, "REF", "github", {"repo": "acme/shop"})
+        self.publish("FEAT-001", "acme/shop#11")
+        self.publish("FEAT-002", "acme/shop#12")
+        self.publish("FEAT-003", "acme/shop#13")
+        self.cr = self.rename()
+        self.accept(self.cr)
+        changes.draft_tasks(self.base, "FEAT-001", self.cr)
+        self.confirm(self.cr)
+
+    def sync(self, *pairs):
+        status_sync = _load("skills/ps-ship/scripts/status_sync.py", "status_sync_cr")
+        manifest = miniyaml.loads((self.base / "project.yaml").read_text())
+        remote = {f"acme/shop#{n}": word for n, word in pairs}
+        for n in (11, 12):
+            remote.setdefault(f"acme/shop#{n}", "closed")
+        remote.setdefault("acme/shop#13", "open")
+        plan = status_sync.plan(self.base, "REF", manifest, [], remote)
+        self.assertEqual((plan["blocked"], plan.get("ask")), ([], None))
+        return status_sync.write(self.root, "REF", self.base, plan)
+
+    def send(self):
+        from kitlib import publish, tracker, workspace
+        from tests import test_tracker
+
+        plan = publish.confirmed_change(self.base, "REF", self.cr)
+        runner = test_tracker.FakeRunner("gh")
+        ctx = publish.context(self.root, "FEAT-001")
+        found = tracker.of(workspace.load(self.base / "project.yaml"))
+        keys = test_tracker.tracker_apply.apply(ctx, plan, found, runner)
+        publish.record_levels(self.base, plan, keys, plan["draft_hash"])
+        return plan, runner, int(next(iter(keys.values())).split("#")[1])
+
+    def test_the_new_item_links_every_done_item_and_only_those(self):
+        plan, runner, _ = self.send()
+        row = plan["rows"][0]
+        self.assertEqual(row["changes"], ["acme/shop#11", "acme/shop#12"])
+        made = next(c for c in runner.calls if c[0] == "POST" and c[1].endswith("/issues"))
+        self.assertIn("Changes #11, #12 (CR-001 of FEAT-001, FEAT-002)", made[2]["body"])
+        self.assertIn("Waiting for finance", made[2]["body"], "the team reads what changes")
+        told = [c[1].split("/")[-2] for c in runner.calls if c[1].endswith("/comments")]
+        self.assertEqual(sorted(told), ["11", "12"])
+
+    def test_the_status_sync_delivers_the_text(self):
+        _, _, number = self.send()
+        self.assertIn("Pending approval", self.body("FEAT-001"))
+        said = " ".join(self.sync((number, "closed")))
+        self.assertIn("CR-001: approved → applied; FEAT-001, FEAT-002 now read as it says", said)
+        for feat in ("FEAT-001", "FEAT-002"):
+            self.assertIn("Waiting for finance", self.body(feat))
+            self.assertEqual(self.fm(feat)["status"], "done")
+        self.assertEqual(self.sync((number, "closed")), [], "a second sync changes nothing")
+
+    def test_a_reopened_task_opens_the_request_again_and_the_text_stays(self):
+        _, _, number = self.send()
+        self.sync((number, "closed"))
+        self.assertIn("CR-001: applied → approved", " ".join(self.sync((number, "open"))))
+        self.assertIn("Waiting for finance", self.body("FEAT-001"))
+        self.assertEqual(changes.check(self.base, "FEAT-001", self.cr)["findings"], [])
+        self.assertIn("CR-001: approved → applied", " ".join(self.sync((number, "closed"))))
+
+    def test_a_feature_edited_by_hand_holds_the_text_back(self):
+        _, _, number = self.send()
+        original = self.draft.read_text()
+        self.draft.write_text(original.replace("5 days ago", "6 days ago"))
+        said = " ".join(self.sync((number, "closed")))
+        self.assertIn("CR-001: delivered, but its text is not in the features yet", said)
+        self.assertIn("Pending approval", self.body("FEAT-002"), "all of it or nothing")
+        state = changes.state_of(self.base, "FEAT-001", self.cr)
+        self.assertIn("feature changed", " ".join(state["blockers"]))
+        self.draft.write_text(original)
+        self.assertIn("applied", " ".join(self.sync((number, "closed"))))
+
+    def test_an_edit_after_the_accept_does_not_reach_a_feature_that_has_the_text(self):
+        path = paths.cr_file(self.base, self.cr)
+        path.write_text(path.read_text().replace("Waiting for finance", "With finance"))
+        notes = " ".join(changes.check(self.base, "FEAT-001", self.cr)["notes"])
+        self.assertIn("FEAT-003 already took the text accepted before", notes)
+
+
 class LintTests(Nested):
-    def run_lint(self):
+    def run_lint(self, rule=""):
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             _lint().main(["--root", str(self.root), "--gate", "review", "--format", "json"])
-        return json.loads(out.getvalue())["findings"]
+        return [f for f in json.loads(out.getvalue())["findings"] if rule in f["rule"]]
 
     def l086(self):
         return [f for f in self.run_lint() if f["rule"] == "L-086"]
@@ -438,7 +821,7 @@ class LintTests(Nested):
         self.accept(cr)
         self.assertEqual(self.l086(), [])
 
-    def test_the_must_not_change_list_is_required(self):
+    def test_the_must_not_change_list_is_checked_when_it_is_written(self):
         cr = self.open()
         self.write(cr)
         findings = changes.check(self.base, "FEAT-001", cr)
@@ -446,6 +829,10 @@ class LintTests(Nested):
         self.assertEqual(findings["keep"], ["AC-001-2"])
         path = paths.cr_file(self.base, cr)
         original = path.read_text()
+        path.write_text(original.partition("## Must not change")[0])
+        found = changes.check(self.base, "FEAT-001", cr)
+        self.assertTrue(found["pass"], "unwritten, it is every criterion the Delta leaves alone")
+        self.assertEqual(found["keep"], ["AC-001-2"])
         path.write_text(
             original.replace("- AC-001-2 — the 14-day window still applies.", "- nothing")
         )
@@ -476,12 +863,6 @@ class LintTests(Nested):
         self.assertIn("AC-001-1", messages)
         self.assertIn("accept it again", messages)
 
-    def test_the_preserved_list_survives_a_wording_answer(self):
-        cr = self.open()
-        text = paths.cr_file(self.base, cr).read_text()
-        self.assertIn("## Must not change", text)
-        self.assertIn("AC-001-2", text, "the criteria the Delta leaves alone are guarded")
-
 
 class ExportTests(Nested):
     def test_the_feature_export_carries_its_change_requests(self):
@@ -500,6 +881,8 @@ class ExportTests(Nested):
         self.assertEqual(item["acceptState"], "fresh")
         self.assertEqual(item["tasksState"], "confirmed")
         self.assertEqual(item["criteria"], ["CR-001-AC-1", "CR-001-AC-2"])
+        self.assertEqual(item["changes"], ["REF:CR-001-AC-1", "REF:CR-001-AC-2"])
+        self.assertEqual(item["features"], ["REF:FEAT-001"])
         self.assertEqual(item["mustNotChange"], ["AC-001-2"])
         self.assertEqual(item["tasks"], ["REF:TASK-001-3", "REF:TASK-001-4"])
         self.assertEqual((item["taskCount"], item["doneTasks"]), (2, 0))
@@ -585,7 +968,7 @@ class PublishLinkTests(Nested):
         plan = publish.confirmed_change(self.base, "REF", cr)
         self.assertEqual(plan["scope_id"], "REF:CR-001")
         self.assertTrue(all(r["action"] == "create" and not r["parent"] for r in plan["rows"]))
-        self.assertTrue(all(r["changes"] == "acme/shop#42" for r in plan["rows"]))
+        self.assertTrue(all(r["changes"] == ["acme/shop#42"] for r in plan["rows"]))
         self.assertIn("changes the done item", publish.render_levels(plan))
         self.assertTrue(publish.confirmed(f"PUBLISH REF:CR-001 {plan['short_hash']}", plan))
         runner = test_tracker.FakeRunner("gh")
@@ -596,6 +979,7 @@ class PublishLinkTests(Nested):
         self.assertEqual(len(made), len(plan["rows"]))
         self.assertTrue(all("Changes #42 (CR-001 of FEAT-001)" in c[2]["body"] for c in made))
         self.assertTrue(all("cr:CR-001" in c[2]["labels"] for c in made))
+        self.assertTrue(all("1,230,000 VND is stored" in c[2]["body"] for c in made), "readable")
         comments = [c for c in runner.calls if c[1].endswith("/issues/42/comments")]
         self.assertEqual(len(comments), len(plan["rows"]))
         self.assertFalse([c for c in runner.calls if c[0] == "PATCH" and c[1].endswith("/42")])

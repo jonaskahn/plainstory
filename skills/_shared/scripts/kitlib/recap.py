@@ -136,6 +136,12 @@ def _brief_body(kind: str | None, parsed) -> str:
     return featdoc.split_body(parsed.body)[0] if kind == "feature" else parsed.body
 
 
+def brief_hash(path: Path, text: str) -> str:
+    """What a brief of this file is written for, as `brief_for` keeps it."""
+    parsed = frontmatter.parse(text)
+    return _short(_brief_body(kind_of(path, parsed.fm), parsed))
+
+
 def _counted(path: Path, kind: str | None, parsed) -> dict[str, Any] | None:
     if kind == "feature":
         above, tasks = featdoc.split_body(parsed.body)
@@ -363,6 +369,14 @@ def feature(base: Path, feat: str) -> dict[str, Any]:
             for tid, block in markdown.task_blocks(body).items()
         ]
         out["progress"] = feature_doc.get("progress", "")
+    from kitlib import changes  # changes reads the chain; imported here to keep it acyclic
+
+    requests = [
+        {k: item[k] for k in ("id", "title", "status", "stage", "features", "next", "path")}
+        for item in changes.states(base, feat)
+    ]
+    if requests:
+        out["changes"] = requests
     return out
 
 

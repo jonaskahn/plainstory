@@ -67,8 +67,10 @@ def _feature_line(feat: str, row: dict, indent: str) -> str:
 
 
 def _change_line(item: dict, indent: str) -> str:
+    others = item["features"][1:]
+    also = f" (also {', '.join(others)})" if others else ""
     return (
-        f"{indent}{item['id']} ({item['stage']}): {item['title']} · accept "
+        f"{indent}{item['id']} ({item['stage']}): {item['title']}{also} · accept "
         f"{item['accept']['state']} · tasks {item['tasks']['state']} "
         f"({item['done_tasks']}/{item['tasks']['tasks']} done) · next: {item['next']}"
     )
@@ -94,7 +96,7 @@ def _with_changes(report: dict, base) -> dict:
 
 
 READ_ONLY = ("status", "changes", "check")
-NESTED = ("changes", "check", "draft")
+NESTED = ("changes", "check", "draft", "rebase")
 
 
 def _nested(args, base) -> int:
@@ -131,6 +133,10 @@ def _nested(args, base) -> int:
         result = changes.check(base, feat, args.cr)
         print(json.dumps(result, indent=1))
         return 0 if result["pass"] else 1
+    if args.action == "rebase":
+        hashes = changes.rebase(base, feat, args.cr)
+        print(json.dumps({"cr": args.cr, "bound_to": sorted(hashes)}))
+        return 0
     if args.action == "draft":
         path = changes.draft_tasks(base, feat, args.cr)
         print(
@@ -171,10 +177,13 @@ def main(argv=None):
     ck = sub.add_parser("check")
     ck.add_argument("feat")
     ck.add_argument("--cr", help="check this nested change request instead of the tasks")
+    rb = sub.add_parser("rebase", help="bind an open change request to its features as they stand")
+    rb.add_argument("feat")
+    rb.add_argument("--cr", required=True)
     dr = sub.add_parser("draft")
     dr.add_argument("feat")
     dr.add_argument("--cr", required=True)
-    for p in (st, cf, gt, ap, ch, ck, dr):
+    for p in (st, cf, gt, ap, ch, ck, rb, dr):
         p.add_argument("--cwd", default=".")
         p.add_argument("--scope")
     args = parser.parse_args(argv)

@@ -189,7 +189,15 @@ def _parser():
         "change",
         "change an accepted feature: in place until done on the tracker, else a nested CR",
     )
-    chg.add_argument("--of", required=True, help="the feature: FEAT-NNN")
+    chg.add_argument(
+        "--of",
+        action="append",
+        default=[],
+        metavar="FEAT-NNN",
+        help="a feature it changes; repeat it for several, which share one change request",
+    )
+    chg.add_argument("--was", help="a change of words: the words now; without --of, every feature")
+    chg.add_argument("--now", help="with --was: the new words")
     chg.add_argument("--title", required=True, help="the change in one line")
     chg.add_argument("--why", default="", help="why the feature needs this change")
     _decider(chg)
@@ -288,7 +296,10 @@ def _build(ctx, args):
         )
         return plan, "dec-new", f"{ctx.scope}:{identity}"
     if args.noun == "change":
-        plan, kind = recordops.change_of(ctx, args.of, args.title, args.why, _who(ctx, args))
+        words = (args.was or "", args.now or "") if args.was or args.now else None
+        plan, kind = recordops.change_of(
+            ctx, args.of, args.title, args.why, _who(ctx, args), words=words
+        )
         return plan, f"change-{kind}", ", ".join(plan.made)
     if args.noun == "accept-change":
         plan = recordops.accept_change(ctx, args.of, args.cr, args.by)

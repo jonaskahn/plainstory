@@ -401,12 +401,30 @@ def content(base: Path, row: dict) -> tuple[str, str]:
     text = raster.for_tracker(text, home, base).strip()
     waits = ""
     if row.get("changes"):
-        # The link to the done item it changes, readable on every tracker.
-        waits += f"\n\nChanges {row['changes_ref']} ({row['cr']} of {feat_of(row)})"
+        # What to do in full (a change task has no parent item to read it on) and the link to
+        # each done item it changes, readable on every tracker.
+        text = f"{text}\n\n{raster.for_tracker(change_text(base, row['cr']), home, base).strip()}"
+        waits += f"\n\n{_changes_line(row, row['changes_ref'])}"
     if row.get("blocked_by"):
         # Plain text too, so every tier shows it: GitLab Free has no blocking link.
         waits += "\n\nBlocked by: " + ", ".join(row["blocked_by"]) + " (must be done first)"
     return title[:250], f"{text}{waits}\n\n{tracker_lib.marker(row['id'])}\n"
+
+
+def change_text(base: Path, cr: str) -> str:
+    """The Delta and its criteria, as a change request states them, for the item that carries
+    the change to the team."""
+    whole = paths.cr_file(base, cr).read_text(encoding="utf-8")
+    parts = markdown.sections(frontmatter.parse(featdoc.without_tasks(whole)).body)
+    found = [
+        (name, parts[name].text.strip()) for name in ("Delta", "Delta criteria") if name in parts
+    ]
+    titles = {"Delta": "What changes", "Delta criteria": "New criteria"}
+    return "\n\n".join(f"## {titles[name]}\n\n{text}" for name, text in found if text)
+
+
+def _changes_line(row: dict, refs: list[str]) -> str:
+    return f"Changes {', '.join(refs)} ({row['cr']} of {', '.join(row['changes_of'])})"
 
 
 def feat_of(row: dict) -> str:
@@ -637,6 +655,21 @@ def record_levels(base: Path, plan: dict, keys: dict[str, str], draft_hash: str)
     return written
 
 
+def changed_items(base: Path, scope: str, feat: str, cr: str) -> dict[str, str]:
+    """Done feature → its tracker key, for each done feature a change request changes and that was
+    published. A feature that was not done takes the new text itself, so nothing links to it."""
+    from kitlib import changes
+
+    fm = frontmatter.parse(paths.cr_file(base, cr).read_text(encoding="utf-8")).fm or {}
+    early = {changes.bare(f) for f in fm.get("landed_at_accept") or []}
+    keys = {
+        name: _registry_cell(base, f"{scope}:{name}", "Tracker key")
+        for name in changes.affected(fm, feat)
+        if name not in early
+    }
+    return {name: key for name, key in keys.items() if key}
+
+
 def change_preconditions(base: Path, feat: str, cr: str) -> list[str]:
     """What must hold before a change request's tasks go to the tracker."""
     from kitlib import changes
@@ -648,15 +681,15 @@ def change_preconditions(base: Path, feat: str, cr: str) -> list[str]:
     if changes.tasks_state(base, feat, cr)["state"] != "confirmed":
         errors.append(f"the tasks of {cr} are not confirmed (chain.py confirm {feat} --tasks --cr)")
     scope = str(miniyaml.loads((base / "project.yaml").read_text(encoding="utf-8"))["scope"])
-    if not _registry_cell(base, f"{scope}:{feat}", "Tracker key"):
+    if not changed_items(base, scope, feat, cr):
         errors.append(f"{feat} was never published: publish the feature itself, not a change")
     return errors
 
 
 def change_plan(base: Path, scope: str, cr: str, manifest: dict) -> dict:
-    """A change request's tasks as NEW tracker items, each linked to the feature's done item:
-    Jira "relates to"; GitHub and GitLab a "Changes #N" line in the body and a comment on the
-    original. The done item itself is never edited."""
+    """A change request's tasks as NEW tracker items, each linked to the done item of every
+    feature it changes: Jira "relates to"; GitHub and GitLab a "Changes #N" line in the body and
+    a comment on each original. A done item itself is never edited."""
     from kitlib import changes
     from kitlib import tracker as tracker_lib
 
@@ -669,7 +702,7 @@ def change_plan(base: Path, scope: str, cr: str, manifest: dict) -> dict:
     errors = change_preconditions(base, feat, cr)
     if errors:
         raise PublishError("; ".join(errors))
-    original = _registry_cell(base, f"{scope}:{feat}", tracker_lib.KEY_COLUMN)
+    originals = changed_items(base, scope, feat, cr)
     overrides = (manifest.get("publish") or {}).get("issue_types") or {}
     kind = tracker_lib.item_type(found, "change", overrides)
     rows = []
@@ -685,8 +718,9 @@ def change_plan(base: Path, scope: str, cr: str, manifest: dict) -> dict:
                 "action": "update" if known else "create",
                 "key": known,
                 "parent": None,
-                "changes": original,
-                "changes_ref": short_ref(found, original),
+                "changes": list(originals.values()),
+                "changes_of": list(originals),
+                "changes_ref": [short_ref(found, key) for key in originals.values()],
             }
         )
     attach_rows(base, rows)
@@ -709,7 +743,7 @@ def change_plan(base: Path, scope: str, cr: str, manifest: dict) -> dict:
         "group": paths.group_of(base, feat),
         "tracker": found.kind,
         "place": found.place,
-        "changes": original,
+        "changes": list(originals.values()),
         "rows": rows,
     }
 
@@ -739,7 +773,8 @@ def jira_change_ops(base: Path, plan: dict, manifest: dict) -> list[jira_port.Op
         _, path, _ = progress.task_file(base, row["id"].split(":")[-1])
         block = featdoc.task_blocks(path.read_text(encoding="utf-8"))[row["id"].split(":")[-1]]
         text = "\n".join(f"{n}: {v}" for n, v in block.fields.items())
-        text += f"\n\nChanges {row['changes']} ({row['cr']} of {feat_of(row)})"
+        text += f"\n\n{raster.for_tracker(change_text(base, row['cr']), path.parent, base).strip()}"
+        text += f"\n\n{_changes_line(row, row['changes'])}"
         for png in row.get("attachments", []):
             text += f"\n\nDiagram: see attached {Path(png).name}"
         fields = {
@@ -750,19 +785,20 @@ def jira_change_ops(base: Path, plan: dict, manifest: dict) -> list[jira_port.Op
             "labels": sorted({*tracker_lib.labels(found, row["id"], "task"), f"cr:{row['cr']}"}),
         }
         ops.append(jira_port.Operation("create", {"fields": fields}, idempotency_note=row["id"]))
-        ops.append(
+        ops += [
             jira_port.Operation(
                 "link",
                 {
                     "payload": {
                         "type": {"name": "Relates"},
                         "inwardIssue": {"key": "$created"},
-                        "outwardIssue": {"key": row["changes"]},
+                        "outwardIssue": {"key": done},
                     }
                 },
                 idempotency_note="runs only after the create result supplies its key",
             )
-        )
+            for done in row["changes"]
+        ]
         for png in row.get("attachments", []):
             ops.append(
                 jira_port.Operation(
@@ -872,7 +908,8 @@ def render_levels(plan: dict) -> str:
                 if plan.get("tracker", "jira") == "jira"
                 else "Changes line + comment on"
             )
-            lines.append(f"    changes the done item: {how} {row['changes']}")
+            word = "item" if len(row["changes"]) == 1 else "items"
+            lines.append(f"    changes the done {word}: {how} {', '.join(row['changes'])}")
         if row.get("milestone"):
             lines.append(f"    milestone: {row['milestone']} (the tracker's own)")
         if row.get("blocked_by"):

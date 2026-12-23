@@ -45,6 +45,7 @@ if str(_shared) not in sys.path:
 from kitlib import (  # noqa: E402
     changes,
     featdoc,
+    frontmatter,
     fsio,
     increment,
     live,
@@ -211,6 +212,7 @@ def write(root: Path, scope: str, base: Path, result: dict) -> list[str]:
     """Write each changed task status as the tracker gave it; every feature and change request
     rolls up from its tasks. Saves what was read for the in-place or change-request decision."""
     written = []
+    requests = _open_requests(base, result)
     for row in result["rows"]:
         if not row["item"].startswith("TASK-") or not row["changed"]:
             continue
@@ -221,14 +223,41 @@ def write(root: Path, scope: str, base: Path, result: dict) -> list[str]:
         written.append(f"{row['item']}: {row['before']} → {row['after']}")
     for feat in sorted({r["item"] for r in result["rows"] if r["item"].startswith("FEAT-")}):
         progress.sync(root, scope, feat)
-        for cr in paths.crs_of(base, feat):
-            changes.sync(base, feat, cr)
+    written += _sync_changes(root, scope, base, requests)
     pulled = tracker.read_pulled(base)
     items = dict(pulled.get("items") or {})
     for item, entry in result["pulled"].items():
         items[f"{scope}:{item}"] = entry
     tracker.write_pulled(base, {"synced": date.today().isoformat(), "items": items})
     return written
+
+
+def _open_requests(base: Path, result: dict) -> dict[tuple[str, str], dict]:
+    """(home, CR) → front matter of each change request that touches a synced feature."""
+    synced = {r["item"] for r in result["rows"] if r["item"].startswith("FEAT-")}
+    pairs = {pair for feat in synced for pair in changes.touching(base, feat)}
+    return {
+        (home, cr): frontmatter.parse(paths.cr_file(base, cr).read_text(encoding="utf-8")).fm or {}
+        for home, cr in sorted(pairs)
+    }
+
+
+def _sync_changes(root: Path, scope: str, base: Path, before: dict) -> list[str]:
+    """Roll up each change request; one that is delivered writes its new text into the done
+    features it changes, which stay done. Returns what changed, in a line each."""
+    said = []
+    for (home, cr), old in before.items():
+        held = changes.sync(base, home, cr).get("held")
+        now = frontmatter.parse(paths.cr_file(base, cr).read_text(encoding="utf-8")).fm or {}
+        took = [f for f in now.get("landed") or [] if f not in (old.get("landed") or [])]
+        if held:
+            said.append(f"{cr}: delivered, but its text is not in the features yet: {held}")
+        elif now.get("status") != old.get("status"):
+            text = f"; {', '.join(took)} now read as it says" if took else ""
+            said.append(f"{cr}: {old.get('status')} → {now.get('status')}{text}")
+        for feat in took:
+            progress.sync(root, scope, feat)
+    return said
 
 
 def read_remote(manifest: dict, base: Path, feats: list[str], runner=None) -> dict[str, str]:

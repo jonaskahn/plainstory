@@ -14,7 +14,7 @@ SAFE_URL = re.compile(r"^https://[^\s]+$")
 # The owner's plain-words acceptance, bound to the draft hash:
 # `self | accept | sha256:<12> | <date>`.
 ACCEPT_LINE = re.compile(
-    r"^self \| accept \| sha256:([0-9a-f]{12}) \| \d{4}-\d{2}-\d{2}(?: #\d+)?$"
+    r"^(?:self|CR-\d{3}) \| accept \| sha256:([0-9a-f]{12}) \| \d{4}-\d{2}-\d{2}(?: #\d+)?$"
 )
 TERMINAL = {"withdrawn", "superseded", "published", "ready-for-dev"}
 
@@ -230,8 +230,17 @@ def line_counts(line: object, digest: str, mode: str) -> bool:
     text = str(line)
     if digest in text and "https://" in text:
         return True
-    match = ACCEPT_LINE.match(text)
-    return mode == "optional" and bool(match) and match.group(1) == digest
+    return accept_counts(text, digest, mode)
+
+
+def accept_counts(line: object, digest: str, mode: str) -> bool:
+    """True when an accept line binds this content. The owner's own accept counts while sign-off
+    is optional. The accept that came with a delivered change request (`CR-NNN | accept | …`,
+    kitlib/changes.py) counts either way: that request passed the project's own rule."""
+    match = ACCEPT_LINE.match(str(line))
+    if not match or match.group(1) != digest:
+        return False
+    return mode == "optional" or str(line).startswith("CR-")
 
 
 def approval_label(text: str, signoffs: list, mode: str) -> str:
@@ -241,9 +250,10 @@ def approval_label(text: str, signoffs: list, mode: str) -> str:
     digest = hashing.short(hashing.draft_hash(text))
     if any(digest in str(s) and "https://" in str(s) for s in signoffs):
         return "signed-off"
-    accepted = any((m := ACCEPT_LINE.match(str(s))) and m.group(1) == digest for s in signoffs)
-    if accepted:
-        return "accepted" if mode == "optional" else "needs-signoff"
+    if any(accept_counts(s, digest, mode) for s in signoffs):
+        return "accepted"
+    if any(accept_counts(s, digest, "optional") for s in signoffs):
+        return "needs-signoff"
     return "stale"
 
 

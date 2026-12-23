@@ -82,9 +82,15 @@ def task_blocks(base: Path, feat: str) -> dict:
     return featdoc.task_blocks(path.read_text(encoding="utf-8"))
 
 
-def criterion_evidence(feature_body: str, blocks: dict, states: dict | None = None) -> list[str]:
+def criterion_evidence(
+    feature_body: str,
+    blocks: dict,
+    states: dict | None = None,
+    proven: frozenset | set = frozenset(),
+) -> list[str]:
     """What still keeps the feature from done: criteria without a done task that covers them.
-    `states` overrides task statuses (a dry run of a status sync)."""
+    `states` overrides task statuses (a dry run of a status sync); `proven` are the criteria a
+    delivered change request added (changes.proven_elsewhere)."""
     states = states or {}
     section = markdown.sections(feature_body).get("Acceptance criteria")
     covering: dict[str, list[str]] = {ac: [] for ac in markdown.ac_blocks(section)}
@@ -94,7 +100,7 @@ def criterion_evidence(feature_body: str, blocks: dict, states: dict | None = No
                 covering[ref.id].append(tid)
     missing = []
     for ac in sorted(covering):
-        if not covering[ac]:
+        if not covering[ac] and ac not in proven:
             missing.append(f"{ac}: no task covers it")
         for tid in covering[ac]:
             state = states.get(tid) or markdown.task_progress(blocks[tid])
@@ -127,7 +133,9 @@ def sync(root: Path, scope: str, feat: str) -> dict:
         return out
     parsed = frontmatter.parse(feature_doc.read_text(encoding="utf-8"))
     before = str((parsed.fm or {}).get("status", "draft"))
-    missing = criterion_evidence(parsed.body, blocks)
+    from kitlib import changes
+
+    missing = criterion_evidence(parsed.body, blocks, None, changes.proven_elsewhere(base, feat))
     after = feature_condition(before, states, missing)
     if after != before:
         set_status(feature_doc, after)
@@ -145,7 +153,10 @@ def rolled_up(base: Path, feat: str, states: dict[str, str]) -> str:
     blocks = task_blocks(base, feat)
     now = {tid: states.get(tid) or markdown.task_progress(b) for tid, b in blocks.items()}
     before = str((parsed.fm or {}).get("status", "draft"))
-    return feature_condition(before, now, criterion_evidence(parsed.body, blocks, states))
+    from kitlib import changes
+
+    proven = changes.proven_elsewhere(base, feat)
+    return feature_condition(before, now, criterion_evidence(parsed.body, blocks, states, proven))
 
 
 def task_file(base: Path, tid: str) -> tuple[str, Path, str | None]:

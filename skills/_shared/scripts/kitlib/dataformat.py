@@ -170,13 +170,15 @@ KINDS: dict[str, Kind] = {
                     "featureState": "str?",
                     "tasksState": "str?",
                 },
-                # Nested change requests (kitlib/changes.py), one row each, tied to their
-                # feature by `feature`. A CR has its own accept and tasks, so `stage`
-                # (accept, tasks, build, done, withdrawn) says where it stands and `next`
-                # what to do. The feature's own state does not move for a CR.
+                # Nested change requests (kitlib/changes.py), one row each. `feature` is the one it
+                # is kept under, `features` every one it changes, `changes` the items its tasks
+                # must meet and `criteria` the ones it writes itself. A CR has its own accept and
+                # tasks, so `stage` (accept, tasks, build, done, withdrawn) says where it stands
+                # and `next` what to do. A done feature's own state does not move for a CR.
                 "changes": {
                     "id": "str",
                     "feature": "str",
+                    "features": "[str]",
                     "scope": "str",
                     "title": "str",
                     "status": "str?",
@@ -190,6 +192,7 @@ KINDS: dict[str, Kind] = {
                     "taskCount": "int",
                     "doneTasks": "int",
                     "criteria": "[str]",
+                    "changes": "[str]",
                     "mustNotChange": "[str]",
                     "tasks": "[str]",
                     "blockers": "[str]",

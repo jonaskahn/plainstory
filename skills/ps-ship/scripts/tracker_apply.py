@@ -8,10 +8,10 @@
     tracker_apply.py apply  --feat FEAT-001 --cr CR-001 --confirm "PUBLISH REF:CR-001 ..."
 
 `--cr CR-NNN` (in place of `--level`) publishes a change request of a feature that is done on
-the tracker: its tasks become new items, never children of the done one, each linked to it
-(Jira "relates to"; GitHub and GitLab a "Changes #N" line in the body and one comment on the
-original). The done item itself is not edited. Jira: `ops`, then `record`; or `apply --jira`
-through the Jira REST client (PLAINSTORY_JIRA_SITE, _EMAIL, _TOKEN).
+the tracker, or of several: its tasks become new items, never children of a done one, each linked
+to every done item it changes (Jira "relates to"; GitHub and GitLab a "Changes #N" line in the
+body and one comment on each original). A done item itself is not edited. Jira: `ops`, then
+`record`; or `apply --jira` through the Jira REST client (PLAINSTORY_JIRA_SITE, _EMAIL, _TOKEN).
 
 Diagrams: a row whose text embeds diagrams lists their PNG twins (`attachments`, made by
 `publish.py plan`). A session MCP tool cannot upload a file, so `ops` names them per item as a
@@ -105,14 +105,15 @@ def operations(ctx, levels) -> list[dict]:
         if row.get("milestone"):
             ops[-1]["milestone"] = row["milestone"]
         if row.get("changes"):
-            # A change request's task: linked to the done item it changes, never its child.
+            # A change request's task: linked to the done items it changes, never their child.
             ops[-1]["cr"] = row["cr"]
             ops[-1]["changes"] = row["changes"]
-            ops[-1]["link"] = (
-                {"type": "Relates", "to": row["changes"]}
+            ops[-1]["links"] = [
+                {"type": "Relates", "to": done}
                 if levels.get("tracker") == "jira"
-                else {"comment_on": row["changes"], "comment": comment(row, None)}
-            )
+                else {"comment_on": done, "comment": comment(row, None)}
+                for done in row["changes"]
+            ]
     return ops
 
 
@@ -127,7 +128,7 @@ def upload_note(kind: str) -> str:
 
 
 def comment(row: dict, key: str | None) -> str:
-    """The one comment on the done item that a change request's new task changes."""
+    """The one comment on each done item that a change request's new task changes."""
     return (
         f"Changed by {row['cr']}: {key or 'a new item'} ({row['id'].split(':')[-1]}) carries "
         "this change. This item stays as it was delivered."
@@ -177,10 +178,12 @@ def apply(ctx, levels, found, runner=None) -> dict[str, str]:
             added = remote.block(keys[op["id"]], op["blocked_by"])
             writelog.result(log, run, serial, "ok", ",".join(added) or "none new")
         if op.get("changes") and op["action"] == "create":
-            serial += 2000  # a separate, logged write: the comment on the done item
-            writelog.intent(log, run, serial, "ps-ship", "comment", op["changes"], op["cr"])
-            remote.comment(op["changes"], comment(op, keys[op["id"]]))
-            writelog.result(log, run, serial, "ok", keys[op["id"]])
+            for step, done in enumerate(op["changes"]):
+                # A separate, logged write each: the comment on a done item.
+                number = serial + 2000 + 1000 * step
+                writelog.intent(log, run, number, "ps-ship", "comment", done, op["cr"])
+                remote.comment(done, comment(op, keys[op["id"]]))
+                writelog.result(log, run, number, "ok", keys[op["id"]])
     return keys
 
 

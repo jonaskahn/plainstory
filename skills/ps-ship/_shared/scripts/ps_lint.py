@@ -992,9 +992,9 @@ def lint_document(doc, ctx):
                 if isinstance(a, dict) and a.get("role")
             } or {"PO"}
             short = hashing.short(digest)
-            accepted = workspace.governance_of(ctx.manifest)["signoff"] == "optional" and any(
-                (m := review.ACCEPT_LINE.match(str(e))) and m.group(1) == short
-                for e in sequence(fm.get("signoffs"))
+            mode = workspace.governance_of(ctx.manifest)["signoff"]
+            accepted = any(
+                review.accept_counts(e, short, mode) for e in sequence(fm.get("signoffs"))
             )
             if not accepted and not required <= valid_roles:
                 emit(

@@ -27,6 +27,7 @@ from kitlib import (
     history,
     identity,
     ids,
+    increment,
     labels,
     lifecycle,
     markdown,
@@ -188,9 +189,12 @@ def _pulled(base: Path) -> dict[str, dict]:
 
 
 def _tracker_update(base: Path, key: str, path: Path | None) -> bool:
-    """Published, and the feature text changed since: its tracker item needs an update."""
+    """Published, and the feature text changed since: its tracker item needs an update. The item
+    of a done feature stays as it was delivered: a change to it went out as items of its own."""
     published = lifecycle.publication(base, key)
     if not published["published"] or path is None or not path.is_file():
+        return False
+    if increment.is_done(base, path.stem):
         return False
     return hashing.draft_hash(path.read_text(encoding="utf-8")) != published["hash"]
 
@@ -280,6 +284,7 @@ def _changes(root: Path, scope: str) -> list[dict]:
                 {
                     "id": f"{scope}:{item['id']}",
                     "feature": f"{scope}:{feat}",
+                    "features": [f"{scope}:{f}" for f in item["features"]],
                     "scope": scope,
                     "title": dataformat.clean_text(item["title"]),
                     "status": norm(item["status"]),
@@ -291,6 +296,7 @@ def _changes(root: Path, scope: str) -> list[dict]:
                     "taskCount": item["tasks"]["tasks"],
                     "doneTasks": item["done_tasks"],
                     "criteria": sorted(item["criteria"]),
+                    "changes": [f"{scope}:{c}" for c in item["changes"]],
                     "mustNotChange": sorted(item["must_not_change"]),
                     "tasks": sorted(
                         f"{scope}:{t}" for t in changes.task_blocks(base, feat, item["id"])
@@ -492,7 +498,7 @@ def _change_task_rows(
                     "status": "active",
                     "progress": markdown.task_progress(block),
                     "traces": sorted(
-                        f"{scope}:{r}" for r in changes.CR_AC.findall(block.field_line("Traces to"))
+                        f"{scope}:{r}" for r in changes.refs(block.field_line("Traces to"), cr)
                     ),
                     "path": _rel(path, base),
                     "line": block.line,
