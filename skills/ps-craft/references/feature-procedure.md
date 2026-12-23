@@ -82,9 +82,11 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    - **illustrated**: leave the picture. When the line `not embedded:` appears, run
      `embed_diagram.py` for it. A line `image not found:` means fix the path.
    - **no illustration**: keep the paragraph.
-   - **Approved feature** (accepted, published or ready-for-dev): draw the picture, never edit the
-     feature. `embed_diagram.py` refuses (exit 3); report "picture drawn at <path>; embedding changes
-     the hash, so it goes through a change request".
+   - **Accepted feature** (accepted, published or ready-for-dev): draw the picture, never edit the
+     feature here. `embed_diagram.py` refuses (exit 3); report "picture drawn at <path>; showing it
+     in the feature is a change". On the person's yes, `record.py change --of FEAT-NNN`, then
+     `embed_diagram.py … --change CR-NNN` (`references/change-fix.md`, In place). Done on the
+     tracker: the picture stays beside the feature.
    The picture restates the criteria and rules and adds none: a fact only the drawing shows is
    a defect.
 8. A detail you chose yourself is one bullet under `## Check before you accept`, the first thing

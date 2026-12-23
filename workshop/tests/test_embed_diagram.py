@@ -1,4 +1,4 @@
-"""A drawn picture is shown in its feature, once, and an approved feature is never edited."""
+"""A drawn picture is shown in its feature, once; an accepted one only under its in-place change."""
 
 import importlib.util
 import json
@@ -88,6 +88,35 @@ class EmbedTests(unittest.TestCase):
         self.assertEqual(self.feature_doc.read_text(), APPROVED)
         result = illustration.state(self.base, "FEAT-009")
         self.assertEqual([p["embedded"] for p in result["pictures"]], [False])
+
+    def write_change(self, subtype="in-place", feat="FEAT-009"):
+        (self.base / "changes").mkdir(exist_ok=True)
+        fm = {"id": "CR-001", "type": "cr", "subtype": subtype, "base": f"REF:{feat}"}
+        fm["affects"] = [f"REF:{feat}"]
+        (self.base / "changes/CR-001--show-the-flow.md").write_text(
+            frontmatter.render(fm, "# Show the flow\n")
+        )
+
+    def test_an_accepted_feature_takes_the_picture_under_its_in_place_change(self):
+        self.feature_doc.write_text(APPROVED)
+        self.write_change()
+        embed.run(self.base, "FEAT-009", PICTURE, ALT, change="CR-001")
+        text = self.feature_doc.read_text()
+        self.assertIn(f"![{ALT}](../../diagrams/FEAT-009.flow.svg)", text)
+        self.assertNotEqual(
+            frontmatter.parse(text).fm.get("draft_hash"),
+            frontmatter.parse(APPROVED).fm.get("draft_hash"),
+        )
+
+    def test_a_change_that_does_not_name_the_feature_or_is_nested_is_refused(self):
+        self.feature_doc.write_text(APPROVED)
+        for subtype, feat in (("in-place", "FEAT-001"), ("nested", "FEAT-009")):
+            self.write_change(subtype, feat)
+            with self.assertRaises(embed.Refused):
+                embed.run(self.base, "FEAT-009", PICTURE, ALT, change="CR-001")
+        with self.assertRaises(embed.Refused):
+            embed.run(self.base, "FEAT-009", PICTURE, ALT, change="CR-404")
+        self.assertEqual(self.feature_doc.read_text(), APPROVED)
 
     def test_inputs_that_do_not_qualify_are_refused(self):
         cases = {

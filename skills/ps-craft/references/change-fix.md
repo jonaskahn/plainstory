@@ -28,7 +28,9 @@ and the proposed wording. Fill those first. `cr.py check --cr CR-NNN` keeps the 
 the base hash current. Then, top down, in one run:
 
 1. `record.py backup features/<group>/FEAT-NNN.md`, then edit the feature by the
-   Delta. Its approval goes stale (the hash moved).
+   Delta. Its approval goes stale (the hash moved). A picture to show in the feature is part of
+   the change: `scripts/embed_diagram.py FEAT-NNN diagrams/FEAT-NNN.<type>.svg --change CR-NNN
+   --scope-root <project> --alt "…"`.
 2. Update the tasks the change reaches. Confirm again: `chain.py confirm FEAT-NNN --tasks --by …`.
    Unchanged tasks keep their status. A task done on the tracker (`route` lists it in
    `done_tasks`) stays as written: new work is a new task.

@@ -5,8 +5,12 @@ The picture is `diagrams/FEAT-NNN.<type>.svg`, drawn from the JSON beside it, an
 cite this feature or one of its criteria. The image line is written relative to the feature file,
 so a Markdown viewer, an editor and the console all draw it. The draft hash is restamped.
 
+An accepted feature is embedded only under its open in-place change request (`--change CR-NNN`,
+from `record.py change --of FEAT-NNN`): the hash moves, so the owner accepts it again, as for any
+in-place edit. A feature done on the tracker is never embedded; its picture stays beside it.
+
 Exit codes: 0 written, 1 invalid input, 2 usage or file error, 3 refused because the feature is
-approved (embedding changes its hash; raise a change request instead).
+accepted and no open in-place change request names it (raise one with `record.py change`).
 """
 
 from __future__ import annotations
@@ -33,7 +37,16 @@ if str(_here) not in sys.path:
 
 from check_offline import check_text  # noqa: E402
 
-from kitlib import frontmatter, fsio, hashing, ids, illustration, live, paths  # noqa: E402
+from kitlib import (  # noqa: E402
+    frontmatter,
+    fsio,
+    hashing,
+    ids,
+    illustration,
+    increment,
+    live,
+    paths,
+)
 from kitlib.borders import find_one_sided  # noqa: E402
 
 EDITABLE = {"draft", "in-review"}
@@ -42,7 +55,21 @@ _BULLET = re.compile(r"^\s*[-*]\s")
 
 
 class Refused(ValueError):
-    """The feature is approved, so the picture is drawn but not embedded."""
+    """The feature is accepted, so the picture is drawn but not embedded."""
+
+
+def _change(base: Path, feature: str, change: str) -> None:
+    """Refuse unless `change` is an in-place change request that names this feature while the
+    feature still changes in place."""
+    found = paths.record_file(base, change) if change.startswith("CR-") else None
+    fm = frontmatter.parse(found.read_text(encoding="utf-8")).fm if found else None
+    if not fm or fm.get("type") != "cr" or fm.get("subtype") != "in-place":
+        raise Refused(f"{change} is not an in-place change request in changes/")
+    named = {str(a).split(":")[-1] for a in [fm.get("base"), *(fm.get("affects") or [])] if a}
+    if feature not in named:
+        raise Refused(f"{change} does not change {feature}")
+    if increment.route(base, feature) != "in-place":
+        raise Refused(f"{feature} no longer changes in place; its picture stays beside it")
 
 
 def _svg(base: Path, name: str) -> Path:
@@ -112,7 +139,14 @@ def embed(text: str, name: str, alt: str, link: str | None = None) -> str:
     return "\n".join([*lines[: start + 1], *body, *lines[end:]])
 
 
-def run(base: Path, feature: str, name: str, alt: str, scope: str | None = None) -> str:
+def run(
+    base: Path,
+    feature: str,
+    name: str,
+    alt: str,
+    scope: str | None = None,
+    change: str | None = None,
+) -> str:
     if not ids.matches_type("feature", feature):
         raise ValueError(f"{feature} is not a feature ID such as FEAT-002")
     feature_doc = paths.feature_doc(base, feature)
@@ -123,13 +157,16 @@ def run(base: Path, feature: str, name: str, alt: str, scope: str | None = None)
     if parsed.error or not parsed.fm:
         raise ValueError(parsed.error or "feature requires front matter")
     status = str(parsed.fm.get("status") or "")
-    if status not in EDITABLE:
-        raise Refused(
-            f"{feature} is {status}: embedding changes its draft hash, so raise a change request "
-            "and amend it through ps-craft; the picture stays drawn"
-        )
-    path = _svg(base, name)
     chosen = scope or str(parsed.fm.get("scope") or "")
+    if status not in EDITABLE and not change:
+        raise Refused(
+            f"{feature} is {status}: embedding changes its draft hash, so open an in-place "
+            f"change (record.py change --of {feature}) and embed with --change CR-NNN; the "
+            "picture stays drawn"
+        )
+    if status not in EDITABLE:
+        _change(base, feature, change)
+    path = _svg(base, name)
     number = ids.feat_number(feature)
     found, _ = illustration.pictures(text, base, chosen, feature, number)
     if name not in {row["svg"] for row in found}:
@@ -155,9 +192,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--alt", required=True, help="one sentence, with the criteria it shows")
     parser.add_argument("--scope-root", required=True, type=Path, help="resolved project folder")
     parser.add_argument("--scope", help="project scope when the feature front matter has none")
+    parser.add_argument(
+        "--change", help="an accepted feature: its open in-place change request, CR-NNN"
+    )
     args = parser.parse_args(argv)
     try:
-        target = run(args.scope_root, args.feature, args.picture, args.alt, args.scope)
+        target = run(args.scope_root, args.feature, args.picture, args.alt, args.scope, args.change)
     except Refused as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 3

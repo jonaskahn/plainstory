@@ -106,8 +106,9 @@ Return the existing paths, the compared source IDs and the reason the picture is
 Return paths and link text. The ps-craft run writes them with `scripts/embed_diagram.py`. The
 illustration check itself never edits the draft, rules, IDs or approval; a dismissal edits
 front matter only. After a new or updated picture, ps-craft reruns graph and lint before
-review. The embed is a body edit: the script restamps the hash. Never edit an approved feature: draw the picture and send the
-embed through a change request.
+review. The embed is a body edit: the script restamps the hash. An accepted feature takes a picture
+only under its in-place change request (`embed_diagram.py --change CR-NNN`, then the owner accepts
+again); a feature done on the tracker keeps its picture beside it, never embedded.
 
 ## Embedding
 
