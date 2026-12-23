@@ -5,17 +5,16 @@
 <h1 align="center">Plainstory</h1>
 
 <p align="center">
-  Habilidades de análisis de negocio para tu agente de programación.<br />
-  De notas en bruto a funcionalidades que tu equipo puede construir, acordadas antes contigo y guardadas en Markdown simple.
+  Convierte notas dispersas en funcionalidades que tu equipo puede construir, acordadas contigo primero.<br />
+  Skills de análisis de negocio para tu agente de código, guardadas en Markdown sencillo.
 </p>
 
 <p align="center">
-  <a href="#por-qué">Por qué</a> ·
-  <a href="#cuándo-usarlo">Cuándo</a> ·
-  <a href="#dónde-funciona">Dónde</a> ·
-  <a href="#cómo-usarlo">Cómo</a> ·
-  <a href="#las-cuatro-habilidades">Habilidades</a> ·
-  <a href="docs/install.md">Documentación</a>
+  <a href="#casos-de-uso">Casos de uso</a> ·
+  <a href="#empezar">Empezar</a> ·
+  <a href="#las-cuatro-skills">Skills</a> ·
+  <a href="#la-carpeta-del-proyecto">Carpeta del proyecto</a> ·
+  <a href="docs/install.md">Docs</a>
 </p>
 
 <p align="center">
@@ -33,47 +32,52 @@
 </p>
 
 <p align="center">
-  <img src="docs/diagrams/traditional-vs-plainstory.svg" alt="La forma habitual: una idea, reuniones y chat, un ticket, quien construye adivina, la revisión encuentra el hueco, se rehace, y otra vez. Con Plainstory: notas, Discover, el propósito acordado, funcionalidades con criterios, tú aceptas, tareas, el gestor de incidencias o Markdown." width="100%" />
+  <img src="docs/diagrams/plainstory-banner.svg" alt="Cuándo: una idea debe convertirse en funcionalidades, un cambio debe escribirse y trazarse, o un equipo trabaja con Jira, GitHub o GitLab. Por qué: cada decisión vive en un archivo, nada se construye sobre una pregunta abierta y tú apruebas el texto exacto que se entrega. Cómo: comparte tus notas, Discover, acuerda el propósito, escribe y revisa, aprueba el texto, entrega las tareas." width="100%" />
 </p>
 
-## Demo
+Tú hablas; Plainstory escucha, hace las preguntas correctas y lo pone todo por escrito. Tú sigues decidiendo: nada cuenta hasta que apruebas el texto exacto.
 
-https://github.com/user-attachments/assets/88707ef3-d205-4041-a97b-2bf1fd80fccc
+## Casos de uso
 
-La demo está grabada con [Specwright](https://github.com/jonaskahn/specwright), el kit más amplio
-del que sale Plainstory. Plainstory conserva su parte de análisis de negocio y deja fuera los roles
-de desarrollo y de pruebas.
+<p align="center">
+  <img src="docs/diagrams/plainstory-use-cases.svg" alt="Cuatro formas de empezar. Dar forma a una idea: di empieza una especificación para reembolsos. Entender documentos: di importa esta carpeta. Cambiar lo acordado: di cambia FEAT-004: reembolsos hasta 30 días. Pasar el trabajo al equipo: di publica FEAT-004 en Jira." width="100%" />
+</p>
 
-## Por qué
+### Dar forma a una idea nueva
 
-- **Lo acordado se pierde.** Vive en reuniones y chats, y el ticket solo guarda un resumen.
-  Plainstory escribe cada respuesta, decisión y pregunta abierta en un archivo.
-- **Quien construye adivina los huecos.** Aquí una funcionalidad tiene criterios de aceptación,
-  reglas con ejemplos y ninguna pregunta de negocio abierta antes de que nadie la construya.
-- **Nadie sabe qué se aceptó.** Tú aceptas el texto exacto. Una edición posterior aparece como un
-  cambio, y cada tarea se puede rastrear hasta un criterio.
+Tienes una idea a medio hacer y una fecha límite. Di `empieza una especificación para el flujo de reembolsos`. Plainstory pregunta por el propósito, las personas y lo que aún no se sabe, unas pocas preguntas cada vez, cada una con una respuesta sugerida. Acuerdas el propósito y el reparto en hitos; escribe cada funcionalidad con criterios de aceptación y la hace revisar antes de que llegue a ti.
 
-## Cuándo usarlo
+**Obtienes** funcionalidades que un equipo puede construir sin adivinar, y tareas que se remontan a cada criterio.
 
-- Tienes una idea, notas, documentos, tickets o maquetas, y necesitas funcionalidades que un equipo pueda construir.
-- Un producto necesita un cambio y quieres que quede escrito, revisado y trazado, no perdido en un hilo.
-- Tu equipo trabaja con Jira, GitHub o GitLab y quiere los elementos redactados para esa herramienta.
-- Quieres un dibujo de un flujo, de un grupo de funcionalidades o de un plan, hecho a partir de lo acordado.
+### Entender un montón de documentos
 
-No sirve para un arreglo de una línea ni para escribir código: Plainstory se detiene en las tareas confirmadas.
+Especificaciones, tickets, correos y maquetas están repartidos por carpetas. Di `importa esta carpeta`. Plainstory los lee por lotes, busca secretos y construye un mapa de lo que dicen, en qué coinciden y en qué se contradicen. Una contradicción se convierte en una pregunta para ti, nunca en una elección silenciosa.
 
-## Dónde funciona
+**Obtienes** una visión del material, y cada afirmación de una funcionalidad citada con su fuente.
 
-- **En tu agente de programación** (Claude Code, Codex, Cursor y los demás que encuentre el
-  instalador), como cuatro habilidades con las que hablas con palabras sencillas.
-- **En una carpeta de proyecto** de Markdown simple, junto a tus documentos y nunca dentro de un
-  repositorio de código. Con Git, cada paso queda en un commit.
-- **En tu máquina.** La consola se abre en `http://127.0.0.1:4173` y no se envía nada a ninguna
-  parte salvo que publiques en un gestor de incidencias.
+### Cambiar lo acordado
 
-## Cómo usarlo
+El plazo de reembolso pasa de 14 a 30 días. Di `cambia FEAT-004: reembolsos hasta 30 días`. Plainstory comprueba en qué punto está la funcionalidad. Si aún no está terminada, se edita en el sitio; si ya lo está, propone una solicitud de cambio y la abre cuando dices que sí. Un cambio llega a cada funcionalidad que toca, y lo apruebas una sola vez.
 
-### Instalación
+**Obtienes** un registro claro de qué cambió, por qué y cuándo lo aprobaste.
+
+### Pasar el trabajo a tu equipo
+
+Tu equipo trabaja con Jira, GitHub o GitLab. Di `publica FEAT-004 en Jira`. Plainstory muestra primero una prueba en seco y no escribe nada sin tu nuevo sí. Después, `sincroniza el estado desde Jira` trae los estados de vuelta.
+
+**Obtienes** elementos en tu gestor de incidencias, escritos a partir del texto aprobado y enlazados a sus funcionalidades.
+
+### Verlo como imagen
+
+Un flujo se acuerda mejor cuando se ve. Di `dibuja FEAT-004` o `haz un diagrama del grupo de reembolsos`. Plainstory lo dibuja a partir del texto acordado, en el estilo que elijas, y pregunta si guardarlo y dónde.
+
+**Obtienes** un SVG limpio para la funcionalidad, y una copia PNG para el gestor de incidencias al publicar.
+
+### Revisar y aprobar en el navegador
+
+Di `abre la consola`. Una página local muestra cada funcionalidad, su trazabilidad y las decisiones pendientes. Allí puedes responder preguntas, aceptar funcionalidades y confirmar tareas; nada sale de tu equipo.
+
+## Empezar
 
 macOS y Linux:
 
@@ -93,49 +97,26 @@ Con Node, mediante la CLI de skills:
 npx skills add jonaskahn/plainstory -g
 ```
 
-Los instaladores no necesitan Python ni Node, y preguntan para qué agentes quieres instalar. Vuelve
-a ejecutarlos para actualizar. Las habilidades necesitan Python 3.10 o superior; la consola necesita
-además Node 24, y `ps-start` se ofrece a instalarlo cuando lo apruebes. Versiones, ramas y plugins:
-[docs/install.md](docs/install.md).
+Los instaladores no necesitan ni Python ni Node, y preguntan para qué agentes instalar (Claude Code, Codex, Cursor y los demás que encuentren). Vuelve a ejecutarlos para actualizar. Las skills necesitan Python 3.10 o posterior; la consola necesita además Node 24, que `ps-start` ofrece instalar cuando lo apruebas. Versiones, ramas y plugins: [docs/install.md](docs/install.md).
 
-### Una primera sesión
+Después abre tu agente de código en la carpeta donde están tus documentos y di:
 
 ```text
 empieza una especificación para el flujo de reembolsos
 ```
 
-`ps-start` crea la carpeta del proyecto y te pregunta qué material tienes. Después `ps-craft` repasa
-la idea contigo: el propósito, las personas y las preguntas abiertas, unas pocas cada vez y cada una
-con una respuesta sugerida. Acuerdas el propósito y luego la división en funcionalidades e hitos.
-Cada funcionalidad se redacta, la comprueba un revisor independiente y la aceptas tú; después vienen
-sus tareas.
+`continúa` siempre retoma donde está el proyecto. Los comandos `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` y `/ps-continue` hacen lo mismo.
 
-### Frases del día a día
+## Las cuatro skills
 
-| Dices | Qué pasa |
+| Skill | Qué hace por ti |
 | --- | --- |
-| `continúa` | Retoma el proyecto donde está y sigue hasta que necesites decidir. |
-| `importa estos documentos` | Lee el material por lotes y construye un mapa de él. |
-| `acepta FEAT-001` | Acepta el texto exacto que revisaste; a continuación se confirman sus tareas. |
-| `cambia FEAT-001: permitir reembolsos hasta 30 días` | La edita en su sitio, o propone una solicitud de cambio si ya está terminada. |
-| `dibuja FEAT-001`, `haz un diagrama del grupo de reembolsos` | Dibuja una imagen; tú eliges si guardarla y dónde. |
-| `qué hay en m1` | Muestra las funcionalidades del hito y en qué punto está cada una. |
-| `abre la consola` | Abre la consola local: responder preguntas, aceptar, confirmar tareas. |
-| `publica FEAT-001 en Jira` | Muestra una simulación y publica tras un nuevo sí tuyo. |
-| `sincroniza el estado desde Jira` | Trae de vuelta los estados, solo cuando lo pides. |
+| `ps-start` | Encuentra o crea la carpeta del proyecto, toma tus hitos o sugiere un conjunto, y envía cada petición a la skill que la atiende. |
+| `ps-craft` | Importa material, conduce Discover, divide el alcance, escribe y revisa funcionalidades, escribe sus tareas, registra preguntas, decisiones y cambios, y dibuja imágenes. |
+| `ps-ship` | Publica funcionalidades y tareas aprobadas en Jira, GitHub o GitLab, solo cuando lo pides, tras una prueba en seco y tu sí. |
+| `ps-view` | Abre la consola local: Inicio, Funcionalidades con una pestaña de Trazabilidad, cada funcionalidad y Decisiones. |
 
-Los comandos `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` y `/ps-continue` hacen lo mismo.
-Una cuestión técnica se explica con palabras sencillas y con un enfoque sugerido: si sigues
-adelante, queda como decisión; si la dejas para más tarde, sigue como pregunta abierta.
-
-## Las cuatro habilidades
-
-| Habilidad | Qué hace por ti |
-| --- | --- |
-| `ps-start` | Encuentra o crea la carpeta del proyecto, recoge tus hitos o te propone un conjunto, y dirige cada petición a la habilidad que se encarga de ella. |
-| `ps-craft` | Importa material, ejecuta Discover, divide el alcance, redacta y revisa funcionalidades, redacta sus tareas, registra preguntas, decisiones y cambios, y dibuja diagramas. |
-| `ps-ship` | Publica las funcionalidades y tareas aceptadas en Jira, GitHub o GitLab, solo cuando tú lo pides, tras una simulación y tu sí. Trae de vuelta los estados si lo pides. |
-| `ps-view` | Abre la consola local: Inicio, Funcionalidades con una pestaña de trazabilidad, cada funcionalidad y Decisiones. |
+Un asunto técnico se explica con palabras sencillas y un enfoque sugerido. Si sigues adelante, se convierte en una decisión; si lo aparcas, queda como pregunta abierta.
 
 ## La carpeta del proyecto
 
@@ -143,33 +124,33 @@ adelante, queda como decisión; si la dejas para más tarde, sigue como pregunta
 refund-portal/
 ├── project.yaml          # nombre, clave, ajustes, grupos, hitos
 ├── INDEX.md              # tablero de trabajo y próximos pasos (generado)
-├── inputs/               # lo que aportaste: fuentes, recursos, copias
-├── analysis/             # lo que se aprendió: mapa de material, resúmenes de ideas
+├── inputs/               # lo que aportaste: fuentes, recursos, instantáneas
+├── analysis/             # lo aprendido: mapa del material, resúmenes de ideas
 ├── features/<group>/
-│   └── FEAT-001.md       # la funcionalidad y, bajo ## Tasks, sus tareas
-├── diagrams/             # FEAT-001.flow.svg y su copia en PNG para el gestor
+│   └── FEAT-001.md       # la funcionalidad y, debajo, sus tareas en ## Tasks
+├── diagrams/             # FEAT-001.flow.svg y su copia PNG para el gestor
 ├── review/FEAT-001/      # paquete de revisión y resumen
 ├── questions/  decisions/  changes/
 └── .metadata/            # registro, logs, datos generados
 ```
 
-Cada paso termina con un commit y, si hay un remoto configurado, con un push.
+Vive junto a tus documentos, nunca dentro de un repositorio de código. Con Git, cada paso se confirma, y se sube cuando hay un remoto configurado.
 
 ## Ajustes
 
-| Ajuste | Valor por defecto | Di |
+| Ajuste | Por defecto | Di |
 | --- | --- | --- |
 | Profundidad de revisión | `light`: un revisor crítico | `haz el proceso completo` |
-| Flujo | `auto`: sigue hasta que decides | `pregúntame antes de cada paso` |
-| Aprobación | `optional`: basta con que aceptes | `exige una aprobación formal` |
-| Historial de la especificación | `shared`: con commit y push | `mantén la especificación en local` |
-| Estilo de diagrama | Field | `enséñame los estilos de dibujo` |
+| Flujo | `auto`: avanza hasta que decides | `pregúntame antes de cada paso` |
+| Aprobación | `optional`: tu aprobación basta | `exige aprobación formal` |
+| Historial de la especificación | `shared`: confirmado y subido | `guarda la especificación en local` |
+| Estilo de diagrama | Field | `muéstrame los estilos de dibujo` |
 
-## Documentación
+## Docs
 
 [Instalación](docs/install.md) · [Glosario](docs/glossary.md) · [Convenciones](docs/conventions.md) ·
 [Seguridad](docs/security.md) · [Fuentes](docs/sources.md) · [Desarrollo](docs/develop.md) ·
-[Registro de cambios](CHANGELOG.md)
+[Changelog](CHANGELOG.md)
 
 ## Licencia
 

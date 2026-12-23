@@ -5,16 +5,15 @@
 <h1 align="center">Plainstory</h1>
 
 <p align="center">
-  Business-Analyse-Skills für deinen Coding-Agenten.<br />
-  Aus losen Notizen werden Features, die dein Team bauen kann, zuerst mit dir abgestimmt und als schlichtes Markdown gespeichert.
+  Aus verstreuten Notizen werden Features, die dein Team bauen kann, vorher mit dir abgestimmt.<br />
+  Skills für Business-Analyse in deinem Coding-Agenten, als schlichtes Markdown.
 </p>
 
 <p align="center">
-  <a href="#warum">Warum</a> ·
-  <a href="#wann-es-passt">Wann</a> ·
-  <a href="#wo-es-läuft">Wo</a> ·
-  <a href="#so-nutzt-du-es">Wie</a> ·
+  <a href="#anwendungsfälle">Anwendungsfälle</a> ·
+  <a href="#loslegen">Loslegen</a> ·
   <a href="#die-vier-skills">Skills</a> ·
+  <a href="#der-projektordner">Projektordner</a> ·
   <a href="docs/install.md">Doku</a>
 </p>
 
@@ -33,49 +32,52 @@
 </p>
 
 <p align="center">
-  <img src="docs/diagrams/traditional-vs-plainstory.svg" alt="Der übliche Weg: eine Idee, Meetings und Chat, ein Ticket, das Team rät, das Review findet die Lücke, Nacharbeit, und noch einmal. Mit Plainstory: Notizen, Discover, das Ziel abgestimmt, Features mit Kriterien, du nimmst ab, Aufgaben, der Tracker oder Markdown." width="100%" />
+  <img src="docs/diagrams/plainstory-banner.svg" alt="Wann: eine Idee soll zu Features werden, eine Änderung soll festgehalten und nachverfolgt werden, oder ein Team arbeitet mit Jira, GitHub oder GitLab. Warum: jede Entscheidung steht in einer Datei, nichts wird auf einer offenen Frage gebaut, und du gibst genau den Text frei, der ausgeliefert wird. Wie: Notizen teilen, Discover, Ziel abstimmen, schreiben und prüfen, Text freigeben, Aufgaben übergeben." width="100%" />
 </p>
 
-## Demo
+Du sprichst; Plainstory hört zu, stellt die richtigen Fragen und schreibt alles auf. Du entscheidest: Nichts gilt, bevor du den genauen Wortlaut freigibst.
 
-https://github.com/user-attachments/assets/88707ef3-d205-4041-a97b-2bf1fd80fccc
+## Anwendungsfälle
 
-Die Demo wurde mit [Specwright](https://github.com/jonaskahn/specwright) aufgenommen, dem größeren Kit, aus dem
-Plainstory entstanden ist. Plainstory behält dessen Business-Analyse-Teil und lässt die Rollen Entwickler und
-Tester weg.
+<p align="center">
+  <img src="docs/diagrams/plainstory-use-cases.svg" alt="Vier Einstiege. Eine neue Idee formen: sag starte eine Spezifikation für Rückerstattungen. Dokumente verstehen: sag importiere diesen Ordner. Vereinbartes ändern: sag ändere FEAT-004: Rückerstattung bis 30 Tage. Arbeit ans Team geben: sag veröffentliche FEAT-004 in Jira." width="100%" />
+</p>
 
-## Warum
+### Eine neue Idee formen
 
-- **Was vereinbart wurde, geht verloren.** Es steckt in Meetings und Chats, und im Ticket steht nur eine
-  Zusammenfassung. Plainstory schreibt jede Antwort, jede Entscheidung und jede offene Frage in eine Datei.
-- **Wer baut, rät die Lücken.** Ein Feature hat hier Akzeptanzkriterien, Regeln mit Beispielen und keine offene
-  fachliche Frage mehr, bevor jemand es baut.
-- **Niemand weiß, was abgenommen wurde.** Du nimmst den genauen Text ab. Eine spätere Bearbeitung erscheint als
-  Änderung, und jede Aufgabe lässt sich auf ein Kriterium zurückführen.
+Du hast eine grobe Idee und eine Frist. Sag `starte eine Spezifikation für den Rückerstattungsablauf`. Plainstory fragt nach Ziel, Beteiligten und dem, was noch offen ist, ein paar Fragen auf einmal, jede mit einer vorgeschlagenen Antwort. Du stimmst das Ziel und die Aufteilung in Meilensteine ab; es schreibt jedes Feature mit Akzeptanzkriterien und lässt es prüfen, bevor es bei dir ankommt.
 
-## Wann es passt
+**Du bekommst** Features, die ein Team ohne Raten bauen kann, und Aufgaben, die auf jedes Kriterium zurückführen.
 
-- Du hast eine Idee, Notizen, Dokumente, Tickets oder Mockups und brauchst Features, die ein Team bauen kann.
-- Ein Produkt braucht eine Änderung, und du willst sie aufgeschrieben, geprüft und nachverfolgbar haben, statt
-  dass sie in einem Thread untergeht.
-- Dein Team arbeitet mit Jira, GitHub oder GitLab und will die Einträge dafür geschrieben haben.
-- Du willst ein Bild von einem Ablauf, einer Gruppe von Features oder einem Plan, gezeichnet aus dem, was
-  vereinbart wurde.
+### Einen Stapel Dokumente verstehen
 
-Nicht für einen Einzeiler-Fix und nicht zum Programmieren: Plainstory hört bei bestätigten Aufgaben auf.
+Spezifikationen, Tickets, E-Mails und Mockups liegen verstreut in Ordnern. Sag `importiere diesen Ordner`. Plainstory liest sie in Stapeln, prüft sie auf Geheimnisse und erstellt eine Karte dessen, was sie sagen, wo sie übereinstimmen und wo sie sich widersprechen. Ein Widerspruch wird zu einer Frage an dich, nie zu einer stillen Wahl.
 
-## Wo es läuft
+**Du bekommst** ein Gesamtbild des Materials, und jede Aussage in einem Feature mit Quelle.
 
-- **In deinem Coding-Agenten** (Claude Code, Codex, Cursor und die anderen, die der Installer findet), als vier
-  Skills, mit denen du in normalen Sätzen sprichst.
-- **In einem Projektordner** aus schlichtem Markdown, neben deinen Dokumenten, nie in einem Code-Repository.
-  Mit Git wird jeder Schritt committet.
-- **Auf deinem Rechner.** Die Konsole öffnet sich unter `http://127.0.0.1:4173`, und nichts wird irgendwohin
-  gesendet, außer du veröffentlichst in einen Tracker.
+### Vereinbartes ändern
 
-## So nutzt du es
+Die Rückerstattungsfrist steigt von 14 auf 30 Tage. Sag `ändere FEAT-004: Rückerstattung bis 30 Tage`. Plainstory prüft, wo das Feature steht. Noch nicht erledigt, wird es direkt geändert; schon erledigt, schlägt es einen Änderungsantrag vor und öffnet ihn nach deinem Ja. Eine Änderung erreicht jedes betroffene Feature, und du gibst sie einmal frei.
 
-### Installation
+**Du bekommst** eine klare Spur, was sich geändert hat, warum und wann du es freigegeben hast.
+
+### Arbeit ans Team übergeben
+
+Dein Team arbeitet mit Jira, GitHub oder GitLab. Sag `veröffentliche FEAT-004 in Jira`. Plainstory zeigt zuerst einen Probelauf und schreibt nichts ohne dein erneutes Ja. Später holt `synchronisiere den Status aus Jira` die Status zurück.
+
+**Du bekommst** Tracker-Einträge aus dem freigegebenen Text, mit ihren Features verknüpft.
+
+### Als Bild sehen
+
+Ein Ablauf lässt sich leichter abstimmen, wenn man ihn sieht. Sag `zeichne FEAT-004` oder `zeichne ein Diagramm der Gruppe Rückerstattungen`. Plainstory zeichnet es aus dem abgestimmten Text, im Stil deiner Wahl, und fragt, ob und wo es gespeichert werden soll.
+
+**Du bekommst** ein sauberes SVG für das Feature, und beim Veröffentlichen eine PNG-Kopie für den Tracker.
+
+### Im Browser prüfen und freigeben
+
+Sag `öffne die Konsole`. Eine lokale Seite zeigt jedes Feature, seine Nachverfolgung und die offenen Entscheidungen. Dort kannst du Fragen beantworten, Features abnehmen und Aufgaben bestätigen; nichts verlässt deinen Rechner.
+
+## Loslegen
 
 macOS und Linux:
 
@@ -95,78 +97,56 @@ Mit Node, über die Skills-CLI:
 npx skills add jonaskahn/plainstory -g
 ```
 
-Die Installer brauchen weder Python noch Node und fragen, für welche Agenten installiert werden soll. Für ein
-Upgrade führst du sie einfach erneut aus. Die Skills brauchen Python 3.10 oder neuer; die Konsole braucht
-zusätzlich Node 24, das `ps-start` nach deiner Zustimmung zu installieren anbietet. Versionen, Branches und
-Plugins: [docs/install.md](docs/install.md).
+Die Installer brauchen weder Python noch Node und fragen, für welche Agenten installiert wird (Claude Code, Codex, Cursor und alle weiteren, die sie finden). Zum Aktualisieren einfach erneut ausführen. Die Skills brauchen Python 3.10 oder neuer; die Konsole braucht zusätzlich Node 24, das `ps-start` nach deiner Zustimmung installiert. Versionen, Branches und Plugins: [docs/install.md](docs/install.md).
 
-### Eine erste Sitzung
+Öffne dann deinen Coding-Agenten in dem Ordner mit deinen Dokumenten und sag:
 
 ```text
-starte eine Spezifikation für den Erstattungsablauf
+starte eine Spezifikation für den Rückerstattungsablauf
 ```
 
-`ps-start` legt den Projektordner an und fragt, welches Material du hast. Danach geht `ps-craft` die Idee mit dir
-durch: das Ziel, die beteiligten Menschen und die offenen Fragen, ein paar auf einmal, jede mit einer
-vorgeschlagenen Antwort. Du stimmst dem Ziel zu, dann der Aufteilung in Features und Meilensteine. Jedes Feature
-wird geschrieben, von einem unabhängigen Reviewer geprüft und von dir abgenommen; danach folgen seine Aufgaben.
-
-### Sätze für jeden Tag
-
-| Du sagst | Was passiert |
-| --- | --- |
-| `weiter` | Macht dort weiter, wo das Projekt steht, bis du etwas entscheiden musst. |
-| `importiere diese Dokumente` | Liest das Material in Portionen und erstellt eine Übersicht daraus. |
-| `nimm FEAT-001 ab` | Nimmt genau den Text ab, den du geprüft hast; als Nächstes werden seine Aufgaben bestätigt. |
-| `ändere FEAT-001: Erstattungen bis 30 Tage erlauben` | Ändert es an Ort und Stelle oder schlägt einen Change Request vor, wenn es erledigt ist. |
-| `zeichne FEAT-001`, `mach ein Diagramm der Erstattungsgruppe` | Zeichnet ein Bild davon; du entscheidest, ob und wo es gespeichert wird. |
-| `was ist in m1` | Zeigt die Features des Meilensteins und wo jedes steht. |
-| `öffne die Konsole` | Öffnet die lokale Konsole: Fragen beantworten, abnehmen, Aufgaben bestätigen. |
-| `veröffentliche FEAT-001 in Jira` | Zeigt einen Probelauf und veröffentlicht erst nach deinem erneuten Ja. |
-| `hole die Status aus Jira` | Holt die Status zurück, nur wenn du darum bittest. |
-
-Die Slash-Befehle `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` und `/ps-continue` leisten dasselbe.
-Technische Bedenken werden in einfachen Worten erklärt, samt Lösungsvorschlag: Gehst du weiter, wird daraus eine
-Entscheidung; stellst du es zurück, bleibt es eine offene Frage.
+`weiter` macht immer dort weiter, wo das Projekt steht. Die Slash-Befehle `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` und `/ps-continue` tun dasselbe.
 
 ## Die vier Skills
 
-| Skill | Was er für dich übernimmt |
+| Skill | Was er für dich tut |
 | --- | --- |
-| `ps-start` | Findet den Projektordner oder legt einen an, nimmt deine Meilensteine entgegen oder schlägt welche vor und leitet jede Anfrage an den Skill weiter, der dafür zuständig ist. |
+| `ps-start` | Findet oder erstellt den Projektordner, übernimmt deine Meilensteine oder schlägt welche vor und leitet jede Anfrage an den zuständigen Skill. |
 | `ps-craft` | Importiert Material, führt Discover durch, teilt den Umfang auf, schreibt und prüft Features, schreibt ihre Aufgaben, hält Fragen, Entscheidungen und Änderungen fest und zeichnet Bilder. |
-| `ps-ship` | Veröffentlicht abgenommene Features und Aufgaben in Jira, GitHub oder GitLab, nur auf Zuruf, nach einem Probelauf und deinem Ja. Auf Wunsch holt er die Status zurück. |
-| `ps-view` | Öffnet die lokale Konsole: Start, Features mit einem Trace-Tab, jedes einzelne Feature und Entscheidungen. |
+| `ps-ship` | Veröffentlicht freigegebene Features und Aufgaben in Jira, GitHub oder GitLab, nur auf Wunsch, nach einem Probelauf und deinem Ja. |
+| `ps-view` | Öffnet die lokale Konsole: Start, Features mit Trace-Tab, jedes Feature und Entscheidungen. |
+
+Ein technisches Thema wird in einfachen Worten erklärt, mit einem vorgeschlagenen Weg. Gehst du ihn, wird daraus eine Entscheidung; parkst du es, bleibt es eine offene Frage.
 
 ## Der Projektordner
 
 ```text
 refund-portal/
 ├── project.yaml          # Name, Kürzel, Einstellungen, Gruppen, Meilensteine
-├── INDEX.md              # Arbeitsübersicht und nächste Schritte (generiert)
-├── inputs/               # was du geliefert hast: Quellen, Assets, Snapshots
-├── analysis/             # was erarbeitet wurde: Materialübersicht, Ideenskizzen
+├── INDEX.md              # Arbeitsboard und nächste Schritte (generiert)
+├── inputs/               # was du gegeben hast: Quellen, Assets, Snapshots
+├── analysis/             # was gelernt wurde: Materialkarte, Ideen-Briefs
 ├── features/<group>/
-│   └── FEAT-001.md       # das Feature, darunter unter ## Tasks seine Aufgaben
-├── diagrams/             # FEAT-001.flow.svg und seine PNG-Kopie für den Tracker
-├── review/FEAT-001/      # Review-Paket und Kurzfassung
+│   └── FEAT-001.md       # das Feature, darunter seine Aufgaben unter ## Tasks
+├── diagrams/             # FEAT-001.flow.svg und die PNG-Kopie für den Tracker
+├── review/FEAT-001/      # Review-Paket und Brief
 ├── questions/  decisions/  changes/
-└── .metadata/            # Registry, Logs, generierte Daten
+└── .metadata/            # Register, Logs, generierte Daten
 ```
 
-Jeder Schritt endet mit einem Commit und, sofern ein Remote gesetzt ist, mit einem Push.
+Er liegt neben deinen Dokumenten, nie in einem Code-Repository. Mit Git wird jeder Schritt committet und gepusht, sobald ein Remote eingerichtet ist.
 
 ## Einstellungen
 
 | Einstellung | Standard | Sag |
 | --- | --- | --- |
-| Review-Tiefe | `light`: ein kritischer Reviewer | `mach den Ablauf vollständig` |
-| Ablauf | `auto`: läuft weiter, bis du entscheidest | `frag mich vor jedem Schritt` |
-| Freigabe | `optional`: deine Abnahme genügt | `verlange eine formelle Freigabe` |
-| Spezifikationsverlauf | `shared`: committet und gepusht | `halte die Spezifikation lokal` |
+| Prüftiefe | `light`: ein kritischer Prüfer | `mach den Prozess vollständig` |
+| Ablauf | `auto`: läuft, bis du entscheidest | `frag mich vor jedem Schritt` |
+| Freigabe | `optional`: deine Freigabe reicht | `verlange eine formelle Freigabe` |
+| Spec-Verlauf | `shared`: committet und gepusht | `halte die Spezifikation lokal` |
 | Diagrammstil | Field | `zeig mir die Zeichenstile` |
 
-## Dokumentation
+## Doku
 
 [Installation](docs/install.md) · [Glossar](docs/glossary.md) · [Konventionen](docs/conventions.md) ·
 [Sicherheit](docs/security.md) · [Quellen](docs/sources.md) · [Entwicklung](docs/develop.md) ·
