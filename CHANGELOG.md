@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Drawing on request: say "draw FEAT-004", "diagram the refunds group" or "sketch the idea", in
+  `ps-start` or `ps-craft`, at any step. A feature, some of its criteria, a group, a milestone, an
+  idea brief or the project. `draw_request.py target` says what the picture is of; it is drawn
+  into `.metadata/run/draw/` and `draw_request.py save` keeps it: a draft feature shows it at
+  once; anything else is kept where you say, or not at all.
+  - An accepted feature takes a picture through its in-place change
+    (`embed_diagram.py --change CR-NNN`), then is accepted again.
+  - A picture that cites two features or more is no feature's own: it sets no chip and is never
+    embedded.
+  - Only `ps-craft` draws; Discover, Shape, Tasks and `ps-ship` read pictures and never draw.
 - Diagrams:
   - New look, Field: white pieces on flat areas of colour. The colour names the owner and stays the
     same in every picture; stripes mean refused and nothing else. Dark theme has its own colours.
@@ -44,6 +54,15 @@
   - Shared references point only at files the skill ships, or name the sibling that ships
     them; `validate.py` checks it (V141).
   - Procedures drop steps their SKILL.md already states.
+  - `ps-ship` and the tracker notes run ps-start's `workspace.py`, the one that exists.
+  - "Workspace upgrade" is `workspace.py refresh`, the command that exists.
+  - The accept is held by open business questions only; a `dev` question is the build team's.
+  - Clarification markers and questions per turn point at `stop-and-ask.md` instead of
+    restating its limits.
+  - Spec history is "the surrounding repository", never "the code"; the last code mentions in
+    the analysis notes are gone.
+  - The manifest notes list the keys the scripts read (`milestones`, `diagrams`, `checkpoint`,
+    `publish.priority_map`, `publish.issue_types`), and the layout shows `console/`.
 - Plainstory reads documents, never code:
   - `ps-craft` loses its As-is step: `analyze.py`, the analysis method and template, and
     `merge.py v1` are gone, and a feature no longer becomes version 1 from code.
