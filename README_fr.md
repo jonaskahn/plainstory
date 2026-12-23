@@ -6,7 +6,16 @@
 
 <p align="center">
   Des compétences d'analyse métier pour votre agent de code.<br />
-  De simples notes à des fonctionnalités, des tâches, des décisions et des diagrammes clairs, le tout conservé en Markdown brut.
+  De simples notes à des fonctionnalités que votre équipe peut construire, validées d'abord avec vous, conservées en Markdown brut.
+</p>
+
+<p align="center">
+  <a href="#pourquoi">Pourquoi</a> ·
+  <a href="#dans-quels-cas">Quand</a> ·
+  <a href="#où-il-fonctionne">Où</a> ·
+  <a href="#utilisation">Comment</a> ·
+  <a href="#les-quatre-skills">Skills</a> ·
+  <a href="docs/install.md">Docs</a>
 </p>
 
 <p align="center">
@@ -23,14 +32,50 @@
   <a href="README_vi.md">Tiếng Việt</a>
 </p>
 
----
+<p align="center">
+  <img src="docs/diagrams/traditional-vs-plainstory.svg" alt="La méthode habituelle : une idée, des réunions et du chat, un ticket, l'équipe devine, la revue trouve le manque, on refait, et encore. Avec Plainstory : des notes, Discover, l'objectif validé, des fonctionnalités avec critères, vous acceptez, les tâches, l'outil de suivi ou le Markdown." width="100%" />
+</p>
 
-> **Plainstory est la version allégée de [specwright](https://github.com/jonaskahn/specwright), centrée sur l'analyse métier.**
-> specwright inclut aussi les rôles de développeur et de testeur. Plainstory les laisse de côté et ne garde que le
-> travail de l'analyste : vous façonnez les fonctionnalités, vous les validez avec votre équipe, puis vous les
-> transmettez à l'outil de suivi.
+## Démo
 
-## Installation
+https://github.com/user-attachments/assets/88707ef3-d205-4041-a97b-2bf1fd80fccc
+
+La démo est enregistrée avec [Specwright](https://github.com/jonaskahn/specwright), le kit plus complet dont
+Plainstory est tiré. Plainstory en garde la partie analyse métier et laisse de côté les rôles de développeur et
+de testeur.
+
+## Pourquoi
+
+- **Ce qui a été convenu se perd.** Cela vit dans les réunions et le chat, et le ticket n'en garde qu'un résumé.
+  Plainstory consigne chaque réponse, chaque décision et chaque question ouverte dans un fichier.
+- **L'équipe qui construit devine les trous.** Ici, une fonctionnalité a des critères d'acceptation, des règles
+  avec des exemples et plus aucune question métier ouverte avant que quiconque la construise.
+- **Personne ne sait ce qui a été accepté.** Vous acceptez le texte exact. Une modification ultérieure apparaît
+  comme un changement, et chaque tâche remonte à un critère.
+
+## Dans quels cas
+
+- Vous avez une idée, des notes, des documents, des tickets ou des maquettes, et il vous faut des fonctionnalités
+  qu'une équipe peut construire.
+- Un produit doit évoluer, et vous voulez que le changement soit écrit, relu et tracé, pas perdu dans un fil de
+  discussion.
+- Votre équipe travaille avec Jira, GitHub ou GitLab et veut que les éléments y soient rédigés.
+- Vous voulez une image d'un parcours, d'un groupe de fonctionnalités ou d'un plan, tirée de ce qui a été convenu.
+
+Pas pour une correction d'une ligne, ni pour écrire du code : Plainstory s'arrête aux tâches confirmées.
+
+## Où il fonctionne
+
+- **Dans votre agent de code** (Claude Code, Codex, Cursor et les autres que l'installateur trouve), sous forme
+  de quatre skills auxquels vous parlez avec vos propres mots.
+- **Dans un dossier de projet** en Markdown brut, à côté de vos documents, jamais dans un dépôt de code. Avec
+  Git, chaque étape est commitée.
+- **Sur votre machine.** La console s'ouvre sur `http://127.0.0.1:4173`, et rien n'est envoyé nulle part sauf si
+  vous publiez dans un outil de suivi.
+
+## Utilisation
+
+### Installation
 
 macOS et Linux :
 
@@ -50,102 +95,83 @@ Avec Node, via la CLI skills :
 npx skills add jonaskahn/plainstory -g
 ```
 
-Les installateurs n'ont besoin ni de Python ni de Node. Ils demandent pour quels agents installer et, par défaut,
-installent pour tous vos projets ; ajoutez `--project` (ou `-Project` sous Windows) pour ne cibler que le projet
-courant. Relancez-les pour mettre à jour. Les versions épinglées, les branches et les plugins Claude Code sont
-détaillés dans [docs/install.md](docs/install.md).
+Les installateurs n'ont besoin ni de Python ni de Node, et demandent pour quels agents installer. Relancez-les
+pour mettre à jour. Les skills exigent Python 3.10 ou plus récent ; la console exige aussi Node 24, que
+`ps-start` propose d'installer une fois que vous avez donné votre accord. Versions, branches et plugins :
+[docs/install.md](docs/install.md).
 
-**Pour exécuter les skills**, il vous faut Python 3.10 ou plus récent (bibliothèque standard uniquement). Git est
-facultatif. La console exige Node 24 ou plus récent, et `ps-start` propose de l'installer une fois que vous avez
-approuvé le plan.
-
-## Les quatre skills
-
-Ils s'enchaînent dans l'ordre, et vous pouvez revenir en arrière à tout moment.
-
-| Skill | Ce qu'il fait pour vous |
-| --- | --- |
-| `ps-start` | Trouve le dossier du projet ou en crée un, reprend vos jalons ou en propose, et vous indique la prochaine étape. `continue` reprend là où en est le projet. |
-| `ps-craft` | Importe notes, documents et tickets, valide l'objectif avec vous puis le découpe en fonctionnalités assorties de critères d'acceptation. Les fonctionnalités acceptées reçoivent leurs tâches. Les points ouverts deviennent des questions, les choix des décisions, et une modification d'un travail terminé une demande de changement. |
-| `ps-ship` | Publie les fonctionnalités et tâches acceptées dans Jira, GitHub ou GitLab, uniquement quand vous le demandez, après une simulation et votre nouvel accord. Il rapatrie les statuts sur demande. |
-| `ps-view` | Ouvre une console locale sur `http://127.0.0.1:4173` : Accueil, Fonctionnalités avec un onglet de traçabilité, chaque fonctionnalité et Décisions. Vous pouvez y répondre aux questions, accepter des fonctionnalités et confirmer des tâches. |
-
-Les points techniques sont expliqués simplement, avec une approche suggérée et sa raison. C'est vous qui tranchez :
-si vous allez de l'avant, cela devient une décision ; si vous le mettez de côté, cela reste une question ouverte.
-
-## Une session
-
-Ouvrez votre dépôt et dites à votre agent de code :
+### Une première session
 
 ```text
 démarre une spécification pour le parcours de remboursement
 ```
 
-Puis continuez la conversation avec vos propres mots :
+`ps-start` crée le dossier du projet et vous demande de quels documents vous disposez. `ps-craft` explore ensuite
+l'idée avec vous : l'objectif, les personnes concernées et les questions ouvertes, quelques-unes à la fois,
+chacune avec une réponse suggérée. Vous validez l'objectif, puis le découpage en fonctionnalités et en jalons.
+Chaque fonctionnalité est rédigée, vérifiée par un relecteur indépendant et acceptée par vous ; ses tâches
+suivent.
 
-```text
-importe ces documents
-continue
-accepte FEAT-001
-modifie FEAT-001 : autoriser les remboursements jusqu'à 30 jours
-ouvre la console
-publie FEAT-001 dans Jira
-synchronise les statuts depuis Jira
-```
+### Phrases du quotidien
+
+| Vous dites | Ce qui se passe |
+| --- | --- |
+| `continue` | Reprend là où en est le projet et avance jusqu'à ce que vous ayez à décider. |
+| `importe ces documents` | Lit les documents par lots et en dresse une carte. |
+| `accepte FEAT-001` | Accepte le texte exact que vous avez relu ; ses tâches sont confirmées ensuite. |
+| `modifie FEAT-001 : autoriser les remboursements jusqu'à 30 jours` | Le modifie sur place, ou propose une demande de changement s'il est terminé. |
+| `dessine FEAT-001`, `fais un diagramme du groupe remboursements` | En dessine une image ; vous choisissez s'il faut la garder et où. |
+| `qu'y a-t-il dans m1` | Montre les fonctionnalités du jalon et où en est chacune. |
+| `ouvre la console` | Ouvre la console locale : répondre aux questions, accepter, confirmer des tâches. |
+| `publie FEAT-001 dans Jira` | Montre une simulation, puis publie après votre nouvel accord. |
+| `synchronise les statuts depuis Jira` | Rapatrie les statuts, uniquement quand vous le demandez. |
 
 Les commandes `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` et `/ps-continue` font la même chose.
+Un point technique est expliqué simplement, avec une approche suggérée : si vous allez de l'avant, il devient une
+décision ; si vous le mettez de côté, il reste une question ouverte.
 
-## Travailler avec un outil de suivi
+## Les quatre skills
 
-- **La publication** affiche toujours une simulation d'abord, puis attend votre accord.
-- **Les diagrammes** sont dessinés en SVG. Avant la publication, chacun reçoit une copie PNG : jointe dans Jira,
-  ou listée pour que vous la téléversiez ailleurs.
-- **Les statuts** ne reviennent que si vous le demandez. Un statut de l'outil de suivi que le kit ne sait pas
-  associer vous est demandé une seule fois, puis enregistré dans `project.yaml` sous `tracker.status_map`.
-- **Les changements après publication** : un élément pas encore terminé est mis à jour sur place à la publication
-  suivante. Pour un élément déjà terminé, une demande de changement est proposée ; elle n'est ouverte qu'avec votre
-  accord et liée à la fonctionnalité dans les deux sens.
+| Skill | Ce qu'il fait pour vous |
+| --- | --- |
+| `ps-start` | Trouve le dossier du projet ou en crée un, reprend vos jalons ou en propose, et oriente chaque demande vers le skill qui en est responsable. |
+| `ps-craft` | Importe les documents, mène Discover, découpe le périmètre, rédige et relit les fonctionnalités, rédige leurs tâches, consigne questions, décisions et changements, et dessine des images. |
+| `ps-ship` | Publie les fonctionnalités et tâches acceptées dans Jira, GitHub ou GitLab, uniquement quand vous le demandez, après une simulation et votre accord. Il rapatrie les statuts sur demande. |
+| `ps-view` | Ouvre la console locale : Accueil, Fonctionnalités avec un onglet de traçabilité, chaque fonctionnalité et Décisions. |
 
 ## Le dossier du projet
 
-Un projet, un dossier ordinaire. Vous choisissez le nom du projet ; le dossier le reprend en minuscules, avec les
-mots reliés par `-` (un projet nommé « Refund Portal » se trouve dans `refund-portal/`) :
-
 ```text
-<your-project>/
+refund-portal/
 ├── project.yaml          # nom, clé, paramètres, groupes, jalons
 ├── INDEX.md              # tableau de travail et prochaines étapes (généré)
-├── GUIDE.md              # comment lire ce dossier
 ├── inputs/               # ce que vous avez fourni : sources, ressources, instantanés
-├── analysis/             # ce qui a été compris : carte des documents, idées
+├── analysis/             # ce qui a été compris : carte des documents, fiches d'idée
 ├── features/<group>/
 │   └── FEAT-001.md       # la fonctionnalité, puis ses tâches sous ## Tasks
-├── diagrams/             # FEAT-001.flow.svg et FEAT-001.flow.png
+├── diagrams/             # FEAT-001.flow.svg, et sa copie PNG pour l'outil de suivi
 ├── review/FEAT-001/      # dossier de revue et synthèse
-├── questions/            # Q-001--<slug>.md
-├── decisions/            # DEC-001--<slug>.md
-├── changes/              # CR-001.md
+├── questions/  decisions/  changes/
 └── .metadata/            # registre, journaux, données générées
 ```
 
-Vos réglages personnels se trouvent dans `~/.plainstory`. Chaque étape se termine par un commit, et par un push
-si un dépôt distant est configuré. Dites `garde la spécification en local` ou `allège le processus` pour changer
-ce comportement.
+Chaque étape se termine par un commit, et par un push si un dépôt distant est configuré.
+
+## Paramètres
+
+| Paramètre | Par défaut | Dites |
+| --- | --- | --- |
+| Profondeur de revue | `light` : un relecteur critique | `passe au processus complet` |
+| Déroulement | `auto` : avance jusqu'à ce que vous décidiez | `demande-moi avant chaque étape` |
+| Validation | `optional` : votre acceptation suffit | `exige une validation formelle` |
+| Historique de la spécification | `shared` : commité et poussé | `garde la spécification en local` |
+| Style des diagrammes | Field | `montre-moi les styles de dessin` |
 
 ## Documentation
 
 [Installation](docs/install.md) · [Glossaire](docs/glossary.md) · [Conventions](docs/conventions.md) ·
-[Sécurité](docs/security.md) · [Sources](docs/sources.md) · [Journal des modifications](CHANGELOG.md)
-
-## Contribuer à Plainstory
-
-```sh
-make lint      # vérification du format, Ruff, contrôles du code source et du paquet
-make test      # tests unitaires et tests de la bibliothèque de skills
-make console   # vérification des types et tests de la console (Node 24)
-```
-
-Le code partagé se trouve dans `skills/_shared/` et `make format` le copie dans chaque skill.
+[Sécurité](docs/security.md) · [Sources](docs/sources.md) · [Développement](docs/develop.md) ·
+[Journal des modifications](CHANGELOG.md)
 
 ## Licence
 
