@@ -33,14 +33,16 @@ if not (_shared / "kitlib").is_dir():
 if str(_shared) not in sys.path:
     sys.path.insert(0, str(_shared))
 import draw_check
+import draw_choice
 import draw_engine
 import draw_legacy
+import draw_look
 import draw_page
 from draw_common import ParagraphRequired
 from draw_page import standalone
 from draw_types import LEGACY, MERMAID, STRUCTURED, TEMPLATES, TYPES, available
 
-from kitlib import ids, live, paths, raster  # noqa: E402
+from kitlib import ids, live, paths, raster, workspace  # noqa: E402
 from kitlib.fsio import atomic_write
 
 WIDE = 1500
@@ -170,6 +172,11 @@ def main(argv=None):
     parser.add_argument(
         "--list-types", action="store_true", help="print the types this build supports and exit"
     )
+    parser.add_argument(
+        "--style",
+        choices=list(draw_look.STYLES),
+        help="draw in this style once; the saved choice lives in project.yaml (drawing_style.py)",
+    )
     args = parser.parse_args(args_in)
     if args.list_types:
         print("\n".join(available()))
@@ -182,7 +189,9 @@ def main(argv=None):
             or args.output.resolve() == args.spec.resolve()
         ):
             raise ValueError("output must be a separate .html or .svg file")
+        project = draw_choice.project_of(args.spec)
         spec = json.loads(args.spec.read_text(encoding="utf-8"))
+        spec = draw_choice.resolve(spec, project, args.style)
         page, source = render(spec)
         faults, notes = review(spec)
         output = standalone(page) if args.output.suffix == ".svg" else page
@@ -194,6 +203,8 @@ def main(argv=None):
         if source is not None:
             atomic_write(paths[1], source)
         print(args.output)
+        if project is not None and "style" not in spec:
+            notes.append("no style chosen for this project yet: drawing_style.py recommend")
         for row in notes:
             print(f"note: {row}", file=sys.stderr)
         for row in faults:
@@ -208,6 +219,9 @@ def main(argv=None):
     except ParagraphRequired as exc:
         print(str(exc), file=sys.stderr)
         return 3
+    except workspace.WorkspaceError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
