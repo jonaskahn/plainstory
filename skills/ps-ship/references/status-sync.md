@@ -23,7 +23,9 @@ written to the tracker by a sync.
    `status_sync.py map "In QA=in-progress" "Resolved=done"`. It goes to `project.yaml`
    `tracker.status_map` and is never asked again. Run step 2 again.
 4. **Write.** `status_sync.py sync` with the same options writes the task statuses and the
-   roll-up. Writing local files on the person's request needs no extra confirm: show the
+   roll-up. When every task of a change request is done, the sync also writes its text into the
+   done features it changes (`written` says so); one that cannot take it is named with what to do.
+   Writing local files on the person's request needs no extra confirm: show the
    table it prints (`table`) and what changed (`written`).
 
 ## The map

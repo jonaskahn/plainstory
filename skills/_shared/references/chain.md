@@ -145,16 +145,19 @@ the tracker as of the last status sync (`.metadata/tracker-status.json`), not wh
 started. `record.py route --of FEAT-NNN` says the path before an edit (offer to pull the status
 fresh first); `record.py change --of FEAT-NNN --title "<change>" [--why "<why>"]` takes it;
 never pick it by hand. The feature keeps its **one FEAT ID** on every path: a change never
-reserves a new feature.
+reserves a new feature. **One change is one change request**, however many features it reaches:
+repeat `--of`, or give `--was "<words>" --now "<words>"` to find every feature that says them.
 
 | The feature is | Path | What happens |
 | --- | --- | --- |
 | `draft` or `in-review` | edit | Edit the feature directly. No record; an answered question's amendment is closed after the edit with `record.py amend apply AMD-NNN`. |
 | accepted, published or `in-development`, **not done on the tracker** | in place | A change request (CR, `subtype: in-place`) records why and the feature's base hash. Then, top down: back up and edit the feature (its approval goes stale), update the tasks and confirm them, and the owner accepts the feature again. A task done on the tracker stays as written; new work is a new task. Published: the CR says `publish: pending`, and the next publish (ps-ship) updates the same items. |
-| **done on the tracker** (its item; or every task, so the feature is `done`), `shipped` | nested CR, proposed first | The agent proposes it and opens it only on the person's yes. The accepted feature and tasks stay as built. A **nested CR** is one file, `changes/CR-NNN.md`, whose front matter names its feature (`feat: FEAT-NNN`): the **delta criteria** (what is added, changed or withdrawn, with a Must not change list) and, under `## Tasks`, the **delta tasks**. The owner reviews and accepts the delta like a feature; its tasks are confirmed like any tasks. The feature is then the original plus its accepted CR deltas, and lists them (`changes: [CR-NNN]`). Same FEAT ID; no new feature, no `increment_of`. Published, its tasks are new tracker items linked to the done one. |
+| **done on the tracker** (its item; or every task, so the feature is `done`), `shipped` | nested CR, proposed first | The agent proposes it and opens it only on the person's yes. A **nested CR** is one file, `changes/CR-NNN.md`: the **Delta** (per feature what is reworded, added, changed or withdrawn) and, under `## Tasks`, the **delta tasks**. The owner reviews and accepts the delta like a feature; its tasks are confirmed like any tasks. The feature stays as built until the CR's tasks are done on the tracker, then takes the new text and stays done. Same FEAT ID; no new feature, no `increment_of`. Published, its tasks are new tracker items linked to the done one. |
+| several features, done or not | one nested CR | The same CR for all of them, kept under the first done one (`feat:`); `affects` lists every feature and each lists the CR (`changes: [CR-NNN]`). A feature that is not done takes the new text when the owner accepts the CR, a done one when it is delivered. Proposed first when one of them is done. |
 
 Nested CR commands: `record.py change --of FEAT-NNN --title T` opens it (`changes/CR-NNN.md`, its
-tasks in its own `## Tasks` section); `chain.py check FEAT-NNN --cr CR-NNN` checks the delta; `record.py
+tasks in its own `## Tasks` section); `chain.py check FEAT-NNN --cr CR-NNN` checks the delta and says its size;
+`chain.py rebase FEAT-NNN --cr CR-NNN` binds an open CR to features that changed since; `record.py
 accept-change --of FEAT-NNN --cr CR-NNN` accepts it; `chain.py draft FEAT-NNN --cr CR-NNN`
 drafts its tasks; `chain.py confirm FEAT-NNN --tasks --cr CR-NNN --by …` and `chain.py gate
 tasks --feat FEAT-NNN --cr CR-NNN` work as for any feature. CR task numbers continue after
@@ -162,10 +165,10 @@ every task of the feature and its other CRs, so none collides.
 
 - **Never group rounds.** A change, in place or nested, never sets its group's round back and
   never holds a sibling's feature or tasks, or a later group. It makes stale only the
-  layers of its own feature (or its nested CR).
+  layers of the features it changes (or its nested CR).
 - **Content changes only through `record.py change`.** The lifecycle `return-*` transitions
   (ps-start's `lifecycle.md`) never edit content. A feature done on the tracker is never stepped back;
-  its nested CR changes it.
+  its nested CR changes it, and only that CR writes its new text.
 - **Not done means in place.** Until the tracker says done, a feature's wording and tasks are
   updated top down and published again over the same items.
 

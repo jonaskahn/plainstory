@@ -179,6 +179,8 @@ sync; offer to pull it fresh (ps-ship status sync) before you edit.
   publish updates the same items.
 - **Done on the tracker** or shipped: never edited. Propose a change
   request and open it (`changes/CR-NNN.md`, linked both ways) only on the person's yes.
+- **Several features**: one change request for all of them (repeat `--of`; for words, `--was` and
+  `--now` find them). The owner accepts once and the features' text follows.
 
 Content never changes through `return-spec`/`return-review`.
 

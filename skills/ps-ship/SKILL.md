@@ -52,8 +52,9 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    the person's yes (`--from suggested`).
    **Change requests.** A feature done on the tracker is never edited; its change request is
    published with `--cr CR-NNN` in place of `--level`: its tasks become new items linked to
-   the done one (Jira "relates to"; GitHub and GitLab a "Changes #N" line and one comment on
-   the original).
+   the done item of every feature it changes (Jira "relates to"; GitHub and GitLab a "Changes
+   #N" line and one comment on each original). A feature in it that was not done carries the new
+   text itself: publish that feature again.
 3. **Plan.** `scripts/publish.py plan --root <project> --feat FEAT-NNN --scope <S> --level feature|task` → a
    dry-run table per level: `FEAT-004 → update acme/shop#45 (Feature)`,
    `TASK-004-1 → create (Sub-task of PROJ-123)`; GitHub and GitLab rows add

@@ -112,7 +112,8 @@ same.
   and saved in `project.yaml` under `tracker.status_map`.
 - **Changes after publishing**: an item that is not done yet is updated in place on the next
   publish. An item already done gets a proposed change request, opened only on your yes and
-  linked to the feature both ways.
+  linked to the feature both ways. One change is one request, even when it reaches several
+  features: you accept once, and the text of each feature follows.
 
 ## The project folder
 

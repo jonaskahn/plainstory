@@ -54,6 +54,17 @@
       ]
     },
     {
+      "id": "one-change-many-features",
+      "prompt": "customers read 'Pending approval' as an error; call it 'Waiting for finance' everywhere (FEAT-001 to FEAT-003 say it, FEAT-001 is done on the tracker)",
+      "assertions": [
+        "says FEAT-001 is done and proposes one change request for all three, opened only on the person's yes",
+        "opens it with record.py change --was --now, not one per feature",
+        "the owner is asked for one accept and sees the table of features and criteria",
+        "one task traces to the change request; no task per criterion",
+        "no feature is edited by hand"
+      ]
+    },
+    {
       "id": "milestones-ask-first",
       "prompt": "cut the refunds scope into milestones",
       "assertions": [

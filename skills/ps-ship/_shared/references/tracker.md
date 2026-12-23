@@ -115,7 +115,8 @@ the agent offers to pull the status fresh):
 | On the tracker | The change |
 | --- | --- |
 | Not done | Edited in place (`record.py change`, an in-place CR marked `publish: pending`). The next publish updates the same items: no new issue. A task already done there stays as written; new work is a new task. |
-| Done | Never edited. The agent proposes a change request and opens it only on the person's yes: `changes/CR-NNN.md` (`feat: FEAT-NNN`), listed on the feature (`changes: [CR-NNN]`). Published (`--cr CR-NNN`), its tasks become new items linked to the done one. |
+| Done | Never edited. The agent proposes a change request and opens it only on the person's yes: `changes/CR-NNN.md` (`feat: FEAT-NNN`), listed on the feature (`changes: [CR-NNN]`). Published (`--cr CR-NNN`), its tasks become new items linked to the done one. Its text follows when they are done; the item stays as it was delivered. |
+| Several features | One change request. Its new items link to every done item it changes; a feature that is not done takes the text at the accept and is published again over its own item. |
 
 | Tracker | How a change request's task is linked to the done item |
 | --- | --- |
@@ -143,8 +144,8 @@ Two ways, chosen by what the session has. Both run the same confirmed operations
 | The Jira REST client (`PLAINSTORY_JIRA_SITE`, `_EMAIL`, `_TOKEN`) | a change request: `tracker_apply.py apply --cr CR-NNN --jira`; diagram PNGs of a session-tool publish: `record ... --jira` | `status_sync.py … --jira` |
 
 GitHub MCP: create or update the issue (with `type`), add it as a sub-issue of its parent.
-GitLab MCP: `save_work_item` with `parent_id` and `labels`. An operation with `link` is a change
-request's task: Jira "relates to" the named key; GitHub and GitLab one comment on it.
+GitLab MCP: `save_work_item` with `parent_id` and `labels`. An operation with `links` is a change
+request's task: per link, Jira "relates to" the named key; GitHub and GitLab one comment on it.
 
 The CLI path writes the same INTENT and RESULT lines to `.metadata/write-log.md` as Jira does.
 It uses the CLI's own login: never read, print or store a token.
