@@ -144,17 +144,8 @@ remote is set. Say `keep the spec local` or `make the process light` to change t
 ## Docs
 
 [Install](docs/install.md) · [Glossary](docs/glossary.md) · [Conventions](docs/conventions.md) ·
-[Security](docs/security.md) · [Sources](docs/sources.md) · [Changelog](CHANGELOG.md)
-
-## Working on Plainstory
-
-```sh
-make lint      # format check, Ruff, source and bundle checks
-make test      # unit and skill-library tests
-make console   # type-check and test the console (Node 24)
-```
-
-Shared code lives in `skills/_shared/` and is copied into each skill by `make format`.
+[Security](docs/security.md) · [Sources](docs/sources.md) · [Develop](docs/develop.md) ·
+[Changelog](CHANGELOG.md)
 
 ## License
 
