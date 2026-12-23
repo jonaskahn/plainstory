@@ -15,9 +15,9 @@ need no legacy register. Reuse existing IDs instead of re-baselining the project
 | 2. Import | ps-craft: `wiki_pull.py` or an export, then `bulk_import.py --dry-run`, then the real batch; scan and redaction decisions; counts reconciled | Consent to retain sensitive originals; which redactions stand. |
 | 3. Build the crosswalk | ps-craft: `baseline.py import-register <legacy register>`; `graph.py build` writes `.metadata/generated/CROSSWALK.tsv` and lists items unmatched on both sides | Whether an unmatched item is out of scope or a missing page. |
 | 4. Extract candidates | ps-craft: `candidates.py assign`, workers write `analysis/candidates/`, `candidates.py check` | Which accepted claims a person has reviewed. |
-| 5. Verify | `cite.py verify`, `candidates.py check`, `bulk_import` counts | None; fix what fails. |
-| 6. Record conflicts | `candidates.py conflicts`, then `record.py q new --raised-from CAND-...` with `affects`, ranked by items blocked | Who owns each question. |
-| 7. Shape | `baseline.py propose-grouping`, per group `reserve` and `brief`; ask: keep each legacy item as one feature or re-split by INVEST | The PO's split decision, with evidence. |
+| 5. Verify | ps-craft: `cite.py verify`, `candidates.py check`, `bulk_import` counts | None; fix what fails. |
+| 6. Record conflicts | ps-craft: `candidates.py conflicts`, then `record.py q new --raised-from CAND-...` with `affects`, ranked by items blocked | Who owns each question. |
+| 7. Shape | ps-craft: `baseline.py propose-grouping`, per group `reserve` and `brief`; ask: keep each legacy item as one feature or re-split by INVEST | The PO's split decision, with evidence. |
 | 8. Answer the questions | `record.py q answer ... --amend` creates a decision and any pending amendment | The decider's role, name and evidence. |
 | 9. Choose the first item | `start.py` shows a ranked shortlist with reasons; it is advice | The user names the item. |
 
