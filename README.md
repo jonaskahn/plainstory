@@ -5,16 +5,15 @@
 <h1 align="center">Plainstory</h1>
 
 <p align="center">
-  Business analysis skills for your coding agent.<br />
-  From raw notes to features your team can build, agreed with you first, kept as plain Markdown.
+  Turn scattered notes into features your team can build, agreed with you first.<br />
+  Business analysis skills for your coding agent, kept as plain Markdown.
 </p>
 
 <p align="center">
-  <a href="#why">Why</a> ·
-  <a href="#when-to-use-it">When</a> ·
-  <a href="#where-it-runs">Where</a> ·
-  <a href="#how-to-use-it">How</a> ·
+  <a href="#use-cases">Use cases</a> ·
+  <a href="#get-started">Get started</a> ·
   <a href="#the-four-skills">Skills</a> ·
+  <a href="#the-project-folder">Project folder</a> ·
   <a href="docs/install.md">Docs</a>
 </p>
 
@@ -33,47 +32,67 @@
 </p>
 
 <p align="center">
-  <img src="docs/diagrams/traditional-vs-plainstory.svg" alt="The usual way: an idea, meetings and chat, a ticket, the builder guesses, review finds the gap, rework, and again. With Plainstory: notes, Discover, the purpose agreed, features with criteria, you accept, tasks, the tracker or Markdown." width="100%" />
+  <img src="docs/diagrams/plainstory-banner.svg" alt="When: an idea needs shaping into features, a change needs writing down and tracing, or a team builds from Jira, GitHub or GitLab. Why: every decision lives in a file, nothing is built on an open question, and you approve the exact words that ship. How: share your notes, Discover, agree the purpose, write and review, approve the words, hand over tasks." width="100%" />
 </p>
 
-## Demo
+You talk; Plainstory listens, asks the right questions and writes it all down. You stay the one
+who decides: nothing counts until you approve the exact words.
 
-https://github.com/user-attachments/assets/88707ef3-d205-4041-a97b-2bf1fd80fccc
+## Use cases
 
-The demo is recorded with [Specwright](https://github.com/jonaskahn/specwright), the larger kit
-Plainstory is cut down from. Plainstory keeps its business analysis part and drops the developer
-and tester roles.
+<p align="center">
+  <img src="docs/diagrams/plainstory-use-cases.svg" alt="Four ways in. Shape a new idea: say start a spec for refunds. Make sense of documents: say import this folder. Change what was agreed: say change FEAT-004: refunds up to 30 days. Hand work to the team: say publish FEAT-004 to Jira." width="100%" />
+</p>
 
-## Why
+### Shape a new idea
 
-- **What was agreed gets lost.** It lives in meetings and chat, and the ticket holds a summary.
-  Plainstory writes every answer, decision and open question into a file.
-- **Builders guess the gaps.** A feature here has acceptance criteria, rules with examples and no
-  open business question before anyone builds it.
-- **Nobody can tell what was accepted.** You accept the exact text. A later edit shows as a
-  change, and every task traces back to a criterion.
+You have a rough idea and a deadline. Say `start a spec for the refunds flow`. Plainstory asks
+about the purpose, the people and what is still unknown, a few questions at a time, each with a
+suggested answer. You agree the purpose and the split into milestones; it writes each feature
+with acceptance criteria and has it reviewed before it reaches you.
 
-## When to use it
+**You get** features a team can build without guessing, and tasks that trace to each criterion.
 
-- You have an idea, notes, docs, tickets or mockups, and need features a team can build.
-- A product needs a change, and you want it written, reviewed and traced, not lost in a thread.
-- Your team works from Jira, GitHub or GitLab and wants the items written for it.
-- You want a picture of a flow, a group of features or a plan, drawn from what was agreed.
+### Make sense of a pile of documents
 
-Not for a one-line fix, and not for writing code: Plainstory stops at confirmed tasks.
+Specs, tickets, emails and mockups are scattered across folders. Say `import this folder`.
+Plainstory reads them in batches, scans them for secrets, and builds a map of what they say,
+where they agree and where they conflict. A conflict becomes a question for you, never a silent
+pick.
 
-## Where it runs
+**You get** one picture of the material, and every claim in a feature cited to its source.
 
-- **In your coding agent** (Claude Code, Codex, Cursor and the others the installer finds), as
-  four skills you talk to in plain words.
-- **In a project folder** of plain Markdown, beside your documents, never inside a code
-  repository. With Git, every step is committed.
-- **On your machine.** The console opens at `http://127.0.0.1:4173`, and nothing is sent anywhere
-  unless you publish to a tracker.
+### Change what was agreed
 
-## How to use it
+The refund window moves from 14 to 30 days. Say `change FEAT-004: refunds up to 30 days`.
+Plainstory checks where the feature stands. Not done yet, it is edited in place; already done, it
+proposes a change request and opens it on your yes. One change reaches every feature it touches,
+and you approve it once.
 
-### Install
+**You get** a clear record of what changed, why, and when you approved it.
+
+### Hand work to your team
+
+Your team builds from Jira, GitHub or GitLab. Say `publish FEAT-004 to Jira`. Plainstory shows a
+dry run first and writes nothing until your fresh yes. Later, `sync status from Jira` pulls the
+statuses back.
+
+**You get** tracker items written from the approved text, linked to their features.
+
+### See it as a picture
+
+A flow is easier to agree when people can see it. Say `draw FEAT-004` or `diagram the refunds
+group`. Plainstory draws it from the agreed text, in the style you choose, and asks whether and
+where to keep it.
+
+**You get** a clean SVG for the feature, and a PNG copy for the tracker when you publish.
+
+### Review and approve in the browser
+
+Say `open the console`. A local page shows every feature, its trace and the open decisions. You
+can answer questions, accept features and confirm tasks there; nothing leaves your machine.
+
+## Get started
 
 macOS and Linux:
 
@@ -93,48 +112,31 @@ With Node, through the skills CLI:
 npx skills add jonaskahn/plainstory -g
 ```
 
-The installers need neither Python nor Node, and ask which agents to install for. Run them again
-to upgrade. The skills need Python 3.10 or newer; the console also needs Node 24, which
-`ps-start` offers to install once you approve. Versions, branches and plugins:
-[docs/install.md](docs/install.md).
+The installers need neither Python nor Node, and ask which agents to install for (Claude Code,
+Codex, Cursor and the others they find). Run them again to upgrade. The skills need Python 3.10
+or newer; the console also needs Node 24, which `ps-start` offers to install once you approve.
+Versions, branches and plugins: [docs/install.md](docs/install.md).
 
-### A first session
+Then open your coding agent in the folder where your documents live and say:
 
 ```text
 start a spec for the refunds flow
 ```
 
-`ps-start` makes the project folder and asks what material you have. `ps-craft` then talks the
-idea through with you: the purpose, the people and the open questions, a few at a time, each with
-a suggested answer. You agree the purpose, then the split into features and milestones. Each
-feature is written, checked by an independent reviewer and accepted by you; its tasks follow.
-
-### Everyday phrases
-
-| You say | What happens |
-| --- | --- |
-| `continue` | Picks up where the project stands and runs until you need to decide. |
-| `import these docs` | Reads the material in batches and builds a map of it. |
-| `accept FEAT-001` | Accepts the exact text you reviewed; its tasks are confirmed next. |
-| `change FEAT-001: allow refunds up to 30 days` | Edits it in place, or proposes a change request when it is done. |
-| `draw FEAT-001`, `diagram the refunds group` | Draws a picture of it; you choose whether and where to keep it. |
-| `what is in m1` | Shows the milestone's features and where each stands. |
-| `open the console` | Opens the local console: answer questions, accept, confirm tasks. |
-| `publish FEAT-001 to Jira` | Shows a dry run, then publishes on your fresh yes. |
-| `sync status from Jira` | Pulls the statuses back, only when you ask. |
-
-The slash commands `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` and `/ps-continue` do the same.
-A technical concern is explained in plain words with a suggested approach: go ahead and it becomes
-a decision, park it and it stays an open question.
+`continue` always picks up where the project stands. The slash commands `/ps-start`,
+`/ps-craft`, `/ps-ship`, `/ps-view` and `/ps-continue` do the same.
 
 ## The four skills
 
 | Skill | What it does for you |
 | --- | --- |
-| `ps-start` | Finds or creates the project folder, takes your milestones or suggests a set, and routes every request to the skill that owns it. |
+| `ps-start` | Finds or creates the project folder, takes your milestones or suggests a set, and sends each request to the skill that owns it. |
 | `ps-craft` | Imports material, runs Discover, splits the scope, writes and reviews features, writes their tasks, records questions, decisions and changes, and draws pictures. |
-| `ps-ship` | Publishes accepted features and tasks to Jira, GitHub or GitLab, only when you ask, after a dry run and your yes. Pulls statuses back on request. |
+| `ps-ship` | Publishes approved features and tasks to Jira, GitHub or GitLab, only when you ask, after a dry run and your yes. |
 | `ps-view` | Opens the local console: Home, Features with a Trace tab, each feature, and Decisions. |
+
+A technical concern is explained in plain words with a suggested approach. Go ahead and it becomes
+a decision; park it and it stays an open question.
 
 ## The project folder
 
@@ -152,7 +154,8 @@ refund-portal/
 └── .metadata/            # registry, logs, generated data
 ```
 
-Each step ends with a commit, and a push when a remote is set.
+It lives beside your documents, never inside a code repository. With Git, every step is
+committed, and pushed when a remote is set.
 
 ## Settings
 
@@ -160,7 +163,7 @@ Each step ends with a commit, and a push when a remote is set.
 | --- | --- | --- |
 | Review depth | `light`: one critic reviewer | `make the process full` |
 | Flow | `auto`: runs on until you decide | `ask me before each step` |
-| Sign-off | `optional`: your accept is enough | `require formal sign-off` |
+| Sign-off | `optional`: your approval is enough | `require formal sign-off` |
 | Spec history | `shared`: committed and pushed | `keep the spec local` |
 | Diagram style | Field | `show me the drawing styles` |
 
