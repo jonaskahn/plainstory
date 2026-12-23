@@ -523,15 +523,15 @@ MATERIAL_QUESTION = {
 
 
 # Asked on a first run. `shared` is the default because a team then sees the spec; `local` is
-# for a person who wants the spec tracked but not pushed with the code. Switchable by script.
+# for a person who wants the spec tracked but not pushed with the repository. Switchable by script.
 REPO_QUESTION = {
     "q": "Where should the history of the spec live?",
     "options": [
-        "with the code: committed in this repository and pushed with it (a team shares it)",
+        "shared: committed in this repository and pushed with it (a team shares it)",
         "local only: its own git inside the project folder; an enclosing repository never sees "
         "it and nothing is pushed (publishing to a tracker still works)",
     ],
-    "default": "with the code: committed in this repository and pushed with it (a team shares it)",
+    "default": "shared: committed in this repository and pushed with it (a team shares it)",
     "sets": "workspace.py init --repo shared|local",
     "change_later": "workspace.py repo set shared|local (a script; no history is lost)",
 }

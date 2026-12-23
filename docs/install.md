@@ -198,7 +198,7 @@ Git is optional. `workspace.py init` works in a plain folder and skips every Git
 repository (worktrees included) it adds its `.gitignore` lines and makes no config changes or
 commits. A folder that joins a repository later gets those lines from `workspace.py refresh --apply`.
 With `workspace.py repo set local --apply` the
-spec keeps its own history in the project folder's own `.git`, hidden from the code repository through its
+spec keeps its own history in the project folder's own `.git`, hidden from the surrounding repository through its
 private `info/exclude`; checkpoints commit there and push nothing.
 New workspaces default to Markdown; existing destination preferences remain intact.
 

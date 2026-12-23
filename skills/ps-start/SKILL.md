@@ -77,7 +77,7 @@ issue.
    `workspace.py label list`. The root `INDEX.md` shows the same; never edit a board.
 7. **Spec history** (`spec_repo`; `_shared/references/checkpoint.md`). "Keep the spec local":
    `workspace.py repo set local` (dry run), `--apply` after a yes; `repo set shared` goes back.
-   Relay its warning when the code repository already tracks spec files; never run `git rm` or
+   Relay its warning when the surrounding repository already tracks spec files; never run `git rm` or
    `git add` yourself. Publishing works in both modes.
 
 ## Stop when
@@ -102,7 +102,7 @@ resulting state.
 | Adopt an existing repository or add a feature; discovery and reconciliation | ../ps-craft/references/repository-context.md |
 | The project folder; folders; boards; manifest fields | references/layouts.md; references/manifest-schema.md |
 | Groups, milestones, tags, rounds, waves, changes | _shared/references/chain.md |
-| Spec history with the code or local only; what git ignores | _shared/references/checkpoint.md |
+| Spec history shared or local only; what git ignores | _shared/references/checkpoint.md |
 | Step-back, reset, guarded transitions | _shared/references/lifecycle.md; scripts/transition.py --help |
 | Several items in one station | _shared/references/parallel-writers.md |
 | Hand-off details, stop rules; role boundary | _shared/references/handoff.md |

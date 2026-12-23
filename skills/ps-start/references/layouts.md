@@ -100,8 +100,8 @@ Across: `used by` (source → idea, feature), `became` (idea → features), `aff
 Authored files and the truth flat in `.metadata/` are tracked. Generated files, run-time
 files, boards (`INDEX.md`), and the review pack and brief are git-ignored (the project folder's
 own `.gitignore`, written by `workspace.py init`) and rebuilt on demand
-(`_shared/references/checkpoint.md`). The project folder is either part of the code repository
-(`shared`) or its own local repository that the code repository does not see (`local`);
+(`_shared/references/checkpoint.md`). The project folder is either part of the surrounding repository
+(`shared`) or its own local repository that the surrounding repository does not see (`local`);
 `scripts/workspace.py repo get|set` shows and switches it. With no repository around it, init
 makes the project folder its own.
 
@@ -114,6 +114,6 @@ makes the project folder its own.
   checkpoint.
 - An ID with another project's prefix (`API:FEAT-001`) names something outside this folder.
 - Never write outside the project folder unless asked. `workspace.py init` and `refresh --apply`
-  never create or change a repository `AGENTS.md`; that file belongs to the code repository. The document
+  never create or change a repository `AGENTS.md`; that file belongs to the repository around the project. The document
   map is the project's `GUIDE.md`.
 - `inputs/assets/` holds user-provided references; only the assets capability writes there.

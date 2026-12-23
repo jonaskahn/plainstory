@@ -1,9 +1,9 @@
-"""Where the history of the spec lives: with the code, or in its own local repository.
+"""Where the history of the spec lives: in the repository around it, or in its own local one.
 
     shared  the project folder (e.g. `<project>/`) is part of an enclosing repository. A
             checkpoint commits the spec there and, when a remote is set up, pushes it. The default.
     local   the project folder holds its own git repository. Checkpoints commit there, nothing is
-            pushed, and the code repository does not see the folder: it is listed in that
+            pushed, and the surrounding repository does not see the folder: it is listed in that
             repository's private `info/exclude`, never in its tracked `.gitignore`.
 
 The mode is what the files say: a spec root with its own `.git` is `local`. Nothing is stored
@@ -11,10 +11,10 @@ in a manifest, so the two can never disagree. `switch` goes either way by script
 nothing: going back to `shared` parks the local history under `.metadata/run/` and a later
 `local` picks it up again.
 
-The script never stages, commits, unstages or removes a file from either repository. When the
-code repository already tracks spec files, it prints the command that stops that and leaves the
-decision to a person. Publishing to a tracker (ps-ship) reads only files, so it works the same
-in both modes.
+The script never stages, commits, unstages or removes a file from either repository. When
+the surrounding repository already tracks spec files, it prints the command that stops that and
+leaves the decision to a person. Publishing to a tracker (ps-ship) reads only files, so it works
+the same in both modes.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def mode_of(root: Path) -> str:
 
 
 def outer_repo(root: Path) -> Path | None:
-    """The code repository around the spec root, when there is one."""
+    """The repository around the spec root, when there is one."""
     return gitignore.repo_top(root.resolve().parent)
 
 
@@ -115,7 +115,8 @@ def status(root: Path) -> dict[str, Any]:
 def _untrack_hint(root: Path, outer: Path, count: int) -> str:
     rel = root.resolve().relative_to(outer.resolve()).as_posix()
     return (
-        f"the code repository still tracks {count} spec file(s), so it keeps committing them. "
+        f"the surrounding repository still tracks {count} spec file(s), so it keeps committing "
+        "them. "
         f"To stop, a person runs: git -C {outer} rm -r --cached {rel} (the files stay on disk; "
         "this script never runs it)"
     )
@@ -141,7 +142,9 @@ def plan(root: Path, target: str) -> dict[str, Any]:
                 else "git init inside the spec folder (no commit, no remote)"
             )
         if outer and not _excluded(root, outer):
-            steps.append(f"add {_exclude_line(root, outer)} to the code repository's info/exclude")
+            steps.append(
+                f"add {_exclude_line(root, outer)} to the surrounding repository's info/exclude"
+            )
         if outer:
             tracked = _tracked_by_outer(root, outer)
             if tracked:
@@ -155,10 +158,10 @@ def plan(root: Path, target: str) -> dict[str, Any]:
             steps.append(f"park the local history at {PARKED} (kept, git-ignored)")
         if outer and _excluded(root, outer):
             steps.append(
-                f"remove {_exclude_line(root, outer)} from the code repository's info/exclude"
+                f"remove {_exclude_line(root, outer)} from the outer repository's info/exclude"
             )
         if not outer:
-            warnings.append("there is no code repository around the spec folder to share with")
+            warnings.append("there is no repository around the spec folder to share with")
     return {
         "from": current,
         "to": target,
@@ -176,7 +179,7 @@ def plan(root: Path, target: str) -> dict[str, Any]:
 def _set_exclude(root: Path, outer: Path, present: bool) -> None:
     path = _exclude_file(outer)
     if path is None:
-        raise SpecRepoError("cannot find the code repository's info/exclude")
+        raise SpecRepoError("cannot find the surrounding repository's info/exclude")
     line = _exclude_line(root, outer)
     lines = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
     if present and line not in lines:
@@ -219,6 +222,6 @@ def switch(root: Path, target: str, apply: bool = False) -> dict[str, Any]:
     report["next"] = (
         "run finish.py for ps-start: the checkpoint commits the spec in its own repository"
         if target == "local"
-        else "run finish.py for ps-start: the checkpoint commits the spec with the code"
+        else "run finish.py for ps-start: the checkpoint commits the spec in the outer repository"
     )
     return report

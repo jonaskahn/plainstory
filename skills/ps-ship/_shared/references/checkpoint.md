@@ -44,15 +44,15 @@ The checkpoint commits in whichever repository holds the spec folder
 
 | Mode | The spec folder | A checkpoint |
 | --- | --- | --- |
-| `shared` (default) | part of the code repository | commits there and pushes with the code |
-| `local` | its own git repository inside the project folder; the code repository lists the folder in its private `info/exclude` and never sees it | commits there; nothing is pushed unless a person adds a remote to that repository |
+| `shared` (default) | part of the surrounding repository | commits there and pushes with that repository |
+| `local` | its own git repository inside the project folder; the surrounding repository lists the folder in its private `info/exclude` and never sees it | commits there; nothing is pushed unless a person adds a remote to that repository |
 
     workspace.py repo set local            # dry run
     workspace.py repo set local --apply    # after the owner's yes; `shared` goes back
 
 `workspace.py` is ps-start's script. The switch loses nothing: going back to `shared` parks
 the local history under `.metadata/run/local/`, and a later `local` restores it. It never
-stages, commits or removes a file. When the code repository already tracks spec files, it
+stages, commits or removes a file. When the surrounding repository already tracks spec files, it
 prints the `git rm -r --cached` command and leaves running it to a person. The owner chooses
 the mode. Publishing (ps-ship) reads files only, so it works in both.
 

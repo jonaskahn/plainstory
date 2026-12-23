@@ -1,4 +1,4 @@
-"""The spec history lives with the code, or in its own local repository. Real git."""
+"""The spec history lives in the repository around it, or in its own local one. Real git."""
 
 import io
 import json

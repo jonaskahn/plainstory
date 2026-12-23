@@ -716,8 +716,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "--repo",
         default="shared",
         choices=["shared", "local"],
-        help="shared: the spec is committed with the code; local: its own git inside the spec "
-        "folder, hidden from the code repository",
+        help="shared: the spec is committed in the outer repository; local: its own git inside the "
+        "spec folder, hidden from the outer repository",
     )
     rep = sub.add_parser(
         "repo",

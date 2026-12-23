@@ -38,10 +38,10 @@ Defaults are recommendations only.
    terms (other people's money, a legal or contract duty, personal data, safety, data that
    cannot be restored, several teams building from one feature); otherwise light. A small tool
    can need full; a large product's small change can be light.
-5. Where the spec history lives (`--repo`): with the code (`shared`, the default: committed
+5. Where the spec history lives (`--repo`): in the repository around it (`shared`, the default: committed
    and pushed with the repository, so a team sees it) or local only (`local`: its own git
-   inside the project folder, hidden from the code repository, nothing pushed). Recommend shared
-   unless the user says the spec must not go to the remote with the code. Publishing to a
+   inside the project folder, hidden from the surrounding repository, nothing pushed). Recommend shared
+   unless the user says the spec must not go to the remote with the repository. Publishing to a
    tracker works in both. Switchable later (`workspace.py repo set`). Outside Git this is not
    asked.
 6. Name, folder and scope: propose them from the message ("Coffee pre-order", folder
