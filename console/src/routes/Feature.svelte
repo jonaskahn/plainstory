@@ -149,11 +149,12 @@
       {#if requests.length}
         <section class="card pad-md" aria-label="Change requests">
           <b class="kind"><Icon name="edit" />Change requests</b>
-          <p class="sub">The feature is done on the tracker, so it stays as it was. Each request carries the change with its own criteria and tasks.</p>
+          <p class="sub">A request carries one change, to this feature and to others that need it. The text here follows: at once when you say yes, or when the change is delivered if this feature is already done.</p>
           {#each requests as request (request.id)}
             <div class="lnk">
               <div><Ident id={request.id} /> <span class="pill">{CR_STAGE_WORD[request.stage]}</span>{#if request.taskCount}<span class="sub"> · Done {request.doneTasks}/{request.taskCount}</span>{/if}</div>
               <span>{request.title}</span>
+              {#if (request.features?.length ?? 0) > 1}<span class="sub">Also changes {#each request.features.filter((x) => x !== f.id) as other (other)}<Ident id={other} /> {/each}</span>{/if}
               {#if request.next}<span class="sub">Next: {request.next}</span>{/if}
               {#each request.blockers as b (b)}<span class="sub"><Icon name="warn" size="sm" /> {b}</span>{/each}
             </div>

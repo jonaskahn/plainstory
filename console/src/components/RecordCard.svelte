@@ -10,7 +10,7 @@
 
   let { r }: { r: Rec } = $props();
   const ICON: Record<string, string> = { q: 'help', dec: 'link', idea: 'flag', cr: 'edit' };
-  /** A change request nested in a feature done on the tracker: its own accept and tasks. */
+  /** A change request with its own accept and tasks. */
   const nested = $derived(r.kind === 'cr' ? [...app.model.changes.values()].flat().find((c) => c.id === r.id) : undefined);
   const crAction = $derived(nested?.stage === 'accept' && nested.acceptState !== 'fresh' ? 'cr-accept' : nested?.stage === 'tasks' && nested.tasksState === 'unconfirmed' ? 'cr-tasks-confirm' : null);
   const tone = $derived(r.open ? 'warn' : ['recorded', 'accepted', 'answered', 'applied', 'agreed'].includes(r.status ?? '') ? 'ok' : '');

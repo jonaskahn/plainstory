@@ -715,17 +715,18 @@ def build(seed: int) -> dict[str, dict]:
     }
     history = demo_history(example, shown)
     sort = lambda rows, *k: sorted(rows, key=lambda r: tuple(r[x] for x in k))  # noqa: E731
-    # One nested change request on the first built feature, so the console shows the CR lane.
+    # One change request of the first built feature and another one, so the console shows both.
     built = next(f for f in sort(features, "id") if f["state"] == "done")
     feat = built["id"].split(":")[1]
     cr = f"{scope}:CR-900"
-    built["changeIds"] = [cr]
+    other = next(f for f in features if f is not built)
     for f in features:
-        f.setdefault("changeIds", [])
+        f["changeIds"] = [cr] if f in (built, other) else []
     changes = [
         {
             "id": cr,
             "feature": built["id"],
+            "features": [built["id"], other["id"]],
             "scope": scope,
             "title": "Also refund the shipping fee",
             "status": "approved",
@@ -737,6 +738,7 @@ def build(seed: int) -> dict[str, dict]:
             "taskCount": 2,
             "doneTasks": 0,
             "criteria": [f"{scope}:CR-900-AC-1"],
+            "changes": [f"{scope}:CR-900-AC-1"],
             "mustNotChange": [f"{scope}:AC-{feat.split('-')[1]}-1"],
             "tasks": [],
             "blockers": [],

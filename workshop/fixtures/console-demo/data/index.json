@@ -17,8 +17,8 @@
   },
   "features.json": {
    "owner": "ps-start",
-   "sha256": "sha256:430d399c559a98cb600389f3381e6e052e559e6cafa393952769a43dfa8679ec",
-   "bytes": 16298,
+   "sha256": "sha256:66aa235946da89ca4223b92a3ba14e626967dcebd29d6647a569e7be0cfffeb2",
+   "bytes": 16407,
    "rows": 23,
    "inputsDigest": "sha256:demo"
   },
@@ -82,5 +82,5 @@
  "idleAfterDays": 14,
  "layout": "folder",
  "mode": "project",
- "digest": "sha256:51c28f3d59c823a169688a2fae5a8c89e99032bad25c3c8f403959ea727b140f"
+ "digest": "sha256:6a9eb3fa9f8cc19ed96c889c65110dec73b0120f0ca7993f04e8f40c7f41619f"
 }

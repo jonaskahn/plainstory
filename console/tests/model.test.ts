@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadAll } from '../src/lib/data/loader';
-import { age, agentActive, agentHue, agentMark, buildModel, splitId, stageOf, summarize, taskTitle, type Feature, type Task } from '../src/lib/model';
+import { age, agentActive, agentHue, agentMark, buildModel, splitId, stageOf, summarize, taskTitle, type Feature, type Rec, type Task } from '../src/lib/model';
 import { serve, serveDemo } from './golden';
 
 describe('the model of the trace project', async () => {
@@ -85,6 +85,14 @@ describe('the model of the demo project', async () => {
     const f = m.byId.get(feature) as Feature;
     expect(f.stage).toBe('done');
     expect(m.groups.find((g) => g.key === f.groupKey)!.round).not.toBe('features');
+  });
+
+  it('shows one request under every feature it changes, and asks for it once', () => {
+    const [request] = [...m.changes.values()][0];
+    expect(request.features.length).toBe(2);
+    expect([...m.changes.keys()].sort()).toEqual([...request.features].sort());
+    expect(m.decisions.filter((d) => d.id === request.id).length).toBe(1);
+    expect((m.byId.get(request.id) as Rec).affects).toEqual(request.features);
   });
 
   it('loads the one project with its groups in work order', () => {

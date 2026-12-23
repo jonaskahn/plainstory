@@ -7,7 +7,7 @@ import type { ActivityAgents, ActivityHistory, ActivityRow, FeaturesChanges, Fea
 import type { Loaded } from './data/loader';
 import { natural, naturalById } from './order';
 
-/** A change request nested inside a feature that is done on the tracker: its own accept and tasks. */
+/** A change request of one feature or several: its own accept and tasks. */
 export type ChangeRequest = FeaturesChanges;
 export const CR_STAGE_WORD: Record<FeaturesChanges['stage'], string> = { accept: 'Waits for your yes', tasks: 'Tasks to confirm', build: 'In delivery', done: 'Done', withdrawn: 'Withdrawn' };
 
@@ -185,7 +185,7 @@ export interface Model {
   criteria: Criterion[];
   tasks: Task[];
   records: Rec[];
-  /** Nested change requests, by the feature they live in. */
+  /** Change requests, by each feature they change. */
   changes: Map<string, ChangeRequest[]>;
   decisions: Decision[];
   activity: ActivityRow[];
@@ -325,7 +325,10 @@ export function buildModel(d: Loaded): Model {
   for (const t of tasks) tasksOf.set(t.feature, [...(tasksOf.get(t.feature) ?? []), t.id]);
 
   const changes = new Map<string, ChangeRequest[]>();
-  for (const c of d.data.features?.changes ?? []) changes.set(c.feature, [...(changes.get(c.feature) ?? []), c]);
+  for (const c of d.data.features?.changes ?? []) {
+    // One request can change several features; it shows under each of them.
+    for (const f of new Set([c.feature, ...(c.features ?? [])])) changes.set(f, [...(changes.get(f) ?? []), c]);
+  }
   for (const list of changes.values()) list.sort(naturalById);
 
   const records: Rec[] = recordRows.map((r) => ({
@@ -346,7 +349,7 @@ export function buildModel(d: Loaded): Model {
   const recordIds = new Set(records.map((r) => r.id));
   for (const c of d.data.features?.changes ?? []) {
     if (recordIds.has(c.id)) continue;
-    records.push({ id: c.id, kind: 'cr', scope: c.scope, title: c.title, status: c.status, affects: [c.feature], blocking: false, stage: null, open: c.stage === 'accept' || c.stage === 'tasks', since: c.created, path: c.path, pendingIn: [] });
+    records.push({ id: c.id, kind: 'cr', scope: c.scope, title: c.title, status: c.status, affects: c.features ?? [c.feature], blocking: false, stage: null, open: c.stage === 'accept' || c.stage === 'tasks', since: c.created, path: c.path, pendingIn: [] });
   }
   for (const i of d.data.features?.ideas ?? []) {
     records.push({
@@ -441,7 +444,8 @@ export function buildModel(d: Loaded): Model {
     else if (f.stage === 'shape') decisions.push({ ...common, kind: 'split', action: 'accept-slice', verb: 'Accept slice', first: null });
     else if (f.row.featureState === 'confirmed' && f.row.tasksState === 'unconfirmed') decisions.push({ ...common, kind: 'confirm', action: 'tasks-confirm', verb: 'Confirm tasks', first: f.gaps ? { id: null, text: `${f.gaps} criteria have no task` } : null });
     for (const c of changes.get(f.id) ?? []) {
-      const cr = { id: c.id, scope: c.scope, group: f.group, title: c.title, blocking: false, since: c.created, frees: 1 };
+      if (c.feature !== f.id) continue; // asked once, under the feature it is kept with
+      const cr = { id: c.id, scope: c.scope, group: f.group, title: c.title, blocking: false, since: c.created, frees: c.features?.length ?? 1 };
       if (c.stage === 'accept' && c.acceptState !== 'fresh') decisions.push({ ...cr, kind: 'change', action: 'cr-accept', verb: 'Say yes', first: c.blockers.length ? { id: null, text: c.blockers[0] } : null });
       else if (c.stage === 'tasks' && c.tasksState === 'unconfirmed') decisions.push({ ...cr, kind: 'changeTasks', action: 'cr-tasks-confirm', verb: 'Confirm tasks', first: null });
     }

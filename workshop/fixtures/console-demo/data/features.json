@@ -624,6 +624,10 @@
   {
    "id": "SHOP:CR-900",
    "feature": "SHOP:FEAT-001",
+   "features": [
+    "SHOP:FEAT-001",
+    "SHOP:FEAT-002"
+   ],
    "scope": "SHOP",
    "title": "Also refund the shipping fee",
    "status": "approved",
@@ -635,6 +639,9 @@
    "taskCount": 2,
    "doneTasks": 0,
    "criteria": [
+    "SHOP:CR-900-AC-1"
+   ],
+   "changes": [
     "SHOP:CR-900-AC-1"
    ],
    "mustNotChange": [
