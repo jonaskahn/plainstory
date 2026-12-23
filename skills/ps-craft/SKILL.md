@@ -238,7 +238,7 @@ around it (`handoff.md`, "Hand back").
 | When a diagram is drawn at each step; SVG and PNG twin | _shared/references/capabilities/visuals.md |
 | Existing repository docs, new features and reconciliation | references/repository-context.md |
 | Writing ACs, rules, NFR thresholds | references/ac-writing.md; references/ears.md; references/business-rules.md; references/nfr-defaults.md |
-| Drawing (chip says needs or check) | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md |
+| Drawing (chip says needs or check); its style | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md; scripts/drawing_style.py |
 | Source provenance, original bytes | scripts/provenance.py --help |
 | Diagram render and embed; PNG twins for the tracker (`render_diagram.py png`, exit 3 = ask) | scripts/render_diagram.py --help; scripts/embed_diagram.py --help; references/illustration-need.md (Embedding) |
 | Debate roles, lenses and personas picked per feature, the reviewer's reply, rounds, severity, independence | references/debate.md |

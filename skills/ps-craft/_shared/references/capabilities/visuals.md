@@ -35,3 +35,6 @@ see: shorten or split it before embedding. Every diagram kind has two versions: 
 Markdown embeds, and a PNG twin for trackers, made only before a publish or by
 `render_diagram.py png` (never on every draw). Escape external text before putting it in
 HTML. Generated diagrams are offline.
+
+How pictures look is the person's choice, saved as `diagrams.style` in project.yaml: ps-craft's
+scripts/drawing_style.py recommends, previews, saves and redraws (references/style.md).

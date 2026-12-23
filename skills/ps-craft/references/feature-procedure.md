@@ -62,7 +62,9 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    - **needs illustration**: draw and embed. Pick a type from references/type-picker.md
      (behaviour-dominant: references/semantic-patterns.md first), read its references/type-*.md
      (a type this build lacks → nearest listed type or a paragraph), write the JSON spec to
-     `diagrams/FEAT-NNN.<type>.json` with the feature's AC and BR IDs in `spec_ids`, and render
+     `diagrams/FEAT-NNN.<type>.json` with the feature's AC and BR IDs in `spec_ids`.
+     At the project's first picture the person picks a style (`scripts/drawing_style.py show`, then
+     references/style.md, "Who chooses"); it never holds the work up. Render
      `scripts/render_diagram.py diagrams/FEAT-NNN.<type>.json diagrams/FEAT-NNN.<type>.svg`
      (exit 3: keep the paragraph; exit 4: shorten or split, then render again; --list-types;
      contract references/style.md, motion references/motion.md). Check the SVG with scripts/check_borders.py and
