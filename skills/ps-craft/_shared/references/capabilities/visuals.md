@@ -30,7 +30,8 @@ references/type-*.md entry. Run ps-craft's scripts/render_diagram.py with absolu
 and approved output paths. Draw .svg by default and embed it in the feature with
 ps-craft's scripts/embed_diagram.py; .html is an optional companion for the exact data
 table and local navigation, never the only file. Run ps-craft's scripts/check_borders.py and
-scripts/check_offline.py on every artifact. Every diagram kind has two versions: the SVG the
+scripts/check_offline.py on every artifact. Exit 4 means the drawing has faults a reader will
+see: shorten or split it before embedding. Every diagram kind has two versions: the SVG the
 Markdown embeds, and a PNG twin for trackers, made only before a publish or by
 `render_diagram.py png` (never on every draw). Escape external text before putting it in
-HTML. Generated diagrams are offline with full borders, outlines, tints or shadows.
+HTML. Generated diagrams are offline.
