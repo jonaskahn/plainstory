@@ -1,6 +1,6 @@
 ---
 name: ps-craft
-description: "Turns raw material (notes, docs, tickets, mockups, a legacy register) into features with acceptance criteria and their tasks, plus questions, decisions, change requests and diagrams. Works through conversation: discover the need, split it into groups and milestones, write each feature, review it for the owner's accept, then write and confirm its tasks. Explains technical concerns in plain words with a suggested approach and records the owner's choice. Use when importing material, shaping an idea, writing, reviewing or changing a feature (FEAT-001), splitting tasks, or drawing a diagram. Runs through confirmed tasks unless a step is named. Do NOT use for publishing to Jira, GitHub or GitLab or syncing status (use ps-ship), opening the console (use ps-view), or writing code."
+description: "Turns raw material (notes, docs, tickets, mockups, a legacy register) into features with acceptance criteria and their tasks, plus questions, decisions, change requests and diagrams. Works through conversation: discover the need, split it into groups and milestones, write each feature, review it for the owner's accept, then write and confirm its tasks. Explains technical concerns in plain words with a suggested approach and records the owner's choice. Use when importing material, shaping an idea, writing, reviewing or changing a feature (FEAT-001), splitting tasks, or drawing a diagram or illustration when asked (\"draw FEAT-004\", \"diagram the refunds group\"). Runs through confirmed tasks unless a step is named. Do NOT use for publishing to Jira, GitHub or GitLab or syncing status (use ps-ship), opening the console (use ps-view), or writing code."
 ---
 
 # ps-craft
@@ -166,6 +166,14 @@ edited feature makes its tasks stale. A DEC applies to
 the features it affects and everything below; update each layer top down and confirm it
 again until `chain.py status` shows nothing stale or pending.
 
+## Draw on request
+
+When the person asks for a picture ("draw FEAT-004", "diagram the refunds group", "sketch the
+idea"), at any step: `references/draw-on-request.md`. `scripts/draw_request.py target` says what
+it is of and how it is kept; it is drawn into `.metadata/run/draw/` and kept by
+`draw_request.py save`. A draft feature's picture is shown at once; anything else is kept where
+the person says. It never holds an accept, tasks or a publish.
+
 ## Changes
 
 `record.py change --of FEAT-NNN --title "<the change>" --why "<why>"` reads the state and
@@ -239,6 +247,7 @@ around it (`handoff.md`, "Hand back").
 | When a diagram is drawn at each step; SVG and PNG twin | _shared/references/capabilities/visuals.md |
 | Existing repository docs, new features and reconciliation | references/repository-context.md; scripts/discover_docs.py --help |
 | Writing ACs, rules, NFR thresholds | references/ac-writing.md; references/ears.md; references/business-rules.md; references/nfr-defaults.md |
+| Drawing asked for by the person: target, type, saving | references/draw-on-request.md; scripts/draw_request.py --help |
 | Drawing (chip says needs or check); its style | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md; scripts/drawing_style.py |
 | Source provenance, original bytes | scripts/provenance.py --help |
 | Diagram render and embed; PNG twins for the tracker (`render_diagram.py png`, exit 3 = ask) | scripts/render_diagram.py --help; scripts/embed_diagram.py --help; references/illustration-need.md (Embedding) |

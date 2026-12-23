@@ -1,6 +1,7 @@
 # Pick the type that answers the question
 
-Run `scripts/illustration_check.py FEAT-NNN` first.
+Run `scripts/illustration_check.py FEAT-NNN` first. A picture the person asked for skips the chip
+(`references/draw-on-request.md`), and a type they named wins over this table.
 
 - **needs illustration** → pick a type below and draw.
 - **no illustration** → write the paragraph. A dismissal already records the reason.

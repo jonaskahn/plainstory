@@ -17,7 +17,8 @@ Only ps-craft draws. Two things start a drawing:
   when it says a picture is needed (complex behaviour, state transitions, meaningful UI
   relationships) or a picture is stale. In review, report the chip; a warning does not block the
   accept. Repair a stale picture within scope before the final hash.
-- The person's request, at any step, whatever the chip says.
+- The person's request, at any step, whatever the chip says (ps-craft's
+  references/draw-on-request.md and scripts/draw_request.py).
 
 Discover, Shape and Tasks draw nothing on their own; they read a picture when one exists.
 Publish (ps-ship) never draws: it checks the referenced pictures before the final dry run and

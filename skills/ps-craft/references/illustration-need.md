@@ -84,7 +84,8 @@ A reason is required. An empty reason is not a dismissal.
 
 The chip counts; it cannot judge. Before drawing, finish this sentence: "After this picture the
 reader knows that ...". The rest of the sentence becomes the title. No sentence, no picture:
-dismiss it with that reason.
+dismiss it with that reason. A picture the person asked for is drawn whatever the chip says
+(`references/draw-on-request.md`); without the sentence, ask what they want to see.
 
 After drawing, cover the picture and read the feature. If nothing got harder to follow, the picture
 repeats the text; remove it or draw the part the text does not carry.
