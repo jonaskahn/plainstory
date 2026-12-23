@@ -8,7 +8,7 @@ runs more items at once. Each item is checked and shown the moment it finishes. 
 ## When
 
 - Use a run for 2+ items: reserved features to specify, accepted features to write tasks
-  for, submitted features to prepare for review. For review the workers only check; accepts stay with the lead (ps-craft SKILL.md, step 6).
+  for, submitted features to prepare for review. For review the workers only check; accepts stay with the lead (ps-craft SKILL.md, step 5).
 - Stay outside a run for one item, an amendment of published text (CR and snapshot gate) or
   an ambiguous scope. Say which, in one line.
 - Workers on items that share a decision wait until the lead records it. No two workers
