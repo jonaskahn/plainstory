@@ -10,7 +10,8 @@ while a check fails. Before asking for review, check:
 - At least two ACs with concrete G/W/T examples. Every rule branch, error row and boundary
   input is covered. Withdrawn IDs stay tombstoned. A catalogue import is sized by
   `compile_feature.py split` (3–7 criteria, one actor, one screen).
-- Rules carry key numbers and a worked example. NFRs state a condition and a method.
+- Rules carry key numbers, and a worked example or a criterion that names them. NFRs state a
+  condition and a method.
 - UI names its states; a feature with no UI has no UI/UX section. Every supplied mockup, Figma link,
   screenshot or diagram is in `assets:` and in the UI/UX Visuals list.
 - Dependencies are real IDs. Cross-scope IDs are qualified.

@@ -137,6 +137,20 @@ def promote(draft_path: Path, scope_id: str, manifest: Path, evidence: Evidence)
     return _record(original, result["signoff"], invalidation)
 
 
+def rules_without_example(rules: str, criteria: str) -> list[str]:
+    """Rules nobody can check by example: no `Example:` on the rule, and no criterion, table row
+    or table heading that names it. Each is returned as its first words."""
+    found = []
+    for item in re.split(r"\n(?=\s*[-*] (?:\*\*)?BR-)", rules):
+        text = item.strip().lstrip("-* ").replace("**", "")
+        if not text or text.lower().startswith("none") or re.search(r"\bExample:\s*\S", text, re.I):
+            continue
+        rule = re.match(r"BR-\d{3}", text)
+        if rule is None or not re.search(rf"\b{rule.group(0)}\b", criteria):
+            found.append(" ".join(text.split()[:6]))
+    return found
+
+
 def _write_dor(draft_path: Path, text: str) -> None:
     """Write the readiness checklist beside the feature and refuse when a check fails."""
     _, body = frontmatter.split(text)
@@ -156,7 +170,10 @@ def _write_dor(draft_path: Path, text: str) -> None:
     # A business objective is checked at publish (L-005), not here.
     checks = [
         ("At least two acceptance criteria", len(ac) >= 2),
-        ("Rules have a worked example", absent_or(rules, "Example:" in rules)),
+        (
+            "Rules have a worked example or a criterion that names them",
+            not rules_without_example(rules, section("Acceptance criteria")),
+        ),
         ("Non-functional states a measure", absent_or(nfr, any(c.isdigit() for c in nfr))),
         (
             "UI names the four states",

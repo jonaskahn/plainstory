@@ -144,6 +144,15 @@ class RuleTests(unittest.TestCase):
     def test_l011(self):
         self.check_rule("L-011", doc(GOOD.replace("Example:", "Illustration:")))
 
+    def test_l011_a_criterion_that_names_the_rule_is_its_example(self):
+        text = GOOD.replace("Example:", "Illustration:")
+        text = text.replace("## Business rules\n- ", "## Business rules\n- BR-777 ")
+        self.assertIn("- BR-777 ", text)
+        self.check_rule("L-011", doc(text))
+        page = doc(text.replace("### AC-001-1 — ", "### AC-001-1 — BR-777 ", 1))
+        found = {f.rule for f in lint.lint_document(page, self.context([page]))}
+        self.assertNotIn("L-011", found)
+
     def test_l012(self):
         self.check_rule(
             "L-012", doc(GOOD.replace("States: default, empty, loading, error.", "A form."))
