@@ -4,6 +4,32 @@ Features, briefs, tasks and records are read by the owner, the team and coding
 agents. Write so a person can review it in one pass and an agent can act on it without
 guessing or spending tokens on filler. Both want the same thing: one meaning per line.
 
+## Before you write a line
+
+Terse lines make a sentence short. These questions decide whether it is written at all:
+
+1. **Who reads it, and what do they do with it?** The owner accepts or refuses. The team builds,
+   tests and supports. A line that helps none of them is left out.
+2. **Where does this fact live already?** Each fact has one home; everywhere else names its ID.
+
+   | Fact | Home |
+   | --- | --- |
+   | A value, limit, date rule or rounding | the business rule |
+   | What a person sees in one case | the criterion |
+   | Why the work matters, and what the owner settled | the idea brief, its Decisions table, or a DEC |
+   | What the team needs to know and cannot see elsewhere | Context |
+   | What has to be done | the task; it names the criterion and never retells it |
+
+   Two features that state one rule differently are a conflict, not a repeat: show the owner both
+   texts and ask which one holds.
+3. **Can it be seen instead of read?** Cases of one shape are one table. A path with branches is
+   one picture. Neither is then told again in prose.
+4. **What happens if it goes?** Delete it and read on. If the owner would decide the same and the
+   team would understand the same, it stays deleted.
+
+Length follows the size of the work. A rename is a few lines. Never fill a template to look
+complete.
+
 ## Rules
 1. One fact per line. Short declarative sentences. Imperative for instructions.
 2. Concrete values, not adjectives: "≤ 300 ms p95 at 50 rps", not "fast".
@@ -16,7 +42,8 @@ guessing or spending tokens on filler. Both want the same thing: one meaning per
 7. Unknowns are explicit: `UNKNOWN` or a Q-NNN link. Never a vague placeholder or "TBD".
 8. Lists over paragraphs when items are parallel. Tables for decision logic.
 9. Keep required template sections. Drop an optional one that would be empty; no filler.
-10. Do not repeat across sections. The `summary:` line summarises; the feature holds the contract once.
+10. Do not repeat across sections (Before you write a line). The `summary:` line summarises; the
+    feature holds the contract once. Lint warns (L-088, L-090).
 11. Shorten by cutting words, never conditions. Keep every not, never, no, only, except,
     unit and limit; a dropped negation costs more than every word saved.
 12. Payload is copied, not retyped: IDs, hashes, commands, paths, field names, numbers and
