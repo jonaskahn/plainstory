@@ -41,11 +41,12 @@ there is used; several are an ask (exit 3) that lists them, answered with `--cwd
     ├─ questions/        Q-NNN--<slug>.md
     ├─ decisions/        DEC-NNN--<slug>.md
     ├─ changes/          CR-NNN--<slug>.md (in place); CR-NNN.md with its own `## Tasks` for a feature done on the tracker
+    ├─ console/          the local console ps-view builds (git-ignored, never evidence)
     └─ .metadata/        machine truth; no board
 
 Other record kinds (amendments, risks) follow the same flat pattern. Nothing outside these
 folders is read as evidence; `graph build` and the quality gate report any other top-level
-folder (list extras in the manifest `ignore_folders`).
+folder but `console/` (list extras in the manifest `ignore_folders`).
 
 | Folder | Owner |
 | --- | --- |
@@ -54,6 +55,7 @@ folder (list extras in the manifest `ignore_folders`).
 | `features/<group>/FEAT-NNN.md` the feature and its tasks | ps-craft |
 | `diagrams/`, `review/` | ps-craft |
 | `questions/`, `decisions/`, `changes/` | `record.py`, ps-craft |
+| `console/` | ps-view |
 | `.metadata/` | shared scripts. Tracked: registry, asset registry, write log, scan decisions, provenance, `READ-FIRST.md`. `generated/` and `run/` are git-ignored (`_shared/references/graph-model.md`) |
 
 A feature is one file. Everything above `## Tasks` is the feature: the feature gate hashes only
