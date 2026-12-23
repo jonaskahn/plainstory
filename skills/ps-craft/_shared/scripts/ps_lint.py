@@ -39,6 +39,7 @@ from kitlib import (  # noqa: E402
     paths,
     progress,
     review,
+    rtm,
     schema,
     tables,
     task_validation,
@@ -756,8 +757,11 @@ def lint_document(doc, ctx):
                 if line.startswith("### ") and not re.match(r"### AC-\d{3}-\d+\b", line):
                     emit("L-017", "acceptance heading needs a numbered AC ID", number)
         for acid, ac in doc.ac.items():
+            # A step opens its line; the same word inside a sentence is only a word.
             positions = [
-                re.search(rf"\b{word}\b", ac.text, re.I) for word in ("Given", "When", "Then")
+                re.search(rf"^\s*(?:[-*]\s+)?(?:\*\*)?{word}\b", ac.text, re.I | re.M)
+                or re.search(rf"\b{word}\b", ac.text)
+                for word in ("Given", "When", "Then")
             ]
             unanswered = re.search(r"unanswered \(Q-\d{3}\)", ac.text)
             if unanswered and positions[1] is None:
@@ -1034,9 +1038,12 @@ def definitions_for(docs, scope):
         if doc.spec_id:
             defined.add(ids.qualify(scope, doc.spec_id))
         if not doc.snapshot:
-            defined.update(
-                ids.qualify(scope, acid) for acid in [*doc.ac, *ids.tombstones(doc.body)]
-            )
+            stated = [*doc.ac, *ids.tombstones(doc.body)]
+            if doc.feature_doc:
+                # A feature defines the rules it states and the tasks it holds; neither waits for
+                # a registry row or a rebuild.
+                stated += [*rtm.rule_texts(doc.body), *markdown.task_blocks(doc.body)]
+            defined.update(ids.qualify(scope, item) for item in stated)
     return defined
 
 
@@ -1297,6 +1304,9 @@ def graph_findings(ctx):
     for e in built.edges:
         if not e.src.startswith(prefix) or e.cls == "mentioned":
             continue
+        rule = e.dst.split(":")[-1].startswith(("BR-", "NFR-")) and e.dst in ctx.definitions
+        if e.rel == "implements" and e.res == "unresolved" and rule:
+            continue  # stated in a feature; the registry row comes with the next rebuild
         if e.rel == "implements" and e.res in ("unresolved", "withdrawn"):
             add(
                 "L-048", "error", e.file, e.line, f"task traces to {e.dst}, which is {e.res}", e.src

@@ -131,7 +131,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
      open questions or unresolved conflicts, every assumption labelled and owner-accepted.
      Not clear → ask now, or back to Discover.
 5. **Review.** No feature named → every row of `graph.py board --station review --format
-   json`. Machine gates first: `_shared/scripts/ps_lint.py --gate review` and DoR; a failing
+   json`. Machine gates first: `_shared/scripts/ps_lint.py --root . --gate review` and DoR; a failing
    gate sends the item back to step 4. Then the independent review (`references/debate.md`);
    `debate.py` reads the depth and briefs the core reviewers it calls for. Pick up to three lenses and up to
    two personas (`persona:<role>`, someone from the idea brief's People, walking the criteria in

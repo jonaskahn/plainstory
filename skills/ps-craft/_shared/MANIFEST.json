@@ -109,7 +109,7 @@
   "scripts/kitlib/writelog.py": "b629d92865f8",
   "scripts/parallel_guard.py": "4b18e629b5e8",
   "scripts/ps_links.py": "12d94f2aa2b8",
-  "scripts/ps_lint.py": "dfdbea34f972",
+  "scripts/ps_lint.py": "3e2201959a9a",
   "scripts/recap.py": "9acb48f9859d",
   "scripts/record.py": "e75b7f85c10b",
   "scripts/runtime-pins.tsv": "171edd1c7961",

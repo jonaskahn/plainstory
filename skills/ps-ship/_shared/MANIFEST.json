@@ -93,7 +93,7 @@
   "scripts/kitlib/waves.py": "46838d8f7735",
   "scripts/kitlib/workspace.py": "bcd5264c182f",
   "scripts/kitlib/writelog.py": "b629d92865f8",
-  "scripts/ps_lint.py": "dfdbea34f972",
+  "scripts/ps_lint.py": "3e2201959a9a",
   "scripts/recap.py": "9acb48f9859d",
   "scripts/runtime-pins.tsv": "171edd1c7961",
   "scripts/runtime.ps1": "281e0cb83ce5",
