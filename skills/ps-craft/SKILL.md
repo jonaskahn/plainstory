@@ -237,7 +237,7 @@ around it (`handoff.md`, "Hand back").
 | Citations: stamp, quote, verify, rebase | _shared/references/capabilities/citations.md |
 | Lint gates, exit codes, findings | _shared/references/capabilities/quality.md |
 | When a diagram is drawn at each step; SVG and PNG twin | _shared/references/capabilities/visuals.md |
-| Existing repository docs, new features and reconciliation | references/repository-context.md |
+| Existing repository docs, new features and reconciliation | references/repository-context.md; scripts/discover_docs.py --help |
 | Writing ACs, rules, NFR thresholds | references/ac-writing.md; references/ears.md; references/business-rules.md; references/nfr-defaults.md |
 | Drawing (chip says needs or check); its style | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md; scripts/drawing_style.py |
 | Source provenance, original bytes | scripts/provenance.py --help |
