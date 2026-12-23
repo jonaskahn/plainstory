@@ -82,7 +82,7 @@ issue.
 
 ## Stop when
 
-A scope or spec-root choice, setup answers, a runtime install, a workspace upgrade, a
+A scope or spec-root choice, setup answers, a runtime install, a workspace refresh (`scripts/workspace.py refresh`, `--apply` after a yes), a
 spec-history switch (the dry run is shown, `--apply` waits for a yes), or `handoff.mode` is
 `stop`. Question limits: `_shared/references/stop-and-ask.md`.
 

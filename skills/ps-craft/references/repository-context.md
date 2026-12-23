@@ -74,5 +74,5 @@ writes no graph relation automatically. New items follow feature → tasks.
 Plainstory reads documents, never code. An unread document is unknown, not missing. Existing
 plans show intent, not execution or completion.
 
-ps-craft remains BA: it never chooses tools or changes the code. Review, runtime installs, workspace upgrades and
+ps-craft remains BA: it never chooses tools or changes the code. Review, runtime installs, a workspace refresh and
 publication keep their own fresh confirmations.

@@ -185,7 +185,7 @@ checkpoint, and stop with "Say continue to pick up at <next skill>". The files c
 - Approve, sign off or accept a split. Those come from the user's answer to what was shown.
 - Publish, write to a tracker (Jira, GitHub, GitLab) or Confluence, or enter ps-ship. A stored tracker preference is no
   request.
-- Install a runtime or upgrade a workspace without the exact command confirmed this session.
+- Install a runtime or refresh a workspace (`workspace.py refresh --apply`) without the exact command confirmed this session.
 - Skip lint, DoR or the task check, or retry past the one repair pass.
 - Loop: when the same skill would run again on the same items with nothing changed, `handoff.py`
   answers `stop` with "no progress". Inspect and report instead of retrying.
