@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-from kitlib import cite, ids, paths, schema
+from kitlib import cite, ids, markdown, paths, rtm, schema
 from kitlib import compile as compiler
 
 _FILLER = (
@@ -27,6 +27,7 @@ def checks(doc, ctx, emit) -> None:
         _filler(doc.tasks_raw, doc, emit)
     _links(doc, ctx, emit)
     _brief(doc, emit)
+    _repeats(doc, emit)
 
 
 def _brief(doc, emit) -> None:
@@ -62,6 +63,71 @@ def _feature(doc, ctx, emit) -> None:
     _nones(doc, ctx, emit)
     _coverage(doc, ctx, emit)
     _size(doc, ctx, emit)
+    _two_texts(doc, ctx, emit)
+
+
+# A run of words this long, in two places, was copied (L-090). Shorter runs are how people name
+# the same thing twice.
+COPIED_WORDS = 14
+_WORD = re.compile(r"[^\W_]+(?:[-.,/][^\W_]+)*", re.U)
+_CITATION = re.compile(r"\([^()]*\b[A-Z]{2,}-\d{3,}[^()]*\)|\b[A-Z]{2,}-\d{3}(?:-\d+)*\b")
+
+
+def _plain(line: str) -> str:
+    return _CITATION.sub(" ", line.replace("**", "").replace("`", ""))
+
+
+def _two_texts(doc, ctx, emit) -> None:
+    """L-088: one rule ID with two wordings. Nobody can tell which one holds, so
+    the owner decides; then one feature keeps the text and the others name the ID."""
+
+    def key(text: str) -> str:
+        return " ".join(_WORD.findall(re.split(r"\bExample:", _plain(text))[0].lower()))
+
+    mine = rtm.rule_texts(doc.body)
+    for other in ctx.docs if mine else []:
+        if not other.feature_doc or other.spec_id >= doc.spec_id:
+            continue
+        if str(other.fm.get("status")) in ("withdrawn", "superseded"):
+            continue
+        theirs = rtm.rule_texts(other.body)
+        for rule in sorted(mine.keys() & theirs.keys()):
+            here, there = key(mine[rule]), key(theirs[rule])
+            if here and there and here != there:
+                line = _line_of(doc.raw, doc.raw.find(mine[rule][:40]))
+                emit(
+                    "L-088",
+                    f"{rule} reads differently in {other.spec_id}; ask the owner which one holds",
+                    line,
+                    rule,
+                )
+
+
+def _units(body: str, first_line: int) -> list[tuple[str, int, list[str]]]:
+    """(section, line, words) of every prose line; pictures, code and links are left out."""
+    out = []
+    for section in markdown.iter_sections(body, first_line=first_line):
+        for number, line in section.lines:
+            if line.lstrip().startswith(("#", "![", "- diagram", ">")):
+                continue
+            words = [w.lower() for w in _WORD.findall(_plain(line))]
+            if len(words) >= COPIED_WORDS:
+                out.append((section.name, number, words))
+    return out
+
+
+def _repeats(doc, emit) -> None:
+    """L-090: the same long wording in two sections of a feature."""
+    if not doc.feature_doc or doc.snapshot:
+        return
+    seen: dict[tuple[str, ...], str] = {}
+    for section, number, words in _units(doc.body, doc.parsed.body_line):
+        runs = [tuple(words[i : i + COPIED_WORDS]) for i in range(len(words) - COPIED_WORDS + 1)]
+        hit = next((seen[r] for r in runs if seen.get(r, section) != section), None)
+        if hit:
+            emit("L-090", f"repeats {hit}; keep one and name its ID", number)
+        for run in runs:
+            seen.setdefault(run, section)
 
 
 def _filler(text: str, doc, emit) -> None:
@@ -172,10 +238,13 @@ def _coverage(doc, ctx, emit) -> None:
 
 
 def _size(doc, ctx, emit) -> None:
-    if len(doc.ac) > 7:
+    # One table is one shape, however many rows it has.
+    shapes = sum(not ac.row for ac in doc.ac.values())
+    shapes += len(markdown.ac_tables(doc.sec.get("Acceptance criteria")))
+    if shapes > 7:
         emit(
             "L-080",
-            f"{len(doc.ac)} acceptance criteria; the sizer target is 7",
+            f"{shapes} acceptance criteria; the sizer target is 7 (a table counts once)",
             doc.line("Acceptance criteria"),
             doc.spec_id,
             "warn",

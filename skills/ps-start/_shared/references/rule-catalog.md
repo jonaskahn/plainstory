@@ -29,6 +29,7 @@ Exit 0 pass; 2 usage or unexpected checker failure. No network.
 | Acceptance criteria | L-006 at least two active criteria; L-005 BO reference; L-007 Given/When/Then order; L-008 observable literal; L-014 clarification markers; L-017 numbered AC heading |
 | Business rules and NFRs | L-010 metric, threshold, condition; L-011 a worked example, or a criterion that names the rule; L-012 UI states; L-013 exclusions with reason (each only when its section is present: a feature needs only Goal and Acceptance criteria) |
 | Wording and leakage | L-009 vague word, ambiguous pronoun, unqualified "secure"; L-015 implementation choice; L-024 lone-side borders in a diagram |
+| Repeats | L-088 one rule ID worded two ways in two features: ask the owner which one holds; L-090 fourteen or more words in a row that stand in two sections (all warnings, review gate; `agent-style.md`, Before you write a line) |
 | Publish contract | L-018 open questions resolved; L-037; L-045 (met by a fresh accept when sign-off is optional) |
 | Snapshot and drift | L-038 snapshot sections; L-039 contract checks; L-041/L-042 published draft changed without a CR; L-044 Jira status mapping |
 | Compiled content | L-071 source coverage; L-072 safe resolving relative links; L-074 no template filler; L-075 Then must differ from Given; L-077 front matter/body consistency and no stored derived Jira fields; L-078 no section written as None: a section with nothing to say is left out |
