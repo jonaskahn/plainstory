@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+- Diagrams:
+  - New look, Field: white pieces on flat areas of colour. The colour names the owner and stays the
+    same in every picture; stripes mean refused and nothing else. Dark theme has its own colours.
+  - A finished drawing is checked: text that runs out of its box, lines through a box, labels on
+    top of each other. `render_diagram.py` exits 4 and names each fault.
+  - Ten styles: Field stays the default; Ticket, Manifest, Draft, Ink, Sketch, Overprint, Rail,
+    Bento and Objects are new. `drawing_style.py` recommends three with reasons, shows one drawing
+    in all ten, saves the choice in `project.yaml` and redraws every picture. The choice is never
+    locked, and no feature text changes.
+  - The PNG copy for a tracker keeps the colours of every style, and arrow heads point the right
+    way in every converter.
+- One change, one request, for several features:
+  - `record.py change` takes `--of` more than once, or `--was "<words>" --now "<words>"`, which
+    finds every feature that says the words and writes the whole Delta.
+  - The owner accepts once. A feature that is not done takes the new text then and is published
+    again over its own item. A done one takes it when the status sync shows the change delivered;
+    it stays done, and its tracker item stays as it was.
+  - One task is drafted for the whole change, no longer one per criterion. Its tracker item says
+    what changes and links to every done item it changes.
+  - `chain.py check --cr` says how big a change is and which other features still use the old words;
+    `chain.py rebase` binds an open request to a feature that changed meanwhile.
+  - The console shows a request under every feature it changes and asks for it once.
+- Rules and criteria:
+  - Lint warns when the same rule is worded in two ways (L-088) or repeated (L-090), and names both
+    places.
+  - A rule stated in a feature counts as defined; a rule list elsewhere is not needed.
+  - Criteria that share their steps can be written as one table, in features, change requests and
+    the console.
+  - A criterion or table row that names a rule counts as its example.
+- "Check before you accept" lists the small choices the agent made, first in the review. It never
+  goes to the tracker.
 - Rule conflicts and repeats:
   - `settled` is defined in the kernel for run items and for features.
   - Drafts are written as you go; nothing is relied on until the owner confirms it.
