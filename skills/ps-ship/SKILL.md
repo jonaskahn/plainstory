@@ -30,9 +30,9 @@ Recap before you open a file (kernel.md, Data): `_shared/scripts/recap.py featur
 
 Status first and last (kernel.md): the first command on each item is `_shared/scripts/agents.py working <ITEM>... --skill ps-ship --doing "<a few words>"`; the last is Finish, with `--item` for each item.
 
-1. **Detect.** `workspace.py tracker get` names the tracker. Say once which session tool or
+1. **Detect.** `../ps-start/scripts/workspace.py tracker get` names the tracker. Say once which session tool or
    CLI will write (Jira, GitHub or GitLab MCP server; `gh`; `glab`). No tracker set → ask
-   whether the team has one; only on their yes set it up (`workspace.py tracker set --kind ...`),
+   whether the team has one; only on their yes set it up (`../ps-start/scripts/workspace.py tracker set --kind ...`),
    otherwise deliver Markdown. A stored preference is never permission.
 2. **Scope.** Require an explicit publish request and accepted items with a current approval;
    then ask one question: feature only · tasks only · feature + tasks · nothing. No default
@@ -47,7 +47,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    `publish: pending`) is updated here, same items, on a new publish request.
    **Milestones.** Before work is grouped into milestones, ask whether they already exist on
    the tracker or in the person's plan. Yes: use theirs; on the tracker they are matched by
-   name (`workspace.py milestone add <name> --from tracker`; publish then sets the tracker's
+   name (`../ps-start/scripts/workspace.py milestone add <name> --from tracker`; publish then sets the tracker's
    own milestone, Jira fix version, besides the label). No: suggest a set and save it only on
    the person's yes (`--from suggested`).
    **Change requests.** A feature done on the tracker is never edited; its change request is

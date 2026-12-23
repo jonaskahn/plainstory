@@ -2,9 +2,9 @@
 
 Each project tracks its work in one tracker, set in its `project.yaml` (`kitlib/tracker.py`):
 
-    workspace.py tracker set --kind jira   --site https://acme.atlassian.net --project-key SHOP
-    workspace.py tracker set --kind github --repo acme/shop [--project 7] [--project-owner acme]
-    workspace.py tracker set --kind gitlab --project acme/shop [--status native]
+    ../ps-start/scripts/workspace.py tracker set --kind jira   --site https://acme.atlassian.net --project-key SHOP
+    ../ps-start/scripts/workspace.py tracker set --kind github --repo acme/shop [--project 7] [--project-owner acme]
+    ../ps-start/scripts/workspace.py tracker set --kind gitlab --project acme/shop [--status native]
 
 Each project folder uses its own tracker. Setting a tracker configures ps-ship;
 it never permits a write.
@@ -127,7 +127,7 @@ the agent offers to pull the status fresh):
 ## Milestones
 
 Before grouping work into milestones, ask whether milestones already exist, on the tracker or
-in the person's plan. If yes, use theirs: `workspace.py milestone add <name> --from tracker`
+in the person's plan. If yes, use theirs: `../ps-start/scripts/workspace.py milestone add <name> --from tracker`
 (or `--from plan`). A tracker milestone is matched by name, case ignored: publish sets the
 GitHub milestone, the GitLab milestone or the Jira fix version of that name, besides the
 `milestone:` label; none of that name on the tracker → the label alone. If none exist, suggest a

@@ -65,7 +65,7 @@ Confirm ambiguous matches and source authority with the owner. Do not create dup
 copy old tasks into done status, or promote an imported plan into an accepted feature. Use existing stable IDs; reservations and Q/DEC use shared scripts. Before IDs exist,
 keep ASK-n questions in the provisional analysis, not a fabricated FEAT reference.
 
-After the choices: create the project folder (`workspace.py init --name`) if needed with explicit setup answers, import only
+After the choices: create the project folder (`../ps-start/scripts/workspace.py init --name`) if needed with explicit setup answers, import only
 selected sources through secret scanning and batched import (dry-run first), cite snapshots,
 and link through existing source/trace fields. Reuse matching snapshots rather than import a
 second copy. Published conflicts become Q/CR proposals, not automatic winners. Discovery
