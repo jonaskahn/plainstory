@@ -11,17 +11,18 @@ actors to bypass the gate. No diagram creates policy or approval.
 
 ## Workflow triggers
 
-- Shape: render only when a process or context picture resolves a concrete ambiguity.
-- Specify: run illustration_check.py and act on the chip. Render and embed when the chip says a
-  picture is needed: complex behavior, state transitions, meaningful UI relationships
-  or a stale picture.
-- Tasks: render dependencies or architecture only when supported by evidence and useful.
-  Read a diagram when one exists; note no illustration when the chip says so.
-- Review: report the illustration chip. A warning does not block approval. Repair a
-  stale picture within scope before the final hash.
-- Publish: validate referenced assets and visuals before the final dry-run. ps-ship makes the
-  PNG twin of each embedded diagram (`diagrams/FEAT-NNN.<type>.png`) for the tracker; the docs
-  keep the SVG.
+Only ps-craft draws. Two things start a drawing:
+
+- The chip, in the features round: run illustration_check.py and act on it. Render and embed
+  when it says a picture is needed (complex behaviour, state transitions, meaningful UI
+  relationships) or a picture is stale. In review, report the chip; a warning does not block the
+  accept. Repair a stale picture within scope before the final hash.
+- The person's request, at any step, whatever the chip says.
+
+Discover, Shape and Tasks draw nothing on their own; they read a picture when one exists.
+Publish (ps-ship) never draws: it checks the referenced pictures before the final dry run and
+makes the PNG twin of each embedded one (`diagrams/FEAT-NNN.<type>.png`) for the tracker; the
+docs keep the SVG.
 
 ## Rendering
 

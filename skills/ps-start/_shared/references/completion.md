@@ -1,7 +1,7 @@
 # Bounded completion maintenance
 
-`_shared/scripts/finish.py` runs these steps in order. Read this file only to understand or
-repair one of them.
+Steps 1 and 2 are the station's own work, done before Finish; `_shared/scripts/finish.py` runs
+the rest in order. Read this file only to understand or repair one of them.
 
 Bounded means the steps below once per station, plus at most one repair pass (see Repair).
 Maintenance never does the next station's work. The hand-off in step 9 does, by `handoff.md`.
@@ -34,7 +34,8 @@ Maintenance never does the next station's work. The hand-off in step 9 does, by 
 | Content changed; graph stale | After asset and visual work, build or update the graph and query it. Verify freshness on a no-op. |
 | Spec, source, record or registry content changed | The kit refreshes the data files itself (`kitlib/live.py`): each script that writes spec files rebuilds them when it ends, and the console picks up hand edits. No manual export. Never write another skill's file. |
 | Before any hand-off | Lint the applicable scope. Report a failure; never waive it silently. |
-| Drawing requested, missing or stale | Ask ps-craft for its illustration_check script (`illustration_check.py FEAT-NNN`; only ps-craft ships it) and report the chip. Render only when the chip says a picture is needed. |
+| Drawing missing or stale | Only ps-craft draws (it ships the renderer): it reports the chip (`illustration_check.py FEAT-NNN`) and draws when the chip says a picture is needed. Other skills read pictures and never draw. |
+| Drawing asked for by the person | ps-craft draws it, whatever the chip says. |
 | Accepted draft ready for review | Prepare findings. Record approval only through ps-craft: the owner's accept, or a verified sign-off under required. |
 | Change to an accepted or published feature | `record.py change` picks in place or a nested CR under the same feature (`chain.md`, Changes); a published one needs the CR's base hash to match the feature. If it does not, stop. No sync, guessed baseline, overwritten snapshot or Jira edit. |
 | Review passes | The feature is accepted: ps-craft writes its tasks once every feature of its group is accepted (`chain.md`). With confirmed tasks it is delivered as Markdown, and eligible for publication on request at any time after the accept; publication stays a separate explicit decision. |
