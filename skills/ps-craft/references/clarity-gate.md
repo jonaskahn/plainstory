@@ -1,12 +1,12 @@
 # Clarity gate: nothing open reaches the tasks
 
-Tasks must never carry an open question or an unsettled
-conflict. A coder who meets one has to guess. This gate runs twice:
+Tasks must never carry an open business question or an unsettled
+conflict (a `dev` question is the build team's, `_shared/references/stop-and-ask.md`). A coder who meets one has to guess. This gate runs twice:
 
 1. **Before the split is accepted** (end of Discover/Shape): every blocking question on the
    idea is answered. `record.py accept-split --idea IDEA-<slug>` refuses otherwise.
-2. **Before the feature is accepted** (end of Feature, before tasks are final): every question
-   on the feature is closed. Lint L-083 (open business questions) and L-014 (any
+2. **Before the feature is accepted** (end of Feature, before tasks are final): every business
+   question on the feature is closed. Lint L-083 (open business questions) and L-014 (any
    `[NEEDS CLARIFICATION]` marker) refuse review otherwise. The accept refuses while the feature
    still has an Open questions section; lint L-018 checks it again at publish.
 
@@ -29,7 +29,7 @@ for non-blocking items and always shows as `agent`. A blocking question needs `h
   matters. If it needs "and" to describe two results, it is two features or one too big.
 - **It ships alone** once its `depends_on` features are done: it can be built, tested and shown
   with nothing else. If not, merge it with its partner or reslice.
-- **Zero open questions** on it, and zero unresolved source conflicts (each has a DEC).
+- **Zero open business questions** on it, and zero unresolved source conflicts (each has a DEC).
 - **Every assumption is in sight**: a bullet under `## Check before you accept`, which the accept
   covers, or a Q record the owner closed.
 - **Every acceptance criterion is testable** and traces to a source, a choice to check, an

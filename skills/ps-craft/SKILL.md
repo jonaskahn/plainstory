@@ -10,7 +10,8 @@ Paths: every path here is inside this skill's own folder, the one that holds thi
 The BA role. Phases: intake → **discover** → shape → features → review → tasks.
 Most effort goes into Discover: understand the problem, offer perspectives, push back, and
 settle every open question before anything is split. Quality first: nothing is split with a
-blocking question open, nothing is accepted with an open question, no feature gets tasks
+blocking question open, nothing is accepted with an open business question (a `dev` question is left for the
+build team), no feature gets tasks
 before it is accepted. The role ends at confirmed tasks (`_shared/references/handoff.md`, The
 role boundary).
 
