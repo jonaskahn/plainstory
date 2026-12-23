@@ -148,8 +148,9 @@ def printable(text: str) -> str:
     """The SVG as a converter without CSS custom properties can draw it: each `var(--x)` is
     replaced by its value in the plain `:root` blocks (the light theme; a drawing style adds a
     block of its own and the last value wins). The theme blocks then only define unused
-    properties, so the picture comes out in light colours everywhere."""
-    text = _static_style(text)  # without the dark theme, only light values are left
+    properties, so the picture comes out in light colours everywhere. Arrow heads get an
+    `orient` that every converter turns (`_turned`)."""
+    text = _turned(_static_style(text))  # without the dark theme, only light values are left
     values: dict[str, str] = {}
     for block in _ROOT_BLOCK.finditer(text):
         values.update({k: v.strip() for k, v in _CUSTOM.findall(block.group(1))})
@@ -160,6 +161,41 @@ def printable(text: str) -> str:
         if new == text:
             break
         text = new
+    return text
+
+
+_MARKER = re.compile(
+    r"<marker\b([^>]*?)\sorient=\"auto-start-reverse\"([^>]*)>(.*?)</marker>", re.S
+)
+
+
+def _turned(text: str) -> str:
+    """Markers with `orient="auto"`: some converters leave `auto-start-reverse` unturned, so a
+    head on a vertical line points sideways. A marker used at the start of a line gets a twin
+    whose drawing is turned round."""
+    starts = set(re.findall(r'marker-start="url\(#([^)]+)\)"', text))
+
+    def both(match: re.Match) -> str:
+        attrs, inner = match[1] + match[2], match[3]
+        out = f'<marker{attrs} orient="auto">{inner}</marker>'
+        said = dict(re.findall(r'\b(id|refX|refY|viewBox)="([^"]*)"', attrs))
+        name = said.get("id", "")
+        if name in starts:
+            # Turned round inside its own box, so nothing is cut off at the edge of the marker.
+            x, y, w, h = (float(n) for n in said.get("viewBox", "0 0 0 0").split())
+            twin = attrs.replace(f'id="{name}"', f'id="{name}-start"', 1)
+            for axis, total in (("refX", 2 * x + w), ("refY", 2 * y + h)):
+                turned = f"{total - float(said.get(axis, 0)):g}"
+                twin = twin.replace(f'{axis}="{said.get(axis)}"', f'{axis}="{turned}"', 1)
+            turn = f"rotate(180 {x + w / 2:g} {y + h / 2:g})"
+            out += f'<marker{twin} orient="auto"><g transform="{turn}">{inner}</g></marker>'
+            made.add(name)
+        return out
+
+    made: set[str] = set()
+    text = _MARKER.sub(both, text)
+    for name in made:
+        text = text.replace(f'marker-start="url(#{name})"', f'marker-start="url(#{name}-start)"')
     return text
 
 

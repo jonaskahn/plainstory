@@ -91,7 +91,7 @@
   "scripts/kitlib/provenance.py": "f8c5356ecbf4",
   "scripts/kitlib/purpose.py": "56bdcc1f2ecb",
   "scripts/kitlib/questions.py": "2dfd04fefc76",
-  "scripts/kitlib/raster.py": "9bd0e6651e67",
+  "scripts/kitlib/raster.py": "ae20dbf937ef",
   "scripts/kitlib/readiness.py": "27b0b2714aef",
   "scripts/kitlib/recap.py": "f3c0ef70eaae",
   "scripts/kitlib/recordops.py": "94510caf81c5",

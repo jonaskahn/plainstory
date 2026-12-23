@@ -230,6 +230,18 @@ class PictureCopies(Case):
                 empty = re.findall(r"(?:fill|stroke|color)\s*:\s*(?=;|\})", plain)
                 self.assertEqual(empty, [], "no colour got lost")
 
+    def test_arrow_heads_turn_in_every_converter(self):
+        for style in draw_look.STYLES:
+            self.assertNotIn("auto-start-reverse", raster.printable(self.expected(style)), style)
+        head = '<path d="M 0 0 L 11 6 L 0 12 Z"/>'
+        box = 'viewBox="0 0 12 12" refX="11" refY="6"'
+        marker = f'<marker id="a" {box}\n orient="auto-start-reverse">{head}</marker>'
+        line = '<path d="M 0 0 V 9" marker-start="url(#a)" marker-end="url(#a)"/>'
+        out = raster.printable(f"<svg>{marker}{line}</svg>")
+        self.assertIn('id="a-start" viewBox="0 0 12 12" refX="1" refY="6"', out)
+        self.assertIn(f'<g transform="rotate(180 6 6)">{head}</g>', out)
+        self.assertIn('marker-start="url(#a-start)" marker-end="url(#a)"', out)
+
 
 class Preview(Case):
     def page(self):
