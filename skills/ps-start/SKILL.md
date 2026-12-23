@@ -1,6 +1,6 @@
 ---
 name: ps-start
-description: "The door to Plainstory: finds the project folder or creates one (name, folder, key and a few setup questions), reads where the work stands and routes to ps-craft, ps-ship or ps-view. Use when starting, asking for help or what to do next, continuing or resuming (\"continue\", \"resume FEAT-004\"), naming or reordering groups or milestones, labelling features, or when no ps- skill is named. Stops for decisions and blockers. Do NOT use for writing or changing features, tasks or decisions (use ps-craft), or for Jira, GitHub or GitLab writes and status sync (use ps-ship)."
+description: "The door to Plainstory: finds the project folder or creates one (name, folder, key and a few setup questions), reads where the work stands and routes to ps-craft, ps-ship or ps-view. Use when starting, asking for help or what to do next, continuing or resuming (\"continue\", \"resume FEAT-004\"), naming or reordering groups or milestones, labelling features, asking for a picture (\"draw FEAT-004\", routed to ps-craft), or when no ps- skill is named. Stops for decisions and blockers. Do NOT use for writing or changing features, tasks or decisions (use ps-craft), or for Jira, GitHub or GitLab writes and status sync (use ps-ship)."
 ---
 
 # ps-start
@@ -61,7 +61,8 @@ issue.
    and load the picked skill with that option's `args`. `stop` → show the board, `ranking` as
    advice, ask. A task-progress request → the board (`_shared/scripts/chain.py status`); task
    fresh statuses come from ps-ship's status sync, only when the person asks. A change to a feature → ps-craft
-   (`record.py change`). Publish or "ship" → ps-ship when `workspace.py tracker get` names a
+   (`record.py change`). A picture asked for ("draw …", "diagram …", "illustrate …") → ps-craft,
+   Draw on request, with the words as the target. Publish or "ship" → ps-ship when `workspace.py tracker get` names a
    tracker; otherwise say Markdown is delivered and offer `workspace.py tracker set --kind
    jira|github|gitlab ...` (`_shared/references/tracker.md`). The console → ps-view.
 6. **Groups, milestones, labels** (`_shared/references/chain.md`). Groups: `workspace.py group

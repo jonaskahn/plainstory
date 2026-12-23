@@ -16,6 +16,7 @@ own prerequisites. One role, plus publishing and viewing:
 | A request to list, add or reorder groups | Stay in ps-start: `workspace.py group list|add|order` (`_shared/references/chain.md`). Moving a feature between groups is `record.py regroup`, on the owner's word. |
 | A request about milestones or tags ("what is in m1", "move FEAT-004 to m2", "tag it beta") | Stay in ps-start: `workspace.py milestone list|add|order`, `workspace.py label list`, `record.py label FEAT-NNN --milestone m2 --add beta` (`_shared/references/chain.md`, Milestones and tags). |
 | Material to add ("import this folder", "here are more documents", "add material") | ps-craft batch intake: `../ps-craft/scripts/intake.py preflight`, then `plan` and the batch loop (`../ps-craft/references/intake-batches.md`). Already-imported material is skipped by hash; changed files become new versions. |
+| A picture asked for ("draw FEAT-004", "diagram the refunds group", "sketch the idea", "illustrate how refunds work") | ps-craft, Draw on request (`../ps-craft/references/draw-on-request.md`), with the words as the target. It runs at any station and changes no route. |
 | A change to a feature ("change FEAT-004", "the refund window is now 30 days") | ps-craft: `record.py change --of FEAT-NNN` takes the path (`_shared/references/chain.md`, Changes). |
 | Missing, older or stale graph | Rebuild it (`graph_cmd`); the graph is generated, so this needs no question. |
 | Sources registered or imported, nothing shaped | ps-craft intake and shape (references/brownfield.md); `action` names the step. |
