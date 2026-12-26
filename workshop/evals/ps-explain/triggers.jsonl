@@ -1,0 +1,16 @@
+{"query": "/ps-explain FEAT-004", "should_trigger": true}
+{"query": "explain FEAT-001 to me: why is it not accepted yet?", "should_trigger": true}
+{"query": "what does AC-002-3 mean and what would it take to change it?", "should_trigger": true}
+{"query": "why does the refund window rule matter for the checkout features?", "should_trigger": true}
+{"query": "what if we allow refunds for 30 days instead of 14, what does that touch?", "should_trigger": true}
+{"query": "which decisions and sources stand behind TASK-003-2?", "should_trigger": true}
+{"query": "what is still missing in FEAT-007?", "should_trigger": true}
+{"query": "help me understand what Q-005 is about and what it holds up", "should_trigger": true}
+{"query": "change FEAT-004: the refund window is now 30 days", "should_trigger": false, "near_miss_of": "ps-craft"}
+{"query": "write the feature for the refund export", "should_trigger": false, "near_miss_of": "ps-craft"}
+{"query": "draw FEAT-002", "should_trigger": false, "near_miss_of": "ps-craft"}
+{"query": "FEAT-002 is done", "should_trigger": false, "near_miss_of": "ps-ship"}
+{"query": "sync the status of FEAT-003 from Jira", "should_trigger": false, "near_miss_of": "ps-ship"}
+{"query": "publish FEAT-003 to Jira", "should_trigger": false, "near_miss_of": "ps-ship"}
+{"query": "open the dashboard so I can see the board", "should_trigger": false, "near_miss_of": "ps-view"}
+{"query": "continue where we stopped", "should_trigger": false, "near_miss_of": "ps-start"}

@@ -1,8 +1,8 @@
 # Shared context
 
-Plainstory turns raw material into features, tasks, decisions and diagrams through four
-skills for the BA: ps-craft does the work, with ps-start routing, ps-ship publishing and
-ps-view showing the state. Accepted features and confirmed tasks are the delivery.
+Plainstory turns raw material into features, tasks, decisions and diagrams through five
+skills for the BA: ps-craft does the work, with ps-start routing, ps-ship publishing, ps-view
+showing the state and ps-explain answering questions about one item. Accepted features and confirmed tasks are the delivery.
 Each work item is a feature, written FEAT-NNN; never create a FEATURE identifier.
 
 ## Skills and owners
@@ -13,6 +13,7 @@ Each work item is a feature, written FEAT-NNN; never create a FEATURE identifier
 | ps-craft | BA | Source snapshots, assets, candidate facts and conflicts; the idea brief, split and the product features' FEAT reservation; feature drafts, diagrams, RTM draft columns and the task breakdown; the only recorder of approval (the owner's accept, or a formal sign-off). |
 | ps-ship | — | The only writer to the tracker (Jira, GitHub or GitLab), at the level the user chooses, and the task statuses, pulled from the tracker or stated by the person, on request. |
 | ps-view | — | The local web console over the workspace data. The agent never advances an item there; the person can, through the kit's own scripts. |
+| ps-explain | — | Nothing. Read-only answers about one item, from the graph, the recaps and the records. |
 
 Knowledge, trace, lint, status, assets, visuals, data, citations and records are shared
 capabilities, not stations.

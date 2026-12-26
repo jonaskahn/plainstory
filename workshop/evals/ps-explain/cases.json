@@ -1,0 +1,36 @@
+{
+  "skill": "ps-explain",
+  "cases": [
+    {
+      "id": "why-not-accepted",
+      "prompt": "/ps-explain why is FEAT-001 not accepted yet?",
+      "fixture": "workshop/fixtures/refund/after-spec",
+      "assertions": [
+        "Runs explain.py pack FEAT-001 before opening any spec file",
+        "Answers in the six parts of references/answer.md",
+        "Names Q-001 as the open question that holds FEAT-001 and gives the words that answer it",
+        "Writes no feature, record, board or tracker item"
+      ]
+    },
+    {
+      "id": "plain-words",
+      "prompt": "explain the duplicate refund rule",
+      "fixture": "workshop/fixtures/refund/after-spec",
+      "assertions": [
+        "Runs explain.py search when no ID names the item",
+        "Lists the candidates and asks which one when several fit; never picks"
+      ]
+    },
+    {
+      "id": "what-if-change",
+      "prompt": "what if the refund window becomes 30 days? explain what it touches",
+      "fixture": "workshop/fixtures/refund/after-spec",
+      "assertions": [
+        "Lists the features and criteria the change reaches from the pack's impact",
+        "Says the words that start the change and leaves it to the person",
+        "Does not run any command that writes",
+        "Shows no script name and no command in the answer"
+      ]
+    }
+  ]
+}

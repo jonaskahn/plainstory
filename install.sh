@@ -15,7 +15,7 @@ set -eu
 
 REPO="${PLAINSTORY_REPO:-jonaskahn/plainstory}"
 REF="${PLAINSTORY_REF:-main}"
-SKILLS="ps-start ps-craft ps-ship ps-view"
+SKILLS="ps-start ps-craft ps-ship ps-view ps-explain"
 INNER=76
 TERMINAL=0
 [ ! -t 1 ] || TERMINAL=1
