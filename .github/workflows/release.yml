@@ -18,6 +18,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     concurrency:
       group: release-${{ inputs.tag || github.ref_name }}
@@ -39,18 +40,27 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - name: Install what the checks use
-        run: python -m pip install pillow
       - name: Every place names this version
         run: python workshop/tools/release.py check "$TAG"
-      - name: Sources and tests
+      # The tests ran when the commit reached main, so they are read here, not run again.
+      - name: The tests passed for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python workshop/tools/validate.py
-          python workshop/tools/vendor.py --check
-          python workshop/tools/bundle.py --check
-          python workshop/tools/core_edition.py --check
-          python -m unittest discover -s workshop/tests -t workshop
-          python -m unittest discover -s tests
+          commit=$(git rev-parse "refs/tags/$TAG^{commit}")
+          for ((try = 1; try <= 120; try++)); do
+            state=$(gh run list --workflow tests.yml --commit "$commit" --json status,conclusion,event \
+              --jq '[.[] | select(.event != "pull_request")][0] | if . == null then "none" elif .status != "completed" then "running" else .conclusion end')
+            case "$state" in
+              success) echo "The tests passed for $commit"; exit 0 ;;
+              running) ;;
+              none) if ((try > 8)); then break; fi ;;
+              *) echo "The tests ended with $state for $commit"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "No finished test run for $commit. Run the tests workflow for $TAG, then this one again."
+          exit 1
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}

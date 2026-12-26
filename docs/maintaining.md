@@ -34,7 +34,8 @@ The words a request should and should not reach core with, and what a good answe
 
 ## Release
 
-Pushes and merges run tests only. Nothing raises a version or makes a tag by itself.
+A push to `main` and a pull request run the tests, on Linux only and once for each. A tag runs no
+tests. Nothing raises a version or makes a tag by itself.
 
 1. In a pull request, set the version in every place `workshop/tools/release.py check` names, run
    `make format`, and give the version its part in `CHANGELOG.md`: that text becomes the release notes.
@@ -50,8 +51,8 @@ Pushes and merges run tests only. Nothing raises a version or makes a tag by its
    git push origin v1.0.0
    ```
 
-The `release` workflow then checks that the tag is a version on `main` and the same everywhere, runs the
-checks and tests, and makes a GitHub release with two files:
+The `release` workflow then checks that the tag is a version on `main` and the same everywhere, waits
+until the `tests` workflow passed for that commit, and makes a GitHub release with two files:
 
 - `plainstory-core-<version>.zip` holds one folder, `plainstory/`, ready to upload.
 - `plainstory-full-<version>.zip` holds the five `ps-*` folders with all 20 diagram types, for a skills
