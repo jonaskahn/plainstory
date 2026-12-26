@@ -73,9 +73,9 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 5. **Apply.** One operation at a time, bound to the plan hash. No deletes, no forced
    transitions. Never retry an ambiguous create; check the remote state first.
    - Session tool: `scripts/tracker_apply.py ops ... --confirm <token>` lists the operations
-     (title, Markdown body with its marker, labels, priority, parent); send every field it
-     names. Jira labels on an update (`labels_how`): add them to those the issue has; Jira bodies go through the Jira
-     tool's own conversion. A session tool cannot upload files: `upload_by_hand` lists the PNGs
+     (title, Markdown body with its marker, labels, priority, parent) and logs that each is
+     about to be sent. Send every field it names. Jira labels on an update (`labels_how`): add
+     them to those the issue has. Jira bodies go through the Jira tool's own conversion. A session tool cannot upload files: `upload_by_hand` lists the PNGs
      per issue. Jira with the REST client set (`PLAINSTORY_JIRA_*`): step 6 with `--jira`
      uploads them. Otherwise ask the person once to attach them by hand (Jira: to the issue;
      GitHub, GitLab: drag each into a comment on the issue) or to skip them.
@@ -84,7 +84,8 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 6. **Record locally.** After a session tool: `scripts/tracker_apply.py record ... --confirm
    <token> --key ITEM=KEY ... [--jira]` (registry `Tracker key`, `Last published draft hash`,
    `State`, RTM Tracker column; `--jira` then uploads the plan's PNGs through the REST client,
-   skipping a file already there; exit 3 lists any that did not upload).
+   skipping a file already there; exit 3 lists any that did not upload). It also closes the log
+   line of each item with a key; an item without one stays open in the log.
 
 Status sync, only when the person asks: `references/status-sync.md`. It reads each published
 item's status on the tracker and writes it onto the local tasks; it never writes the tracker.

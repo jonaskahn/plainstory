@@ -139,7 +139,7 @@ Two ways, chosen by what the session has. Both run the same confirmed operations
 
 | Way | Publish | Read status |
 | --- | --- | --- |
-| A session tool: the Jira, GitHub or GitLab MCP server (`tracker-write`, `tracker-read`) | `tracker_apply.py ops` prints the operations; run them one by one, then `tracker_apply.py record --key ITEM=KEY` | read each item, then `status_sync.py … --remote KEY=Status` |
+| A session tool: the Jira, GitHub or GitLab MCP server (`tracker-write`, `tracker-read`) | `tracker_apply.py ops` prints the operations and logs an INTENT for each; run them one by one, then `tracker_apply.py record --key ITEM=KEY` logs each RESULT | read each item, then `status_sync.py … --remote KEY=Status` |
 | The official CLI, `gh` or `glab`, installed and logged in (GitHub and GitLab only) | `tracker_apply.py apply` runs and records them | `status_sync.py … --read` |
 | The Jira REST client (`PLAINSTORY_JIRA_SITE`, `_EMAIL`, `_TOKEN`) | a change request: `tracker_apply.py apply --cr CR-NNN --jira`; diagram PNGs of a session-tool publish: `record ... --jira` | `status_sync.py … --jira` |
 

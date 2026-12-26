@@ -195,6 +195,39 @@ class PublishToGitHubTests(test_workflow.WorkflowTestCase):
         self.assertIn("<!-- plainstory:REF:FEAT-001 -->", op["body"])
         self.assertEqual(op["action"], "create")
 
+    def test_ops_log_an_intent_each_and_record_closes_them(self):
+        ctx, levels = self.token()
+        log = ctx.base / ".metadata/write-log.md"
+        token = f"PUBLISH REF:FEAT-001 {levels['short_hash']}"
+        confirm = ("--level", "feature", "--confirm", token)
+        runs = {json.loads(self.cli("ops", *confirm)[1])["run"] for _ in range(2)}
+        self.assertEqual(
+            [(e.run, e.fields[2]) for e in writelog.unfinished(log)],
+            [(run, "REF:FEAT-001") for run in runs],
+            "the same list shown twice is one run",
+        )
+        key = ("--key", "REF:FEAT-001=acme/shop#3")
+        code, _, err = self.cli("record", *confirm, "--run", "beef", *key)
+        self.assertEqual(code, 2, err)
+        code, _, err = self.cli("record", *confirm, *key)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(writelog.unfinished(log), [])
+        self.assertIn(["ok", "acme/shop#3"], [e.fields for e in writelog.read(log)])
+
+    def test_an_item_without_a_key_keeps_its_open_intent(self):
+        from kitlib import publish
+
+        ctx, levels = self.token()
+        publish.record_levels(
+            ctx.base, levels, {"REF:FEAT-001": "acme/shop#3"}, levels["draft_hash"]
+        )
+        _, tasks = self.token("task")
+        confirm = ("--level", "task", "--confirm", f"PUBLISH REF:FEAT-001 {tasks['short_hash']}")
+        self.cli("ops", *confirm)
+        self.cli("record", *confirm, "--key", "REF:TASK-001-1=acme/shop#4")
+        left = writelog.unfinished(ctx.base / ".metadata/write-log.md")
+        self.assertEqual([e.fields[2] for e in left], ["REF:TASK-001-2"])
+
     def test_apply_creates_logs_and_records_then_updates(self):
         ctx, levels = self.token()
         runner = FakeRunner("gh")

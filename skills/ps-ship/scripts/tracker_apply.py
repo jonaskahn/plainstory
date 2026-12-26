@@ -4,7 +4,7 @@
     tracker_apply.py ops    --feat FEAT-001 --level feature --confirm "..."
     tracker_apply.py apply  --feat FEAT-001 --level feature --confirm "..."   (gh or glab)
     tracker_apply.py record --feat FEAT-001 --level feature --confirm "..."
-                            --key REF:FEAT-001=acme/shop#45
+                            --key REF:FEAT-001=acme/shop#45 [--run <run>]
     tracker_apply.py apply  --feat FEAT-001 --cr CR-001 --confirm "PUBLISH REF:CR-001 ..."
 
 `--cr CR-NNN` (in place of `--level`) publishes a change request of a feature that is done on
@@ -19,13 +19,16 @@ manual step (`upload_by_hand`). Jira: `record ... --jira` uploads them through t
 (a file already there with the same name and size is skipped); `apply --cr --jira` uploads them
 with each new item. GitHub and GitLab: the person drags each PNG into a comment on the issue.
 
-`ops` prints the exact operations (title, Markdown body, labels, parent) for a session MCP tool
-to run. `apply` runs them through `gh` or `glab`, one at a time: an INTENT line before each
-call and a RESULT line after it in the write log; before a create it searches for the item's
-hidden marker and stops if it already exists; an unknown result stops the run and is never
-retried. `record` writes the registry and RTM rows once every remote write is done; `apply`
-records by itself. Each command first recomputes the plan from the files and refuses a token
-that no longer matches it.
+`ops` prints the exact operations (title, Markdown body, labels, priority, parent) for a session
+MCP tool to run, and writes an INTENT line for each in the write log under one `run`; printed
+again for the same plan, it keeps that run. `record` then writes the RESULT line of each
+operation it gets a key for (those of this plan, or of `--run`); one left without a key keeps
+its open INTENT: it may or may not have landed. `apply` runs them through `gh` or `glab`, one at
+a time: an INTENT line before each call and a RESULT line after it in the write log; before a
+create it searches for the item's hidden marker and stops if it already exists; an unknown
+result stops the run and is never retried. `record` writes the registry and RTM rows once every
+remote write is done; `apply` records by itself. Each command first recomputes the plan from
+the files and refuses a token that no longer matches it.
 
 Exit codes: 0 done, 1 token does not match the plan, 2 blocked or usage, 3 remote failure
 (also a diagram PNG that did not upload; the keys are recorded and it is listed).
@@ -142,6 +145,47 @@ def comment(row: dict, key: str | None) -> str:
     )
 
 
+def _open_ops(ctx, *, run: str = "", plan: str = "") -> dict[str, writelog.Entry]:
+    """Item → its open INTENT, of one run or of every run of one plan (its short hash)."""
+    return {
+        entry.fields[2]: entry
+        for entry in writelog.unfinished(ctx.base / paths.WRITE_LOG)
+        if entry.fields[:1] == ["ps-ship"]
+        and len(entry.fields) > 2
+        and (entry.run == run if run else f"plan={plan}" in entry.fields)
+    }
+
+
+def log_intents(ctx, levels, ops: list[dict]) -> str:
+    """One INTENT per operation a session tool will run; the run `record` closes."""
+    still_open = _open_ops(ctx, plan=levels["short_hash"])
+    if still_open and set(still_open) == {op["id"] for op in ops}:
+        return next(iter(still_open.values())).run  # the same list, shown again
+    run = writelog.new_run_id()
+    for serial, op in enumerate(ops, 1):
+        writelog.intent(
+            ctx.base / paths.WRITE_LOG,
+            run,
+            serial,
+            "ps-ship",
+            op["action"],
+            op["id"],
+            f"plan={levels['short_hash']}",
+        )
+    return run
+
+
+def log_results(ctx, levels, keys: dict[str, str], run: str = "") -> None:
+    """The RESULT of each open operation whose item now has a key."""
+    still_open = _open_ops(ctx, run=run, plan=levels["short_hash"])
+    if run and not still_open:
+        raise Refused(f"run {run} has no open operation in the write log")
+    for item, key in keys.items():
+        if item in still_open:
+            entry = still_open[item]
+            writelog.result(ctx.base / paths.WRITE_LOG, entry.run, entry.op, "ok", key)
+
+
 def apply(ctx, levels, found, runner=None) -> dict[str, str]:
     """Run the operations in order; return item → key for every one that succeeded."""
     remote = tracker_cli.adapter(found, runner)
@@ -210,14 +254,17 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--confirm", required=True, help="the PUBLISH line the user said yes to")
     parser.add_argument("--key", action="append", default=[], help="record: ITEM=KEY")
+    parser.add_argument("--run", default="", help="record: a run `ops` printed for an older plan")
     args = parser.parse_args(argv)
     try:
         ctx, levels, found = _plan(args)
         if args.command == "ops":
+            ops = operations(ctx, levels)
             out = {
                 "tracker": found.kind,
                 "place": found.place,
-                "operations": operations(ctx, levels),
+                "run": log_intents(ctx, levels, ops),
+                "operations": ops,
             }
             manual = publish.by_hand(levels)
             if manual:
@@ -246,6 +293,7 @@ def main(argv=None) -> int:
             unknown = set(keys) - {row["id"] for row in levels["rows"]}
             if unknown:
                 raise Refused(f"not in this plan: {', '.join(sorted(unknown))}")
+            log_results(ctx, levels, keys, args.run)
         uploader = None
         if args.command == "record" and args.jira and found.kind == "jira":
             from kitlib import jira_rest
