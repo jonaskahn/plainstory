@@ -1,6 +1,6 @@
 ---
 name: ps-start
-description: "The door to Plainstory: finds the project folder or creates one (name, folder, key and a few setup questions), reads where the work stands and routes to ps-craft, ps-ship or ps-view. Use when starting, asking for help or what to do next, continuing or resuming (\"continue\", \"resume FEAT-004\"), naming or reordering groups or milestones, labelling features, asking for a picture (\"draw FEAT-004\", routed to ps-craft), or when no ps- skill is named. Stops for decisions and blockers. Do NOT use for writing or changing features, tasks or decisions (use ps-craft), or for Jira, GitHub or GitLab writes and status sync (use ps-ship)."
+description: "The door to Plainstory: finds the project folder or creates one (name, folder, key and a few setup questions), reads where the work stands and routes to ps-craft, ps-ship, ps-view or ps-explain. Use when starting, asking for help or what to do next, continuing or resuming (\"continue\", \"resume FEAT-004\"), naming or reordering groups or milestones, labelling features, asking for a picture (\"draw FEAT-004\", routed to ps-craft), or when no ps- skill is named. Stops for decisions and blockers. Do NOT use for writing or changing features, tasks or decisions (use ps-craft), or for Jira, GitHub or GitLab writes and status sync (use ps-ship)."
 ---
 
 # ps-start
@@ -66,6 +66,8 @@ issue.
    Draw on request, with the words as the target. Publish or "ship" → ps-ship when `workspace.py tracker get` names a
    tracker; otherwise say Markdown is delivered and offer `workspace.py tracker set --kind
    jira|github|gitlab ...` (`_shared/references/tracker.md`). The console → ps-view.
+   A question about an item that asks for no write (what, why, how, what if, what is missing)
+   → load `../ps-explain/SKILL.md` and answer there; it changes no state.
 6. **Groups, milestones, labels** (`_shared/references/chain.md`). Groups: `workspace.py group
    list|add '<name>' --goal '<one line>'|order <first> <next> …`; moving a feature is
    `record.py regroup`, the owner's decision. Milestones: first ask whether they already exist (on the tracker or in the

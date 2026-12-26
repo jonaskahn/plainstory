@@ -618,10 +618,12 @@ def brief(data):
         "- shape: problem-led brief and a feature split you accept",
         "- spec: Given/When/Then criteria, rules with numbers, diagrams when they help",
         "- review: your plain accept, bound to the content hash",
-        "- tasks: small, traced to criteria, confirmed by you; their status follows the tracker",
+        "- tasks: small, traced to criteria, confirmed by you; their status follows the tracker "
+        "or your word",
         "- ingest: documents, Jira or Confluence exports as cited snapshots",
         "- view: a local console that shows the work and lets you answer, accept and move it; "
-        "publish: guarded write to Jira, GitHub or GitLab on request",
+        "explain: what, why or what if about any item, read-only",
+        "- publish: guarded write to Jira, GitHub or GitLab on request",
         "Runs on its own between steps; stops only for your decisions.",
     ]
     lines += identity_lines(data) + history_lines(data)

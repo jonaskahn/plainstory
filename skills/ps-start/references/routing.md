@@ -34,6 +34,7 @@ own prerequisites. One role, plus publishing and viewing:
 | Accepted or published feature, wording change | ps-craft: `record.py change` (in place while not done on the tracker; once done, a change request proposed first and opened on the person's yes). |
 | Task status requested | The board (`chain.py status`, `graph.py board`). Fresh statuses come from the tracker only when the person asks: ps-ship's status sync (`../ps-ship/references/status-sync.md`). |
 | Task or feature status stated ("FEAT-004 is done") | ps-ship, Set by hand (same file). No tracker needed. |
+| A question about an item that asks for no write ("explain FEAT-004", "why does BR-002 exist", "what if the window is 30 days", "what is missing before we accept it") | ps-explain (`../ps-explain/SKILL.md`), answered in its six parts. It writes nothing; a write the answer names waits for the person's word. |
 | Dashboard, overview, console, a decisions inbox, the trace or missing links in a browser, metrics | ps-view. The agent never advances an item through it; the person may, from the page, through the kit's own scripts. |
 | Published-text amendment | `record.py change`; stop when the CR's base hash no longer matches the feature. |
 | Withdrawn or superseded item | Excluded from the active board; its trace tombstone stays. |

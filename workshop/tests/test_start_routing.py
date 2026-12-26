@@ -35,6 +35,11 @@ class BaselineRoutingTests(unittest.TestCase):
         graph.build(self.root, "REF")
         return start.report(self.root)["scopes_state"][0]
 
+    def test_the_card_names_every_way_in(self):
+        card = "\n".join(start.brief({"kit_version": "x", **start.report(self.root)}))
+        for way in ("- spec:", "- view:", "explain:", "- publish:"):
+            self.assertIn(way, card)
+
     def test_a_stale_graph_names_the_command_that_rebuilds_it(self):
         (self.root / "analysis/ideas/IDEA-001.md").write_text(
             "---\nid: IDEA-001\ntype: idea\ntitle: Late idea\naliases: []\n"
