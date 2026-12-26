@@ -49,7 +49,8 @@ After a task status changes, the feature is recomputed (`progress.sync`). Only t
 - Feature (from an accepted state): any task started → `in-development`; every task `done` and
   every criterion covered by a done task → `done`. A reopened task moves `done` back to
   `in-development`. A feature does not fall back from `in-development` by itself, because the
-  accepted state it came from is not stored.
+  accepted state it came from is not stored. Only the person taking a status back by word
+  (`FEAT-NNN=not-started`) makes it accepted again, when its accept still holds.
 
 A `draft`, `in-review`, `superseded` or `withdrawn` item never moves by itself.
 

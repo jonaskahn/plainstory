@@ -4,7 +4,7 @@ import io
 import json
 from contextlib import redirect_stderr, redirect_stdout
 
-from kitlib import increment, markdown, progress, rtm, workspace
+from kitlib import increment, markdown, progress, recordops, rtm, tracker, workspace
 from tests import test_increment, test_tracker
 
 status_sync = test_tracker.status_sync
@@ -95,3 +95,48 @@ class SetByWordTests(ByWordCase):
             (json.loads(out.getvalue())["table"]),
         )
         self.assertEqual(self.states(), ["in-progress", "in-progress"])
+
+
+class TakenBackTests(ByWordCase):
+    """A status set by mistake is taken back, unless something already relies on it."""
+
+    def test_a_done_feature_goes_back_to_accepted(self):
+        self.say("FEAT-001=done")
+        code, said, err = self.say("FEAT-001=not-started")
+        self.assertEqual((code, said["features"]), (0, {"FEAT-001": "ready-to-publish"}), err)
+        self.assertEqual(self.states(), ["not-started", "not-started"])
+        self.assertEqual(increment.route(self.base, "FEAT-001"), "in-place")
+
+    def test_one_task_or_the_whole_feature_reopens(self):
+        self.say("FEAT-001=done")
+        _, said, _ = self.say("TASK-001-2=in-progress")
+        self.assertEqual(said["features"], {"FEAT-001": "in-development"})
+        self.assertEqual(self.states(), ["done", "in-progress"])
+        self.say("FEAT-001=done")
+        self.say("FEAT-001=in-progress")
+        self.assertEqual(self.states(), ["in-progress", "in-progress"])
+
+    def test_what_the_tracker_calls_done_is_reopened_there(self):
+        self.say("FEAT-001=done")
+        tracker.write_pulled(
+            self.base,
+            {
+                "synced": "2026-12-20",
+                "items": {"REF:FEAT-001": {"key": "SHOP-1", "tracker": "Done", "local": "done"}},
+            },
+        )
+        code, _, err = self.say("FEAT-001=in-progress")
+        self.assertEqual(code, 2)
+        self.assertIn("SHOP-1 is Done on the tracker", err)
+        self.assertEqual(self.status(), "done")
+
+    def test_a_change_request_on_the_done_feature_holds_it(self):
+        self.say("FEAT-001=done")
+        ctx = recordops.Ctx(self.root, "REF", "ps-craft")
+        plan, _ = recordops.change_of(
+            ctx, "FEAT-001", "Refund shipping too", "customers asked", {"decided_by": "self"}
+        )
+        recordops.execute(ctx, plan, "change-nested", "CR")
+        code, _, err = self.say("FEAT-001=in-progress")
+        self.assertEqual(code, 2)
+        self.assertIn(f"Withdraw {plan.made[0]} first", err)

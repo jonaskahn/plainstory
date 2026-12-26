@@ -43,8 +43,12 @@ with no tracker and before anything is published.
 - **Only the person's words set a status.** Never set one because the work looks finished. Words
   that fit two items or two statuses: ask which.
 - A task takes the status. A feature or a change request (`CR-001=done`) sets its tasks, then
-  follows them as after a sync; `in-progress` and `blocked` leave its finished tasks alone.
+  follows them as after a sync; `in-progress` and `blocked` leave its finished tasks alone,
+  unless all of them are finished.
 - `blocked` needs `--reason`: what is missing.
+- A mistake is taken back the same way: `FEAT-001=not-started` makes the feature accepted again,
+  `FEAT-001=in-progress` reopens it. Refused when the tracker itself says done (reopen it there,
+  then sync) or when a change request already builds on the done feature.
 - The feature must be accepted and have tasks. Without tasks, say so and offer to write them.
 - `waits` names a task that still depended on an open one. Tell the person; the status stands.
 - `not_done_because` says why a feature is not `done` yet, such as a criterion no task covers.

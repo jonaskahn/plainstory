@@ -190,9 +190,9 @@ def set_task_status(
     base = workspace.scope_dir(root, scope)
     feat, path, cr = task_file(base, tid)
     if source != "tracker":
-        if not cr:
+        if not cr and source != "owner":
             increment.guard(base, feat, "move a task")
-        elif source != "owner":
+        elif cr and source != "owner":
             raise ValueError(f"{tid} belongs to {cr}: its status comes from the tracker")
         if source != "owner" and state in ("in-progress", "done"):
             unmet = unmet_dependencies(root, scope, tid)
@@ -246,6 +246,37 @@ def _owner_blocks(base: Path, item: str) -> tuple[str, str | None, dict]:
     return feat, cr, blocks
 
 
+def _may_take_back(base: Path, feat: str) -> None:
+    """Refuse to reopen a done feature the owner's word did not close, or that a change request
+    already treats as built."""
+    from kitlib import changes, increment
+
+    said = increment.done_on_tracker(base, feat)
+    if said:
+        raise ValueError(f"{feat}: {said}. Reopen it there, then sync the status")
+    if status_of(paths.feature_doc(base, feat)) != "done":
+        return
+    for _, cr in changes.touching(base, feat):
+        if status_of(paths.cr_file(base, cr)) != "withdrawn":
+            raise ValueError(
+                f"{feat} stays done: {cr} changes it as a finished feature. Withdraw {cr} first, "
+                "or set the status of its tasks"
+            )
+
+
+def _back_to_accepted(base: Path, feat: str) -> None:
+    """A feature whose tasks are all back at `not-started` reads as accepted again, when its
+    accept still holds. A sync never does this: there the tracker says work began."""
+    from kitlib import lifecycle
+
+    doc = paths.feature_doc(base, feat)
+    states = {markdown.task_progress(b) for b in task_blocks(base, feat).values()}
+    if status_of(doc) != "in-development" or states - {"not-started", *INACTIVE}:
+        return
+    if lifecycle.approval_state(base, feat, doc.read_text(encoding="utf-8")) == "fresh":
+        set_status(doc, "ready-to-publish")
+
+
 def owner_sets(root: Path, scope: str, item: str, state: str, reason: str = "") -> dict:
     """Write where the work stands as the owner says it: one task, or every task of a feature
     or a change request. The feature or the change request then follows its tasks, as after a
@@ -255,8 +286,15 @@ def owner_sets(root: Path, scope: str, item: str, state: str, reason: str = "") 
     if state not in TASK_STATES:
         raise ValueError(f"status must be one of {', '.join(TASK_STATES)}")
     feat, cr, blocks = _owner_blocks(base, item)
+    if not cr and state != "done":
+        _may_take_back(base, feat)
     now = {tid: markdown.task_progress(b) for tid, b in blocks.items()}
-    keep = state in ("in-progress", "blocked") and not item.startswith("TASK-")
+    # Finished tasks stay finished while others are open; a feature that is done reopens whole.
+    keep = (
+        state in ("in-progress", "blocked")
+        and not item.startswith("TASK-")
+        and any(s not in (*INACTIVE, "done") for s in now.values())
+    )
     moved = [
         tid
         for tid, was in now.items()
@@ -265,6 +303,8 @@ def owner_sets(root: Path, scope: str, item: str, state: str, reason: str = "") 
     last: dict = {}
     for tid in moved:
         last = set_task_status(root, scope, tid, state, reason, source="owner")
+    if not cr:
+        _back_to_accepted(base, feat)
     # Asked for done, and still open: a criterion no done task covers, a text not landed.
     missing = [*(last.get("criteria_missing_evidence") or []), last.get("held") or ""]
     waits = {tid: unmet_dependencies(root, scope, tid) for tid in moved if state in STARTED[:2]}
