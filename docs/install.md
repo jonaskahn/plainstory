@@ -2,8 +2,8 @@
 
 ## Universal installation
 
-Plainstory ships four public `skills/<name>/SKILL.md` folders: `ps-start`, `ps-craft`,
-`ps-ship` and `ps-view`. Shared runtime and
+Plainstory ships five public `skills/<name>/SKILL.md` folders: `ps-start`, `ps-craft`,
+`ps-ship`, `ps-view` and `ps-explain`. Shared runtime and
 references live once in `skills/_shared/`. Packaging embeds a local `_shared/` copy in
 each shipped folder, so an uploaded ZIP is self-contained and never depends on a sibling.
 
@@ -95,7 +95,7 @@ copy; do not leave two managers publishing the same skill names. For manual ZIP 
 remove the previous Plainstory skill folders (including retired skills) before extracting
 the new set; never unzip over old folders. Never delete the whole shared skills directory.
 
-The plugin manifests declare the four public skills and one command, `ps-continue`. The skills
+The plugin manifests declare the five public skills and one command, `ps-continue`. The skills
 are slash commands by themselves. The command carries a Claude-specific `${CLAUDE_PLUGIN_ROOT}`
 path; skill folders remain host-neutral. A local install rewrites that path to an
 absolute one, so the command works without the plugin — see above. Installation writes

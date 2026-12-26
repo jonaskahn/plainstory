@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#casos-de-uso">Casos de uso</a> ·
   <a href="#começar">Começar</a> ·
-  <a href="#as-quatro-skills">Skills</a> ·
+  <a href="#as-cinco-skills">Skills</a> ·
   <a href="#a-pasta-do-projeto">Pasta do projeto</a> ·
   <a href="docs/install.md">Docs</a>
 </p>
@@ -105,9 +105,9 @@ Depois abra seu agente de código na pasta onde estão seus documentos e diga:
 comece uma especificação para o fluxo de reembolso
 ```
 
-`continue` sempre retoma de onde o projeto parou. Os comandos `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` e `/ps-continue` fazem o mesmo.
+`continue` sempre retoma de onde o projeto parou. Os comandos `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view`, `/ps-explain` e `/ps-continue` fazem o mesmo.
 
-## As quatro skills
+## As cinco skills
 
 | Skill | O que ela faz por você |
 | --- | --- |
@@ -115,6 +115,7 @@ comece uma especificação para o fluxo de reembolso
 | `ps-craft` | Importa material, conduz o Discover, divide o escopo, escreve e revisa funcionalidades, escreve suas tarefas, registra perguntas, decisões e mudanças, e desenha imagens. |
 | `ps-ship` | Publica funcionalidades e tarefas aprovadas no Jira, GitHub ou GitLab, só quando você pede, depois de uma simulação e do seu sim. |
 | `ps-view` | Abre o console local: Início, Funcionalidades com uma aba de Rastreio, cada funcionalidade e Decisões. |
+| `ps-explain` | Responde o quê, por quê ou e se sobre um item: em que ponto está, o que fazer a seguir e o que uma mudança tocaria. Não altera nada. |
 
 Uma questão técnica é explicada em palavras simples, com uma abordagem sugerida. Se você seguir, ela vira uma decisão; se deixar para depois, continua como pergunta aberta.
 

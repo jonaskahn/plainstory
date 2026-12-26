@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#anwendungsfälle">Anwendungsfälle</a> ·
   <a href="#loslegen">Loslegen</a> ·
-  <a href="#die-vier-skills">Skills</a> ·
+  <a href="#die-fünf-skills">Skills</a> ·
   <a href="#der-projektordner">Projektordner</a> ·
   <a href="docs/install.md">Doku</a>
 </p>
@@ -105,9 +105,9 @@ Die Installer brauchen weder Python noch Node und fragen, für welche Agenten in
 starte eine Spezifikation für den Rückerstattungsablauf
 ```
 
-`weiter` macht immer dort weiter, wo das Projekt steht. Die Slash-Befehle `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` und `/ps-continue` tun dasselbe.
+`weiter` macht immer dort weiter, wo das Projekt steht. Die Slash-Befehle `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view`, `/ps-explain` und `/ps-continue` tun dasselbe.
 
-## Die vier Skills
+## Die fünf Skills
 
 | Skill | Was er für dich tut |
 | --- | --- |
@@ -115,6 +115,7 @@ starte eine Spezifikation für den Rückerstattungsablauf
 | `ps-craft` | Importiert Material, führt Discover durch, teilt den Umfang auf, schreibt und prüft Features, schreibt ihre Aufgaben, hält Fragen, Entscheidungen und Änderungen fest und zeichnet Bilder. |
 | `ps-ship` | Veröffentlicht freigegebene Features und Aufgaben in Jira, GitHub oder GitLab, nur auf Wunsch, nach einem Probelauf und deinem Ja. |
 | `ps-view` | Öffnet die lokale Konsole: Start, Features mit Trace-Tab, jedes Feature und Entscheidungen. |
+| `ps-explain` | Beantwortet Was, Warum oder Was-wäre-wenn zu einem Element: wo es steht, was als Nächstes kommt, was eine Änderung berühren würde. Ändert nichts. |
 
 Ein technisches Thema wird in einfachen Worten erklärt, mit einem vorgeschlagenen Weg. Gehst du ihn, wird daraus eine Entscheidung; parkst du es, bleibt es eine offene Frage.
 

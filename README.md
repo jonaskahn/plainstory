@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#use-cases">Use cases</a> ·
   <a href="#get-started">Get started</a> ·
-  <a href="#the-four-skills">Skills</a> ·
+  <a href="#the-five-skills">Skills</a> ·
   <a href="#the-project-folder">Project folder</a> ·
   <a href="docs/install.md">Docs</a>
 </p>
@@ -124,9 +124,9 @@ start a spec for the refunds flow
 ```
 
 `continue` always picks up where the project stands. The slash commands `/ps-start`,
-`/ps-craft`, `/ps-ship`, `/ps-view` and `/ps-continue` do the same.
+`/ps-craft`, `/ps-ship`, `/ps-view`, `/ps-explain` and `/ps-continue` do the same.
 
-## The four skills
+## The five skills
 
 | Skill | What it does for you |
 | --- | --- |
@@ -134,6 +134,7 @@ start a spec for the refunds flow
 | `ps-craft` | Imports material, runs Discover, splits the scope, writes and reviews features, writes their tasks, records questions, decisions and changes, and draws pictures. |
 | `ps-ship` | Publishes approved features and tasks to Jira, GitHub or GitLab, only when you ask, after a dry run and your yes. |
 | `ps-view` | Opens the local console: Home, Features with a Trace tab, each feature, and Decisions. |
+| `ps-explain` | Answers what, why or what if about one item: where it stands, what to do next, what a change would touch. It changes nothing. |
 
 A technical concern is explained in plain words with a suggested approach. Go ahead and it becomes
 a decision; park it and it stays an open question.

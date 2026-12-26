@@ -36,6 +36,6 @@ Short warnings at an action boundary are deliberate; full procedures have one ow
 Load the requested SKILL (or start for routing), then the files its "Read first" line names:
 `kernel.md` always, `station.md` for station skills, `analysis.md` for craft (and start at
 intake). Load specialist references at the named need, never just in case. Station skills
-(start, craft, ship) finish with finish.py; ps-view finishes with a report. Consult completion for repair details and handoff for flow.
+(start, craft, ship) finish with finish.py; ps-view finishes with a report and ps-explain with its answer. Consult completion for repair details and handoff for flow.
 Craft acceptance delivers features/tasks. Ship always requires a
 publication request and its own fresh confirmation. View remains outside lifecycle advancement.

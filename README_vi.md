@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#tình-huống-sử-dụng">Tình huống sử dụng</a> ·
   <a href="#bắt-đầu">Bắt đầu</a> ·
-  <a href="#bốn-kỹ-năng">Kỹ năng</a> ·
+  <a href="#năm-kỹ-năng">Kỹ năng</a> ·
   <a href="#thư-mục-dự-án">Thư mục dự án</a> ·
   <a href="docs/install.md">Tài liệu</a>
 </p>
@@ -105,9 +105,9 @@ Sau đó mở trợ lý lập trình trong thư mục chứa tài liệu của b
 bắt đầu viết đặc tả cho luồng hoàn tiền
 ```
 
-`tiếp tục` luôn làm tiếp từ chỗ dự án đang dừng. Các lệnh `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` và `/ps-continue` cũng làm như vậy.
+`tiếp tục` luôn làm tiếp từ chỗ dự án đang dừng. Các lệnh `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view`, `/ps-explain` và `/ps-continue` cũng làm như vậy.
 
-## Bốn kỹ năng
+## Năm kỹ năng
 
 | Kỹ năng | Làm gì cho bạn |
 | --- | --- |
@@ -115,6 +115,7 @@ bắt đầu viết đặc tả cho luồng hoàn tiền
 | `ps-craft` | Nhập tài liệu, chạy Discover, chia phạm vi, viết và rà soát tính năng, viết công việc, ghi lại câu hỏi, quyết định và thay đổi, và vẽ hình. |
 | `ps-ship` | Đăng tính năng và công việc đã duyệt lên Jira, GitHub hoặc GitLab, chỉ khi bạn yêu cầu, sau bản chạy thử và cái gật đầu của bạn. |
 | `ps-view` | Mở bảng điều khiển cục bộ: Trang chủ, Tính năng với thẻ Truy vết, từng tính năng, và Quyết định. |
+| `ps-explain` | Trả lời câu hỏi là gì, vì sao hoặc nếu như về một mục: đang ở đâu, làm gì tiếp theo, thay đổi sẽ ảnh hưởng đến những gì. Không sửa gì cả. |
 
 Một vấn đề kỹ thuật được giải thích bằng lời dễ hiểu, kèm cách làm gợi ý. Đồng ý thì nó thành một quyết định; tạm gác thì nó vẫn là câu hỏi mở.
 

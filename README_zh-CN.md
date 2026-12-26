@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#使用场景">使用场景</a> ·
   <a href="#快速开始">快速开始</a> ·
-  <a href="#四个技能">技能</a> ·
+  <a href="#五个技能">技能</a> ·
   <a href="#项目文件夹">项目文件夹</a> ·
   <a href="docs/install.md">文档</a>
 </p>
@@ -105,9 +105,9 @@ npx skills add jonaskahn/plainstory -g
 为退款流程开始写规格说明
 ```
 
-`继续` 总会从项目当前的进度接着做。斜杠命令 `/ps-start`、`/ps-craft`、`/ps-ship`、`/ps-view` 和 `/ps-continue` 作用相同。
+`继续` 总会从项目当前的进度接着做。斜杠命令 `/ps-start`、`/ps-craft`、`/ps-ship`、`/ps-view`、`/ps-explain` 和 `/ps-continue` 作用相同。
 
-## 四个技能
+## 五个技能
 
 | 技能 | 它为你做什么 |
 | --- | --- |
@@ -115,6 +115,7 @@ npx skills add jonaskahn/plainstory -g
 | `ps-craft` | 导入材料、进行 Discover、拆分范围、编写并评审功能、编写任务、记录问题、决策和变更，并绘制图示。 |
 | `ps-ship` | 把已批准的功能和任务发布到 Jira、GitHub 或 GitLab，只在你要求时，先演练再等你同意。 |
 | `ps-view` | 打开本地控制台：首页、带追溯页签的功能列表、每个功能，以及决策。 |
+| `ps-explain` | 回答关于某一项的“是什么”“为什么”或“如果……会怎样”：现在到哪一步、接下来做什么、改动会影响什么。它不修改任何内容。 |
 
 技术问题会用通俗的话讲清楚，并附上建议方案。你采纳，它就成为一项决策；你暂缓，它就保留为未决问题。
 

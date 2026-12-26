@@ -1,6 +1,6 @@
 # Working on Plainstory
 
-The repository holds the four skills, the shared code they copy, the console and the tests.
+The repository holds the five skills, the shared code they copy, the console and the tests.
 
 ```text
 skills/_shared/    shared references and scripts; the only place to edit them

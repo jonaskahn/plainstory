@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#cas-dusage">Cas d’usage</a> ·
   <a href="#démarrer">Démarrer</a> ·
-  <a href="#les-quatre-skills">Skills</a> ·
+  <a href="#les-cinq-skills">Skills</a> ·
   <a href="#le-dossier-du-projet">Dossier du projet</a> ·
   <a href="docs/install.md">Docs</a>
 </p>
@@ -105,9 +105,9 @@ Ouvrez ensuite votre agent de code dans le dossier où se trouvent vos documents
 lance une spec pour le parcours de remboursement
 ```
 
-`continue` reprend toujours là où en est le projet. Les commandes `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view` et `/ps-continue` font de même.
+`continue` reprend toujours là où en est le projet. Les commandes `/ps-start`, `/ps-craft`, `/ps-ship`, `/ps-view`, `/ps-explain` et `/ps-continue` font de même.
 
-## Les quatre skills
+## Les cinq skills
 
 | Skill | Ce qu’il fait pour vous |
 | --- | --- |
@@ -115,6 +115,7 @@ lance une spec pour le parcours de remboursement
 | `ps-craft` | Importe le matériau, mène Discover, découpe le périmètre, rédige et fait relire les fonctionnalités, écrit leurs tâches, consigne questions, décisions et changements, et dessine des images. |
 | `ps-ship` | Publie les fonctionnalités et tâches approuvées dans Jira, GitHub ou GitLab, seulement à votre demande, après un essai à blanc et votre accord. |
 | `ps-view` | Ouvre la console locale : Accueil, Fonctionnalités avec un onglet Trace, chaque fonctionnalité, et Décisions. |
+| `ps-explain` | Répond aux quoi, pourquoi et et-si sur un élément : où il en est, la suite, ce qu’un changement toucherait. Ne modifie rien. |
 
 Un sujet technique est expliqué simplement, avec une approche suggérée. Vous la retenez et elle devient une décision ; vous la mettez de côté et elle reste une question ouverte.
 
