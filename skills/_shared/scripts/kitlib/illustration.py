@@ -15,7 +15,17 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from kitlib import frontmatter, fsio, graph, graph_query, ids, markdown, paths, workspace
+from kitlib import (
+    frontmatter,
+    fsio,
+    graph,
+    graph_query,
+    ids,
+    markdown,
+    paths,
+    text_rules,
+    workspace,
+)
 
 DRAW = "DRAW"
 PROSE = "PROSE"
@@ -370,6 +380,8 @@ def _ids_in(feature_doc: str, scope: str) -> tuple[set[str], set[str]]:
     criteria = sections.get("Acceptance criteria")
     for acid in markdown.ac_blocks(criteria):
         live.add(ids.qualify(scope, acid))
+    for rule in text_rules.rule_texts(parsed.body):
+        live.add(ids.qualify(scope, rule))
     for acid in markdown.ac_tombstones(criteria):
         key = ids.qualify(scope, acid)
         live.discard(key)

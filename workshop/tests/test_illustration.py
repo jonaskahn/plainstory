@@ -102,6 +102,18 @@ class ChipTests(unittest.TestCase):
         self.assertEqual(stale["chip"], illustration.CHECK)
         self.assertEqual(stale["stale"], ["REF:AC-001-3"])
 
+    def test_a_rule_the_feature_states_itself_is_no_missing_id(self):
+        text = DRAW.replace("FEAT-009", "FEAT-001").replace("AC-009-", "AC-001-")
+        self.write_feature(text, "FEAT-001.md")
+        spec = self.base / "diagrams/flow.json"
+        spec.parent.mkdir(parents=True)
+        spec.write_text(CURRENT.read_text().replace("AC-001-2", "BR-009"))
+        self.assertIn("REF:BR-009", illustration.state(self.base, "FEAT-001")["stale"])
+        heading = "## Business rules\n"
+        text = text.replace(heading, heading + "- BR-009: one request per order.\n")
+        self.write_feature(text, "FEAT-001.md")
+        self.assertNotIn("REF:BR-009", illustration.state(self.base, "FEAT-001")["stale"])
+
     def test_a_picture_across_features_is_no_features_own(self):
         root = self.base / "refund"
         shutil.copytree(FIXTURES / "refund/after-spec", root)
