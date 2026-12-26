@@ -6,7 +6,7 @@
 
 <p align="center">
   Turn scattered notes into features your team can build, agreed with you first.<br />
-  Business analysis skills for your coding agent, kept as plain Markdown.
+  Business analysis for your coding agent or an AI chat, kept as plain Markdown.
 </p>
 
 <p align="center">
@@ -85,7 +85,7 @@ A flow is easier to agree when people can see it. Say `draw FEAT-004` or `diagra
 group`. Plainstory draws it from the agreed text, in the style you choose, and asks whether and
 where to keep it.
 
-**You get** a clean SVG for the feature, and a PNG copy for the tracker when you publish.
+**You get** each picture you keep as a clean SVG and a PNG, ready for a page, a slide or a ticket.
 
 ### Review and approve in the browser
 
@@ -93,6 +93,27 @@ Say `open the console`. A local page shows every feature, its trace and the open
 can answer questions, accept features and confirm tasks there; nothing leaves your machine.
 
 ## Get started
+
+Plainstory comes in two editions. They follow the same rules and write the same files.
+
+|  | Core | Full |
+| --- | --- | --- |
+| **Where** | a chat: Claude, ChatGPT or Gemini | a coding agent: Claude Code, Codex, Cursor and others |
+| **What it is** | one small skill in a ZIP you upload | five skills, installed with one command |
+| **What it does** | reads your material, asks, splits, writes, reviews, lists tasks, handles changes, explains, draws | the same, plus Jira, GitHub and GitLab, the console, Git history, large sets of documents, deeper reviews and 20 picture types |
+| **Your project** | a ZIP you download and attach again next time | a folder beside your documents |
+
+Not sure? Start with core. Full opens a core ZIP as it is, so nothing is lost when you move on.
+
+### Core: in a chat
+
+1. Download `plainstory-core-<version>.zip` from the [latest release](https://github.com/jonaskahn/plainstory/releases/latest). Don't unpack it.
+2. Add it in the app's skills settings.
+3. Attach your notes or describe the idea, and say `use plainstory: start a spec for the refunds flow`.
+
+It gives you the project as a ZIP, and each picture as SVG and PNG. In a new chat, attach that ZIP and say `continue`.
+
+### Full: with your coding agent
 
 macOS and Linux:
 
@@ -149,7 +170,7 @@ refund-portal/
 ├── analysis/             # what was learned: material map, idea briefs
 ├── features/<group>/
 │   └── FEAT-001.md       # the feature, then its tasks under ## Tasks
-├── diagrams/             # FEAT-001.flow.svg, and its PNG copy for the tracker
+├── diagrams/             # FEAT-001.flow.svg and .png, and what they are drawn from
 ├── review/FEAT-001/      # review pack and brief
 ├── questions/  decisions/  changes/
 └── .metadata/            # registry, logs, generated data
@@ -172,7 +193,7 @@ committed, and pushed when a remote is set.
 
 [Install](docs/install.md) · [Glossary](docs/glossary.md) · [Conventions](docs/conventions.md) ·
 [Security](docs/security.md) · [Sources](docs/sources.md) · [Develop](docs/develop.md) ·
-[Changelog](CHANGELOG.md)
+[Maintain](docs/maintaining.md) · [Changelog](CHANGELOG.md)
 
 ## License
 

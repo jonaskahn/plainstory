@@ -6,7 +6,7 @@
 
 <p align="center">
   Aus verstreuten Notizen werden Features, die dein Team bauen kann, vorher mit dir abgestimmt.<br />
-  Skills für Business-Analyse in deinem Coding-Agenten, als schlichtes Markdown.
+  Business-Analyse für deinen Coding-Agenten oder einen KI-Chat, als schlichtes Markdown.
 </p>
 
 <p align="center">
@@ -71,13 +71,34 @@ Dein Team arbeitet mit Jira, GitHub oder GitLab. Sag `veröffentliche FEAT-004 i
 
 Ein Ablauf lässt sich leichter abstimmen, wenn man ihn sieht. Sag `zeichne FEAT-004` oder `zeichne ein Diagramm der Gruppe Rückerstattungen`. Plainstory zeichnet es aus dem abgestimmten Text, im Stil deiner Wahl, und fragt, ob und wo es gespeichert werden soll.
 
-**Du bekommst** ein sauberes SVG für das Feature, und beim Veröffentlichen eine PNG-Kopie für den Tracker.
+**Du bekommst** jedes Bild, das du behältst, als sauberes SVG und als PNG, fertig für eine Seite, eine Folie oder ein Ticket.
 
 ### Im Browser prüfen und freigeben
 
 Sag `öffne die Konsole`. Eine lokale Seite zeigt jedes Feature, seine Nachverfolgung und die offenen Entscheidungen. Dort kannst du Fragen beantworten, Features abnehmen und Aufgaben bestätigen; nichts verlässt deinen Rechner.
 
 ## Loslegen
+
+Plainstory gibt es in zwei Editionen. Beide folgen denselben Regeln und schreiben dieselben Dateien.
+
+|  | Core | Full |
+| --- | --- | --- |
+| **Wo** | in einem Chat: Claude, ChatGPT oder Gemini | in einem Coding-Agenten: Claude Code, Codex, Cursor und andere |
+| **Was es ist** | ein kleiner Skill als ZIP zum Hochladen | fünf Skills, mit einem Befehl installiert |
+| **Was es kann** | Material lesen, fragen, aufteilen, schreiben, prüfen, Aufgaben ableiten, Änderungen verfolgen, erklären, zeichnen | dasselbe, dazu Jira, GitHub und GitLab, die Konsole, Git-Verlauf, große Dokumentmengen, gründlichere Prüfungen und 20 Bildtypen |
+| **Dein Projekt** | ein ZIP, das du herunterlädst und beim nächsten Mal wieder anhängst | ein Ordner neben deinen Dokumenten |
+
+Unsicher? Fang mit Core an. Full öffnet ein ZIP aus Core unverändert, beim Wechsel geht also nichts verloren.
+
+### Core: in einem Chat
+
+1. Lade `plainstory-core-<version>.zip` vom [neuesten Release](https://github.com/jonaskahn/plainstory/releases/latest) herunter. Nicht entpacken.
+2. Füge es in den Skill-Einstellungen der App hinzu.
+3. Hänge deine Notizen an oder beschreibe die Idee und sag `nutze plainstory: starte eine Spezifikation für den Rückerstattungsablauf`.
+
+Du bekommst das Projekt als ZIP und jedes Bild als SVG und PNG. Hänge das ZIP in einem neuen Chat an und sag `weiter`.
+
+### Full: mit deinem Coding-Agenten
 
 macOS und Linux:
 
@@ -129,7 +150,7 @@ refund-portal/
 ├── analysis/             # was gelernt wurde: Materialkarte, Ideen-Briefs
 ├── features/<group>/
 │   └── FEAT-001.md       # das Feature, darunter seine Aufgaben unter ## Tasks
-├── diagrams/             # FEAT-001.flow.svg und die PNG-Kopie für den Tracker
+├── diagrams/             # FEAT-001.flow.svg und .png, samt ihrer Vorlage
 ├── review/FEAT-001/      # Review-Paket und Brief
 ├── questions/  decisions/  changes/
 └── .metadata/            # Register, Logs, generierte Daten
@@ -151,7 +172,7 @@ Er liegt neben deinen Dokumenten, nie in einem Code-Repository. Mit Git wird jed
 
 [Installation](docs/install.md) · [Glossar](docs/glossary.md) · [Konventionen](docs/conventions.md) ·
 [Sicherheit](docs/security.md) · [Quellen](docs/sources.md) · [Entwicklung](docs/develop.md) ·
-[Changelog](CHANGELOG.md)
+[Pflege](docs/maintaining.md) · [Changelog](CHANGELOG.md)
 
 ## Lizenz
 

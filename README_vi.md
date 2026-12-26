@@ -6,7 +6,7 @@
 
 <p align="center">
   Biến những ghi chú rời rạc thành tính năng mà nhóm của bạn xây dựng được, thống nhất với bạn trước.<br />
-  Bộ kỹ năng phân tích nghiệp vụ cho trợ lý lập trình của bạn, lưu bằng Markdown thuần.
+  Phân tích nghiệp vụ cho trợ lý lập trình hoặc ứng dụng chat AI của bạn, lưu bằng Markdown thuần.
 </p>
 
 <p align="center">
@@ -71,13 +71,34 @@ Nhóm của bạn làm việc trên Jira, GitHub hoặc GitLab. Hãy nói `đăn
 
 Một luồng dễ thống nhất hơn khi mọi người nhìn thấy nó. Hãy nói `vẽ FEAT-004` hoặc `vẽ sơ đồ nhóm hoàn tiền`. Plainstory vẽ từ câu chữ đã thống nhất, theo phong cách bạn chọn, rồi hỏi có giữ lại không và giữ ở đâu.
 
-**Bạn nhận được** một tệp SVG gọn gàng cho tính năng, và bản PNG cho công cụ quản lý công việc khi bạn đăng.
+**Bạn nhận được** mỗi hình bạn giữ lại ở dạng SVG gọn gàng và PNG, sẵn sàng cho trang tài liệu, slide hay ticket.
 
 ### Rà soát và duyệt trên trình duyệt
 
 Hãy nói `mở bảng điều khiển`. Một trang cục bộ cho thấy mọi tính năng, phần truy vết và các quyết định còn mở. Bạn có thể trả lời câu hỏi, chấp nhận tính năng và xác nhận công việc ngay tại đó; không gì rời khỏi máy của bạn.
 
 ## Bắt đầu
+
+Plainstory có hai phiên bản. Cả hai theo cùng quy tắc và ghi ra cùng loại tệp.
+
+|  | Core | Full |
+| --- | --- | --- |
+| **Dùng ở đâu** | trong chat: Claude, ChatGPT hoặc Gemini | trong trợ lý lập trình: Claude Code, Codex, Cursor và các trợ lý khác |
+| **Là gì** | một kỹ năng nhỏ trong tệp ZIP bạn tải lên | năm kỹ năng, cài bằng một lệnh |
+| **Làm được gì** | đọc tài liệu, hỏi, chia nhỏ, viết, rà soát, lập công việc, xử lý thay đổi, giải thích, vẽ hình | như trên, thêm Jira, GitHub và GitLab, bảng điều khiển, lịch sử Git, bộ tài liệu lớn, rà soát sâu hơn và 20 loại hình vẽ |
+| **Dự án của bạn** | một tệp ZIP bạn tải về và đính kèm lại lần sau | một thư mục cạnh tài liệu của bạn |
+
+Chưa chắc chọn gì? Hãy bắt đầu với core. Full mở được ngay tệp ZIP của core, nên bạn không mất gì khi chuyển sang.
+
+### Core: trong chat
+
+1. Tải `plainstory-core-<version>.zip` từ [bản phát hành mới nhất](https://github.com/jonaskahn/plainstory/releases/latest). Đừng giải nén.
+2. Thêm tệp đó trong phần cài đặt kỹ năng (skills) của ứng dụng.
+3. Đính kèm ghi chú hoặc mô tả ý tưởng, rồi nói `dùng plainstory: bắt đầu viết đặc tả cho luồng hoàn tiền`.
+
+Bạn nhận được dự án dưới dạng tệp ZIP, và mỗi hình vẽ ở cả SVG lẫn PNG. Ở cuộc chat mới, đính kèm lại tệp ZIP đó và nói `tiếp tục`.
+
+### Full: với trợ lý lập trình
 
 macOS và Linux:
 
@@ -129,7 +150,7 @@ refund-portal/
 ├── analysis/             # những gì đã hiểu: bản đồ tài liệu, bản tóm tắt ý tưởng
 ├── features/<group>/
 │   └── FEAT-001.md       # tính năng, rồi công việc dưới ## Tasks
-├── diagrams/             # FEAT-001.flow.svg và bản PNG cho công cụ quản lý
+├── diagrams/             # FEAT-001.flow.svg và .png, kèm dữ liệu gốc của hình
 ├── review/FEAT-001/      # gói rà soát và bản tóm tắt
 ├── questions/  decisions/  changes/
 └── .metadata/            # sổ đăng ký, nhật ký, dữ liệu tự sinh
@@ -151,7 +172,7 @@ Thư mục nằm cạnh tài liệu của bạn, không bao giờ nằm trong kh
 
 [Cài đặt](docs/install.md) · [Thuật ngữ](docs/glossary.md) · [Quy ước](docs/conventions.md) ·
 [Bảo mật](docs/security.md) · [Nguồn](docs/sources.md) · [Phát triển](docs/develop.md) ·
-[Nhật ký thay đổi](CHANGELOG.md)
+[Bảo trì](docs/maintaining.md) · [Nhật ký thay đổi](CHANGELOG.md)
 
 ## Giấy phép
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+- Two editions with the same rules and the same files:
+  - **Core** is new: one small skill, `plainstory`, in a ZIP you upload to Claude, ChatGPT or Gemini.
+    It reads what you bring, asks, splits, writes, reviews, lists tasks, handles changes, explains and
+    draws. Your project comes back as a ZIP; attach it again to go on in another chat.
+  - **Full** is the five `ps-*` skills as before. The installers, `npx skills` and the plugin give full.
+    It opens a project made with core as it is, agreements included.
+- Pictures: every picture you keep now comes as an SVG and a PNG, not only at publish. Drawing a
+  project again in another style makes its PNGs again too. Pillow is enough to make them; nothing is
+  ever installed for you, and without a program for it the SVG is kept and you are told.
+- PNG copies of the styles Draft, Manifest and Sketch show the words on their lines again when
+  cairosvg makes them.
+- A picture that names a business rule its own feature states is no longer reported as out of date.
+- Releases: a pushed version tag makes the GitHub release with `plainstory-core-<version>.zip` and
+  `plainstory-full-<version>.zip`.
+- For scripts of your own: the small set of diagram types is called `basic`, so
+  `package.py --profile core` and `install.py --profile core` are now `--profile basic`.
+
 ## 0.4.0
 
 - `ps-explain`, a fifth skill: ask what, why, how or what if about a feature, criterion, task, rule,

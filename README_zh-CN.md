@@ -6,7 +6,7 @@
 
 <p align="center">
   把零散的笔记变成团队能直接开发的功能，并先与你确认。<br />
-  为你的编程助手准备的业务分析技能，全部以纯 Markdown 保存。
+  可用于编程助手或 AI 聊天的业务分析，全部以纯 Markdown 保存。
 </p>
 
 <p align="center">
@@ -71,13 +71,34 @@
 
 流程看得见，才更容易达成一致。说 `画出 FEAT-004` 或 `给退款分组画个图`。Plainstory 根据已确认的文字、按你选的风格作图，并询问是否保留、保存在哪里。
 
-**你会得到** 一张干净的功能 SVG，发布时还会附上给跟踪系统的 PNG 副本。
+**你会得到** 你保留的每张图的干净 SVG 和 PNG，可直接用于文档、幻灯片或工单。
 
 ### 在浏览器里评审和批准
 
 说 `打开控制台`。本地页面会展示每个功能、它的追溯关系和待定决策。你可以在那里回答问题、验收功能、确认任务；所有内容都不会离开你的电脑。
 
 ## 快速开始
+
+Plainstory 有两个版本，遵循同样的规则，写出同样的文件。
+
+|  | Core | Full |
+| --- | --- | --- |
+| **在哪里用** | 聊天中：Claude、ChatGPT 或 Gemini | 编程助手中：Claude Code、Codex、Cursor 等 |
+| **是什么** | 一个小技能，装在你上传的 ZIP 里 | 五个技能，一条命令安装 |
+| **能做什么** | 阅读材料、提问、拆分、撰写、评审、列任务、处理变更、解释、画图 | 以上全部，另有 Jira、GitHub 和 GitLab、控制台、Git 历史、大批文档、更深入的评审和 20 种图 |
+| **你的项目** | 一个 ZIP，下载后下次再附上 | 一个放在你文档旁边的文件夹 |
+
+拿不准？先用 core。full 可以直接打开 core 的 ZIP，换过去什么都不会丢。
+
+### Core：在聊天中
+
+1. 从[最新发布](https://github.com/jonaskahn/plainstory/releases/latest)下载 `plainstory-core-<version>.zip`，不要解压。
+2. 在应用的技能设置里添加它。
+3. 附上笔记或描述你的想法，然后说 `使用 plainstory：开始写退款流程的规格`。
+
+你会得到一个装着项目的 ZIP，每张图都有 SVG 和 PNG。在新的聊天里附上这个 ZIP，说 `继续` 即可。
+
+### Full：配合编程助手
 
 macOS 和 Linux：
 
@@ -129,7 +150,7 @@ refund-portal/
 ├── analysis/             # 梳理出的理解：材料地图、想法简报
 ├── features/<group>/
 │   └── FEAT-001.md       # 功能本身，任务写在其下的 ## Tasks
-├── diagrams/             # FEAT-001.flow.svg 及给跟踪系统的 PNG 副本
+├── diagrams/             # FEAT-001.flow.svg 和 .png，以及它们的源数据
 ├── review/FEAT-001/      # 评审包和简报
 ├── questions/  decisions/  changes/
 └── .metadata/            # 登记表、日志、生成的数据
@@ -151,7 +172,7 @@ refund-portal/
 
 [安装](docs/install.md) · [术语表](docs/glossary.md) · [约定](docs/conventions.md) ·
 [安全](docs/security.md) · [来源](docs/sources.md) · [开发](docs/develop.md) ·
-[更新日志](CHANGELOG.md)
+[维护](docs/maintaining.md) · [更新日志](CHANGELOG.md)
 
 ## 许可证
 

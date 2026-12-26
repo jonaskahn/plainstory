@@ -6,7 +6,7 @@
 
 <p align="center">
   Transformez des notes éparses en fonctionnalités que votre équipe peut construire, validées avec vous d’abord.<br />
-  Des skills d’analyse métier pour votre agent de code, en Markdown simple.
+  L’analyse métier pour votre agent de code ou un chat IA, en Markdown simple.
 </p>
 
 <p align="center">
@@ -71,13 +71,34 @@ Votre équipe travaille avec Jira, GitHub ou GitLab. Dites `publie FEAT-004 dans
 
 Un parcours se valide plus facilement quand on le voit. Dites `dessine FEAT-004` ou `fais un schéma du groupe remboursements`. Plainstory le dessine à partir du texte validé, dans le style de votre choix, et vous demande s’il faut le garder et où.
 
-**Vous obtenez** un SVG net pour la fonctionnalité, et une copie PNG pour l’outil de suivi à la publication.
+**Vous obtenez** chaque image que vous gardez en SVG net et en PNG, prête pour une page, une diapositive ou un ticket.
 
 ### Relire et approuver dans le navigateur
 
 Dites `ouvre la console`. Une page locale montre chaque fonctionnalité, sa traçabilité et les décisions en attente. Vous pouvez y répondre aux questions, accepter des fonctionnalités et confirmer des tâches ; rien ne quitte votre machine.
 
 ## Démarrer
+
+Plainstory existe en deux éditions. Elles suivent les mêmes règles et écrivent les mêmes fichiers.
+
+|  | Core | Full |
+| --- | --- | --- |
+| **Où** | dans un chat : Claude, ChatGPT ou Gemini | dans un agent de code : Claude Code, Codex, Cursor et d’autres |
+| **Ce que c’est** | un petit skill dans un ZIP à importer | cinq skills, installés en une commande |
+| **Ce qu’elle fait** | lit votre matériau, questionne, découpe, rédige, relit, liste les tâches, suit les changements, explique, dessine | la même chose, plus Jira, GitHub et GitLab, la console, l’historique Git, les grands lots de documents, des relectures plus poussées et 20 types d’images |
+| **Votre projet** | un ZIP que vous téléchargez et joignez la fois suivante | un dossier à côté de vos documents |
+
+Vous hésitez ? Commencez par core. Full ouvre tel quel un ZIP de core : rien ne se perd quand vous passez à l’autre.
+
+### Core : dans un chat
+
+1. Téléchargez `plainstory-core-<version>.zip` depuis la [dernière version](https://github.com/jonaskahn/plainstory/releases/latest). Ne le décompressez pas.
+2. Ajoutez-le dans les réglages de skills de l’application.
+3. Joignez vos notes ou décrivez l’idée, puis dites `utilise plainstory : lance une spec pour le parcours de remboursement`.
+
+Vous recevez le projet dans un ZIP, et chaque image en SVG et en PNG. Dans un nouveau chat, joignez ce ZIP et dites `continue`.
+
+### Full : avec votre agent de code
 
 macOS et Linux :
 
@@ -129,7 +150,7 @@ refund-portal/
 ├── analysis/             # ce qui a été compris : carte du matériau, notes d’idée
 ├── features/<group>/
 │   └── FEAT-001.md       # la fonctionnalité, puis ses tâches sous ## Tasks
-├── diagrams/             # FEAT-001.flow.svg et sa copie PNG pour l’outil de suivi
+├── diagrams/             # FEAT-001.flow.svg et .png, avec leur source
 ├── review/FEAT-001/      # dossier de relecture et brief
 ├── questions/  decisions/  changes/
 └── .metadata/            # registre, journaux, données générées
@@ -151,7 +172,7 @@ Il vit à côté de vos documents, jamais dans un dépôt de code. Avec Git, cha
 
 [Installation](docs/install.md) · [Glossaire](docs/glossary.md) · [Conventions](docs/conventions.md) ·
 [Sécurité](docs/security.md) · [Sources](docs/sources.md) · [Développement](docs/develop.md) ·
-[Changelog](CHANGELOG.md)
+[Maintenance](docs/maintaining.md) · [Changelog](CHANGELOG.md)
 
 ## Licence
 

@@ -6,7 +6,7 @@
 
 <p align="center">
   흩어진 메모를 팀이 만들 수 있는 기능으로 바꿉니다. 먼저 당신과 합의한 뒤에.<br />
-  코딩 에이전트를 위한 비즈니스 분석 스킬, 모두 일반 Markdown으로 남습니다.
+  코딩 에이전트나 AI 채팅에서 쓰는 비즈니스 분석, 모두 일반 Markdown으로 남습니다.
 </p>
 
 <p align="center">
@@ -71,13 +71,34 @@
 
 흐름은 눈에 보일 때 합의하기 쉽습니다. `FEAT-004를 그려 줘` 또는 `환불 그룹 다이어그램을 그려 줘`라고 말하세요. Plainstory가 합의된 문구로, 당신이 고른 스타일로 그리고, 저장할지와 어디에 둘지 묻습니다.
 
-**얻는 것:** 기능을 위한 깔끔한 SVG, 그리고 게시할 때 트래커용 PNG 사본.
+**얻는 것:** 남기기로 한 그림마다 깔끔한 SVG와 PNG. 문서, 슬라이드, 티켓에 바로 쓸 수 있습니다.
 
 ### 브라우저에서 리뷰하고 승인하기
 
 `콘솔 열어 줘`라고 말하세요. 로컬 페이지에서 모든 기능, 추적 정보, 미결 결정을 볼 수 있습니다. 그곳에서 질문에 답하고, 기능을 수락하고, 작업을 확정할 수 있습니다. 어떤 것도 당신의 컴퓨터를 벗어나지 않습니다.
 
 ## 시작하기
+
+Plainstory에는 두 가지 에디션이 있습니다. 규칙도, 만들어 내는 파일도 같습니다.
+
+|  | Core | Full |
+| --- | --- | --- |
+| **쓰는 곳** | 채팅: Claude, ChatGPT, Gemini | 코딩 에이전트: Claude Code, Codex, Cursor 등 |
+| **구성** | 업로드하는 ZIP에 담긴 작은 스킬 하나 | 명령 한 번으로 설치하는 다섯 가지 스킬 |
+| **하는 일** | 자료 읽기, 질문, 나누기, 작성, 리뷰, 작업 목록, 변경 처리, 설명, 그림 | 같은 일에 더해 Jira·GitHub·GitLab, 콘솔, Git 이력, 대량의 문서, 더 깊은 리뷰, 20가지 그림 유형 |
+| **프로젝트** | 내려받아 다음에 다시 첨부하는 ZIP | 문서 옆에 있는 폴더 |
+
+잘 모르겠다면 core로 시작하세요. full은 core의 ZIP을 그대로 열기 때문에 옮겨 가도 잃는 것이 없습니다.
+
+### Core: 채팅에서
+
+1. [최신 릴리스](https://github.com/jonaskahn/plainstory/releases/latest)에서 `plainstory-core-<version>.zip`을 내려받습니다. 압축은 풀지 마세요.
+2. 앱의 스킬 설정에서 추가합니다.
+3. 메모를 첨부하거나 아이디어를 설명하고 `plainstory를 사용해서 환불 흐름의 스펙을 시작해 줘`라고 말합니다.
+
+프로젝트는 ZIP으로, 그림은 각각 SVG와 PNG로 받습니다. 새 채팅에서는 그 ZIP을 첨부하고 `계속`이라고 말하세요.
+
+### Full: 코딩 에이전트와 함께
 
 macOS와 Linux:
 
@@ -129,7 +150,7 @@ refund-portal/
 ├── analysis/             # 파악한 것: 자료 지도, 아이디어 브리프
 ├── features/<group>/
 │   └── FEAT-001.md       # 기능, 그 아래 ## Tasks에 작업
-├── diagrams/             # FEAT-001.flow.svg와 트래커용 PNG 사본
+├── diagrams/             # FEAT-001.flow.svg와 .png, 그리고 그 원본 데이터
 ├── review/FEAT-001/      # 리뷰 묶음과 브리프
 ├── questions/  decisions/  changes/
 └── .metadata/            # 레지스트리, 로그, 생성 데이터
@@ -151,7 +172,7 @@ refund-portal/
 
 [설치](docs/install.md) · [용어집](docs/glossary.md) · [규칙](docs/conventions.md) ·
 [보안](docs/security.md) · [출처](docs/sources.md) · [개발](docs/develop.md) ·
-[변경 기록](CHANGELOG.md)
+[유지 관리](docs/maintaining.md) · [변경 기록](CHANGELOG.md)
 
 ## 라이선스
 

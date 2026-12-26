@@ -29,6 +29,9 @@ A module core needs must not lead to git, the graph or a tracker. When `core_edi
 suddenly adds many files, a shared module began to import one of those: move the part core needs into
 a module of its own.
 
+The words a request should and should not reach core with, and what a good answer does, are in
+`workshop/evals/plainstory/`. They are read by people and agents; no test runs them.
+
 ## Release
 
 Pushes and merges run tests only. Nothing raises a version or makes a tag by itself.

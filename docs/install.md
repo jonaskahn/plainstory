@@ -1,6 +1,33 @@
 # Install and package
 
-## Universal installation
+Two editions, the same rules and files: **core** is one small skill you upload to a chat, **full** is
+five skills for a coding agent. The [README](../README.md#get-started) helps you choose. A project moves
+from core to full as it is: unpack its ZIP beside your documents, open your agent there and say
+`continue`.
+
+## Core: upload it to a chat
+
+1. Download `plainstory-core-<version>.zip` from the
+   [latest release](https://github.com/jonaskahn/plainstory/releases/latest). Leave it packed.
+2. Add it in the skills settings of Claude, ChatGPT or Gemini. Where the app has a switch for running
+   code or making files, turn it on: the checks, the ZIP and the pictures need it.
+3. Ask for it by name the first time: `use plainstory: start a spec for the refunds flow`.
+
+The ZIP holds one folder, `plainstory/`, with fewer than 90 files of text and Python. It needs Python
+3.10 or newer, no network and no other skill. PNG pictures need Pillow or one of the programs under
+[Diagrams](#diagrams) in the app's own sandbox; without one you get the SVG, and the skill says so. In
+a chat that runs no scripts at all the skill still works by hand, without checks or PNGs.
+
+You get your project as a ZIP. Keep it: the chat does not. Attach it to a new chat to go on. An app that
+shares skills with a whole team shows core to everyone in it.
+
+Update: remove the old skill in the app, then add the new ZIP. Your project ZIPs stay as they are. Do
+not install core next to full in one agent: both would answer the same request.
+
+No release at hand? `python3 workshop/tools/release.py zips --out dist/release` in a checkout builds the
+same ZIP.
+
+## Full: universal installation
 
 Plainstory ships five public `skills/<name>/SKILL.md` folders: `ps-start`, `ps-craft`,
 `ps-ship`, `ps-view` and `ps-explain`. Shared runtime and
@@ -148,6 +175,12 @@ python3 /absolute/path/to/spec-repo/.agents/skills/ps-start/scripts/workspace.py
   --jira-site https://example.atlassian.net --project-key PROJ
 ```
 
+## Full as a ZIP
+
+`plainstory-full-<version>.zip` of a release holds the five `ps-*` folders with every diagram type.
+Remove older `ps-*` folders, then unpack it into your agent's skills folder. It is not made for uploads:
+`ps-craft` alone has more files than some apps take.
+
 ## Standalone skill archives
 
 ```sh
@@ -210,7 +243,9 @@ The full `ps-craft` installation ships 20 validated JSON types (10 basic, 10 ext
 Another 25 types, including four hand-authored illustration templates, are preserved but
 unshipped under `extras/ps-craft`. `.svg`
 output is self-contained; `.html`
-adds the source-value table and local spec links. Both follow system light/dark
+adds the source-value table and local spec links. A picture you keep also gets a PNG, twice the size,
+made by the first program found here: cairosvg, rsvg-convert, inkscape, Pillow, ImageMagick, or a
+headless Chrome or Edge. None is installed for you; without one the SVG is kept and you are told. Both follow system light/dark
 themes. New structured types optionally use bounded CSS-only motion; no JavaScript
 is shipped or executed. Re-run the skill's offline and border checkers after any
 render or template edit.
