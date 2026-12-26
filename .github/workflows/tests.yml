@@ -34,6 +34,7 @@ jobs:
           python workshop/tools/validate.py
           python workshop/tools/vendor.py --check
           python workshop/tools/bundle.py --check
+          python workshop/tools/core_edition.py --check
           python workshop/tools/hygiene.py files --all
       - name: Skill installed alone smoke test
         shell: bash
@@ -85,6 +86,7 @@ jobs:
           python workshop/tools/validate.py
           python workshop/tools/vendor.py --check
           python workshop/tools/bundle.py --check
+          python workshop/tools/core_edition.py --check
           python workshop/tools/hygiene.py files --all
 
   runtime-windows:

@@ -51,9 +51,9 @@ $(GROUPS):
 	done
 	@$(MAKE) --no-print-directory $(if $(COMMANDS),$(addprefix $@.,$(COMMANDS)),$(if $(filter $@,$(RUNNABLE)),$@.default,help GROUP=$@))
 
-##@ lint: → format check, Ruff, source validation, vendor, bundle-map and hygiene checks
+##@ lint: → format check, Ruff, source validation, vendor, bundle-map, core and hygiene checks
 
-lint.default: lint.format lint.ruff lint.validate lint.vendor lint.bundle lint.console-pack lint.hygiene
+lint.default: lint.format lint.ruff lint.validate lint.vendor lint.bundle lint.core lint.console-pack lint.hygiene
 
 ## lint.format: check formatting without writing
 lint.format:
@@ -75,6 +75,10 @@ lint.vendor:
 lint.bundle:
 	$(PYTHON) workshop/tools/bundle.py --check
 
+## lint.core: fail when the core edition drifts from full's rules or passes its file cap
+lint.core:
+	$(PYTHON) workshop/tools/core_edition.py --check
+
 ## lint.console-pack: fail when the packed console no longer matches console/ (needs no Node)
 lint.console-pack:
 	$(PYTHON) workshop/tools/console_pack.py --check
@@ -83,9 +87,9 @@ lint.console-pack:
 lint.hygiene:
 	$(PYTHON) workshop/tools/hygiene.py files --all
 
-##@ format: → apply Ruff fixes, format sources, regenerate vendored files and the bundle map
+##@ format: → apply Ruff fixes, format sources, regenerate vendored files, the bundle map and core's shared files
 
-format.default: format.ruff format.write format.bundle format.vendor
+format.default: format.ruff format.write format.bundle format.vendor format.core
 
 ## format.ruff: apply Ruff's safe lint fixes
 format.ruff:
@@ -102,6 +106,10 @@ format.vendor:
 ## format.bundle: regenerate each skill's shared-file list in bundle-map.json
 format.bundle:
 	$(PYTHON) workshop/tools/bundle.py --write
+
+## format.core: make the core edition's shared files again from full
+format.core:
+	$(PYTHON) workshop/tools/core_edition.py --write
 
 ##@ test: → the unit test suite
 
