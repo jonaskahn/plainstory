@@ -37,7 +37,9 @@ complete.
 4. Use IDs instead of restating: "per BR-002", not the rule text again.
 5. No hedges: drop each Hedge word (Word lists below).
 6. No filler: drop each Filler phrase (Word lists below).
-7. Unknowns are explicit: `UNKNOWN` or a Q-NNN link. Never a vague placeholder or "TBD".
+7. Unknowns are explicit, one marker per file: a feature or rule card
+   `[NEEDS CLARIFICATION: Q-NNN]` (lint L-014 counts it); an idea brief
+   `Unknown — open question`. Never a vague placeholder or "TBD".
 8. Lists over paragraphs when items are parallel. Tables for decision logic.
 9. Keep required template sections. Drop an optional one that would be empty; no filler.
 10. Do not repeat across sections (Before you write a line). The `summary:` line summarises; the

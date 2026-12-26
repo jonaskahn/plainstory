@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 SKILL_PREFIX = "ps-"
 KIT_NAME = "plainstory"
 # Mirrors pyproject.toml (tools/validate.py checks it) so a running skill can name its version.
@@ -10,6 +12,17 @@ KIT_VERSION = "0.2.1"
 # Choices the agent made for the owner, one bullet each: the first thing the owner reads. The
 # accept settles them, so this section never goes to a tracker (kitlib/featdoc.py `for_tracker`).
 CHECK_SECTION = "Check before you accept"
+# The one spelling of an unknown in a feature or a business rule (lint L-014 counts it).
+UNKNOWN_MARKER = re.compile(r"\[NEEDS CLARIFICATION: Q-\d{3}\]")
+# Other spellings that do not belong in a feature: L-014 names them.
+FOREIGN_UNKNOWN = re.compile(r"\bunanswered \(Q-\d{3}\)|\b(?:UNKNOWN|Unknown) —")
+
+
+def unknown(qid: str) -> str:
+    """The marker for a fact a feature cannot state until question `qid` is answered."""
+    return f"[NEEDS CLARIFICATION: {qid}]"
+
+
 FEATURE_SECTIONS = [
     "Goal",
     CHECK_SECTION,
