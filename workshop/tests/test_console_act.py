@@ -3,6 +3,8 @@
 import http.client
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -261,6 +263,53 @@ class ConsoleFlow(unittest.TestCase):
             self.assertIn("parallel run", self.enabled("REF:FEAT-002")["feature-accept"][1])
         finally:
             run.unlink()
+
+
+class InstalledSkills(unittest.TestCase):
+    """The scripts are found beside ps-view; a missing skill is named, `_shared` never is."""
+
+    def found(self, *skills):
+        """Action → (script found or None, the hint), with only these skills beside ps-view."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name).resolve() / "skills"
+        skip = shutil.ignore_patterns("__pycache__")
+        for name in ("ps-view", *skills):
+            shutil.copytree(ROOT / "skills" / name, home / name, ignore=skip)
+        code = (
+            "import json, sys; sys.path.insert(0, sys.argv[1]);"
+            "from kitlib import console_act as a;"
+            "print(json.dumps({n: [str(a.locate(x) or ''), a.install_hint(x)]"
+            " for n, x in a.ACTIONS.items()}))"
+        )
+        done = subprocess.run(
+            [sys.executable, "-c", code, str(home / "ps-view/_shared/scripts")],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return json.loads(done.stdout)
+
+    def test_ps_view_alone_names_a_skill_to_install(self):
+        for name, (script, hint) in self.found().items():
+            if act.ACTIONS[name].skill != "_shared":
+                self.assertEqual(script, "", name)
+            self.assertNotIn("_shared", hint)
+            self.assertRegex(hint, "^install ps-(craft|start) next to ps-view")
+
+    def test_ps_craft_beside_it_is_enough_for_the_bas_actions(self):
+        off = {name: hint for name, (script, hint) in self.found("ps-craft").items() if not script}
+        self.assertEqual(
+            sorted(off),
+            ["accept-slice", "reopen-shape", "return-review", "return-spec", "submit-review"],
+        )
+        self.assertEqual(set(off.values()), {"install ps-start next to ps-view to do this here"})
+
+    def test_every_action_runs_with_all_skills_and_in_the_source_tree(self):
+        self.assertTrue(all(script for script, _ in self.found("ps-craft", "ps-start").values()))
+        self.assertEqual(act.skills_root(), ROOT / "skills")
+        for action in act.ACTIONS.values():
+            self.assertIsNotNone(act.locate(action), action.name)
 
 
 class ServerApi(unittest.TestCase):

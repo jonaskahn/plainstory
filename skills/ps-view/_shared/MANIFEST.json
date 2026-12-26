@@ -22,7 +22,7 @@
   "scripts/kitlib/chain.py": "5c80108d9930",
   "scripts/kitlib/changes.py": "4613787b84fb",
   "scripts/kitlib/checkpoint.py": "6bea0d73232e",
-  "scripts/kitlib/console_act.py": "cd31a6609f54",
+  "scripts/kitlib/console_act.py": "78c5c954768e",
   "scripts/kitlib/data_export.py": "6e54cc0b741d",
   "scripts/kitlib/dataformat.py": "1258f562a03c",
   "scripts/kitlib/decisionlog.py": "8e9843feb270",

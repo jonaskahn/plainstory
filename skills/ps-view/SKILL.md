@@ -34,6 +34,10 @@ script, the same call the agent would make, so every gate holds (`kitlib/console
 | Untouched feature | submit for review, return to spec or review, reopen or accept the slice (never a content change: that is `record.py change`) | `transition.py` |
 | Decision | record that a feature layer reflects it (the console lists the features that have not yet) | `chain.py apply` |
 
+The actions run scripts of other skills: ps-craft (everything on a question, a feature's accept,
+its tasks, a change or a decision) and ps-start (submit, return, reopen or accept a slice). An
+action whose skill is not installed next to ps-view is shown off and names the skill to install.
+
 Each action runs first on a throwaway copy of the workspace (the dialog shows the change or
 the script's refusal), then on the person's confirm. It is refused while a parallel run is
 open or when the item changed since the page showed it. Writes need the page's session token

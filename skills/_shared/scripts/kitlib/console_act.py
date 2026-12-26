@@ -477,11 +477,28 @@ ACTIONS: dict[str, Action] = {
 
 
 def skills_root() -> Path | None:
-    """The folder that holds the installed skills, side by side (ps-start, ps-craft …)."""
-    for parent in Path(__file__).resolve().parents:
-        if (parent / "ps-view").is_dir() and (parent / "ps-start").is_dir():
-            return parent
+    """The folder that holds the installed skills side by side (or the source `skills/`).
+
+    This file sits inside `ps-view/_shared/...` (an install) or `_shared/...` (the source tree);
+    the folder around that skill folder is the one. No other skill needs to be there, and a
+    parent that merely contains a `ps-view` folder, off this path, is not mistaken for it.
+    """
+    for folder in Path(__file__).resolve().parents:
+        if (folder.name == "_shared" or folder.name.startswith("ps-")) and (
+            folder.parent / "ps-view"
+        ).is_dir():
+            return folder.parent
     return None
+
+
+# The skill that ships every shared script an action calls (record.py, chain.py, ps_lint.py).
+SHARED_HOLDER = "ps-craft"
+
+
+def install_hint(action: Action) -> str:
+    """What to install next to ps-view to run this action: a real skill, never `_shared`."""
+    skill = SHARED_HOLDER if action.skill == "_shared" else action.skill
+    return f"install {skill} next to ps-view to do this here"
 
 
 def locate(action: Action) -> Path | None:
@@ -697,8 +714,7 @@ def options(root: Path, key: str, edit: bool = True) -> dict:
             entry.update(enabled=False, why="a parallel run is open; wait until it finishes")
     for entry in out:
         if entry["enabled"] and locate(ACTIONS[entry["action"]]) is None:
-            missing = ACTIONS[entry["action"]].skill
-            entry.update(enabled=False, why=f"install {missing} next to ps-view to do this here")
+            entry.update(enabled=False, why=install_hint(ACTIONS[entry["action"]]))
     return {
         "key": f"{scope}:{item}",
         "kind": kind,
@@ -844,7 +860,7 @@ def _changed(before: dict[str, str], after: dict[str, str]) -> list[str]:
 def _run(action: Action, argv: list[str], cwd: Path) -> dict:
     script = locate(action)
     if script is None:
-        raise Refused(f"install {action.skill} next to ps-view to do this here")
+        raise Refused(install_hint(action))
     try:
         proc = subprocess.run(
             [sys.executable, str(script), *argv],
