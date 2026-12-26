@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- `ps-explain`, a fifth skill: ask what, why, how or what if about a feature, criterion, task, rule,
+  question, decision, change request, group or tracker key ("explain FEAT-004", "why is it not
+  accepted?", "what if the window is 30 days?").
+  - The answer has six parts: the question, where the item stands, what to do next and the words that
+    start it, what helps (goal, rules, decisions, questions, sources), what a change would reach, and
+    what is missing.
+  - It reads the graph, the recaps and the records the project already has, and changes nothing. A
+    name that fits several items lists them and asks.
+  - `ps-start` sends such questions to it. Installed alone, it works too.
+
 ## 0.3.0
 
 - Before you update a project:
