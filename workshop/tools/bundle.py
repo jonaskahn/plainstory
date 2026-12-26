@@ -27,7 +27,7 @@ SKILL_PREFIX = "ps-"
 SHARED = "_shared"
 MAP_NAME = "bundle-map.json"
 KITLIB = Path("scripts/kitlib")
-PROFILES = ("core", "extended")
+PROFILES = ("basic", "extended")
 JUNK_PARTS = {"__pycache__", ".DS_Store"}
 SHARED_REF = re.compile(r"(?<![\w.-])(?:\.\./)?_shared/((?:references|scripts)/[\w./-]+\.\w+)")
 
@@ -314,7 +314,7 @@ def write(root: Path) -> list[str]:
     data = load_map(root)
     changed: list[str] = []
     for skill in skill_folders(root):
-        entry = data["skills"].setdefault(skill.name, {"capabilities": ["core"], "shared": []})
+        entry = data["skills"].setdefault(skill.name, {"capabilities": ["base"], "shared": []})
         wanted, problems = derive(root, data, skill)
         if problems:
             raise BundleError("; ".join(problems))

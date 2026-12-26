@@ -54,7 +54,7 @@ def dangling_references(skill: Path) -> list[str]:
 
 
 def optional_references(skill: Path) -> set[str]:
-    """Named files a core build may leave out: every parked type's copy under extras/.
+    """Named files a basic build may leave out: every parked type's copy under extras/.
 
     The source tree is the authority here (the package itself is what is being checked), so
     a reference to a parked type is satisfied by extras/ and not by a missing file.

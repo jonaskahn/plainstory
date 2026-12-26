@@ -27,7 +27,7 @@ class VerifyPackageTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dist = Path(cls.tmp.name) / "dist"
-        package.build(ROOT, cls.dist, zipped=True, profile="core")
+        package.build(ROOT, cls.dist, zipped=True, profile="basic")
 
     @classmethod
     def tearDownClass(cls):

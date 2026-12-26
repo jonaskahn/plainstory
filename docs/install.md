@@ -84,7 +84,7 @@ Both routes read `skills/` straight from the repository. Each skill folder carri
 generated `_shared/` copy, so installing a skill on its own works. They always carry the full
 `extended` set of 20 diagram types; `skills/ps-craft` holds them and the other 25 types are
 parked in `extras/ps-craft`, unshipped. Only `workshop/tools/package.py` defaults to the
-10-type core profile.
+10-type basic profile.
 
 The Skills CLI, plugin manager and manual ZIP uploads control their own update behavior;
 repository code cannot guarantee that those external tools prune retired skill names. For a
@@ -129,7 +129,7 @@ python3 workshop/tools/install.py --target /absolute/path/to/spec-repo
 It copies the same self-contained skills to `.agents/skills/ps-*` and mirrors them to
 `.claude/skills/ps-*` as relative symlinks on macOS/Linux or copies on Windows. Use
 `--copy-mirror` to always copy. The installer ships the `extended` profile of the diagram
-types (20); pass `--profile core` for the 10 core types only. Codex, Copilot, Cursor and Gemini can discover the
+types (20); pass `--profile basic` for the 10 basic types only. Codex, Copilot, Cursor and Gemini can discover the
 canonical project skills; Claude Code uses its mirror.
 
 The installer does not write `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or Copilot instruction
@@ -161,7 +161,7 @@ references, assets, scripts and an embedded `_shared/kitlib`. Release output is 
 from version control. Existing output is never replaced; choose a fresh `--out` directory
 for another build.
 
-Archives default to the `core` profile (10 diagram types) to stay well inside the upload file
+Archives default to the `basic` profile (10 diagram types) to stay well inside the upload file
 cap; `--profile extended` adds the 10 extended types. The other 25 types are parked under
 `extras/ps-craft` and ship in neither profile. The skill adapts to whichever set is present, so
 either archive works without further changes.
@@ -206,7 +206,7 @@ Run the gate list in [conventions](conventions.md) before packaging.
 
 ## Diagrams
 
-The full `ps-craft` installation ships 20 validated JSON types (10 core, 10 extended).
+The full `ps-craft` installation ships 20 validated JSON types (10 basic, 10 extended).
 Another 25 types, including four hand-authored illustration templates, are preserved but
 unshipped under `extras/ps-craft`. `.svg`
 output is self-contained; `.html`

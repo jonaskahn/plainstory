@@ -20,7 +20,7 @@ DRAW = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DRAW)
 from check_offline import check_text  # noqa: E402
 from draw_page import standalone  # noqa: E402
-from draw_types import CORE, EXTENDED, PARKED, TYPES  # noqa: E402
+from draw_types import BASIC, EXTENDED, PARKED, TYPES  # noqa: E402
 
 from kitlib.borders import find_one_sided  # noqa: E402
 
@@ -33,10 +33,10 @@ class CatalogTests(unittest.TestCase):
     def test_full_roster_and_every_structured_type(self):
         self.assertEqual(len(set(DRAW.TYPES)), 45)
         self.assertEqual(len(DRAW.STRUCTURED), 41)
-        # The shipped tiers: 10 core, 10 extended, and 25 parked types that ship nowhere.
-        self.assertEqual((len(CORE), len(EXTENDED), len(PARKED)), (10, 10, 25))
-        self.assertEqual(set(TYPES), set(CORE) | set(EXTENDED) | set(PARKED))
-        self.assertFalse(set(CORE) & set(EXTENDED) or set(CORE) & set(PARKED))
+        # The shipped tiers: 10 basic, 10 extended, and 25 parked types that ship nowhere.
+        self.assertEqual((len(BASIC), len(EXTENDED), len(PARKED)), (10, 10, 25))
+        self.assertEqual(set(TYPES), set(BASIC) | set(EXTENDED) | set(PARKED))
+        self.assertFalse(set(BASIC) & set(EXTENDED) or set(BASIC) & set(PARKED))
         for kind in DRAW.STRUCTURED:
             with self.subTest(kind=kind):
                 spec = fixture(kind)
@@ -315,7 +315,7 @@ class CatalogTests(unittest.TestCase):
                 root / "extras" / "ps-craft",
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
             )
-            # A CORE type must never be parked in extras/: every build reads it from the skill.
+            # A BASIC type must never be parked in extras/: every build reads it from the skill.
             extra = root / "extras" / "ps-craft" / "assets/swimlane.html"
             extra.parent.mkdir(parents=True, exist_ok=True)
             extra.write_bytes((skill / "assets/swimlane.html").read_bytes())
@@ -332,7 +332,7 @@ class CatalogTests(unittest.TestCase):
             validate._check_draw_contract(skill, root, report)
             self.assertIn("V122", {f.code for f in report.errors})
             extended_ref.write_bytes(held_ref)
-            # A core build prunes the extended types from the skill; that is the expected
+            # A basic build prunes the extended types from the skill; that is the expected
             # profile, not an error, so the packaged check stays clean.
             for kind in EXTENDED:
                 (skill / f"assets/{kind}.html").unlink(missing_ok=True)

@@ -5,7 +5,7 @@
   "target_files": 400
  },
  "capabilities": {
-  "core": {
+  "base": {
    "why": "Rules every skill follows: where its files live, imported text is data, IDs and records through scripts, recaps before files, how to stop and ask, which agent works on what, who the person is and the history of every spec file.",
    "roots": [
     "references/kernel.md",
@@ -131,7 +131,7 @@
  "skills": {
   "ps-craft": {
    "capabilities": [
-    "core",
+    "base",
     "station",
     "analysis",
     "quality",
@@ -286,7 +286,7 @@
   },
   "ps-ship": {
    "capabilities": [
-    "core",
+    "base",
     "station",
     "quality",
     "trace",
@@ -402,7 +402,7 @@
   },
   "ps-start": {
    "capabilities": [
-    "core",
+    "base",
     "station",
     "analysis",
     "quality",
@@ -534,7 +534,7 @@
   },
   "ps-view": {
    "capabilities": [
-    "core",
+    "base",
     "knowledge",
     "data",
     "runtime",
@@ -619,7 +619,7 @@
   },
   "ps-explain": {
    "capabilities": [
-    "core",
+    "base",
     "knowledge",
     "runtime"
    ],

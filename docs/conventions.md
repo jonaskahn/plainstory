@@ -134,9 +134,9 @@ citations. It does not block submission. A dismissal is the front-matter pair
 recording one leaves approval as it is. A picture explains the feature; changing the picture
 does not by itself require a fresh approval.
 
-The visuals capability names 45 primary types in a closed roster, in three tiers: 10 core types
-ship in every build, 10 extended types also ship in the skill (a core package prunes them), and
-the other 25 are parked under `extras/ps-craft` and ship nowhere. `make package` builds the core
+The visuals capability names 45 primary types in a closed roster, in three tiers: 10 basic types
+ship in every build, 10 extended types also ship in the skill (a basic package prunes them), and
+the other 25 are parked under `extras/ps-craft` and ship nowhere. `make package` builds the basic
 profile for upload; `workshop/tools/install.py` installs the extended profile. The skill text never assumes which types are
 present: `references/type-picker.md` lists only the shipped ones and
 `scripts/render_diagram.py --list-types` prints the same set. The type picker chooses one grammar from saved evidence;

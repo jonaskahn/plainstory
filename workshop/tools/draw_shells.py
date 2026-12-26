@@ -48,7 +48,7 @@ SCRIPTS = FULL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import render_diagram  # noqa: E402
-from draw_types import CORE, EXTENDED, LEGACY, STRUCTURED, TEMPLATES  # noqa: E402
+from draw_types import BASIC, EXTENDED, LEGACY, STRUCTURED, TEMPLATES  # noqa: E402
 
 
 def fixture(kind: str) -> Path:
@@ -61,7 +61,7 @@ def fixture(kind: str) -> Path:
 def asset_path(kind: str) -> Path:
     """Where a type's example page lives: the skill when it ships, else extras."""
     name = f"{kind}-template.html" if kind in TEMPLATES else f"{kind}.html"
-    base = ASSETS if kind in CORE or kind in EXTENDED else EXTRAS / "assets"
+    base = ASSETS if kind in BASIC or kind in EXTENDED else EXTRAS / "assets"
     return base / name
 
 

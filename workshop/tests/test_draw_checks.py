@@ -35,11 +35,11 @@ class DrawCheckTests(unittest.TestCase):
         """npx and the plugin marketplace read skills/ as is: every core and extended type is
         there, and every parked type is in extras/ so a later release can promote it."""
         sys.path.insert(0, str(SCRIPTS))
-        from draw_types import CORE, EXTENDED, PARKED
+        from draw_types import BASIC, EXTENDED, PARKED
 
         skill = ROOT / "skills/ps-craft"
         extras = ROOT / "extras/ps-craft"
-        for kind in CORE + EXTENDED:
+        for kind in BASIC + EXTENDED:
             self.assertTrue((skill / f"references/type-{kind}.md").is_file(), kind)
             self.assertTrue((skill / f"assets/{kind}.html").is_file(), kind)
             self.assertFalse((extras / f"references/type-{kind}.md").exists(), kind)

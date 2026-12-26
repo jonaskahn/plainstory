@@ -9,8 +9,8 @@ stays readable). A skill over the map's file cap is refused, because the upload 
 file count.
 
 A skill with optional diagram types (``tiers.extended`` in the map) builds in two profiles:
-``core`` leaves the extended types out so the upload stays small, ``extended`` ships all of
-them. Types parked under ``extras/`` ship in no profile. Packaging defaults to ``core``;
+``basic`` leaves the extended types out so the upload stays small, ``extended`` ships all of
+them. Types parked under ``extras/`` ship in no profile. Packaging defaults to ``basic``;
 ``install.py`` defaults to ``extended``.
 """
 
@@ -96,7 +96,7 @@ def bundle_skill(root: Path, source: Path, destination: Path, profile: str = "ex
     skip = bundle.excluded_files(bundle.load_map(root), source.name, profile)
     shutil.copytree(source, destination, ignore=_ignore(source, skip))
     # Types parked under extras/ ship in no profile: they are the unshipped remainder a later
-    # release may promote. A core build also prunes the extended types; a full build keeps them.
+    # release may promote. A basic build also prunes the extended types; a full build keeps them.
     _prune_picker(destination, skip)
     shared = shared_folder(root)
     for rel in bundle.shared_list(root, source.name):
@@ -159,8 +159,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--profile",
         choices=bundle.PROFILES,
-        default="core",
-        help="core leaves optional diagram types out (default); extended ships them all",
+        default="basic",
+        help="basic leaves optional diagram types out (default); extended ships them all",
     )
     args = parser.parse_args(argv)
     try:

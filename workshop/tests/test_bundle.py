@@ -226,7 +226,7 @@ class RepositoryTests(unittest.TestCase):
 
 
 class ProfileTests(BundleFixture):
-    """A skill with extended diagram types builds a smaller core profile."""
+    """A skill with extended diagram types builds a smaller basic profile."""
 
     def setUp(self):
         super().setUp()
@@ -250,8 +250,8 @@ class ProfileTests(BundleFixture):
         bundle.write(self.root)
         self.output = self.base / "out"
 
-    def test_core_profile_leaves_extended_files_and_picker_rows_out(self):
-        package.build(self.root, self.output, profile="core")
+    def test_basic_profile_leaves_extended_files_and_picker_rows_out(self):
+        package.build(self.root, self.output, profile="basic")
         built = self.output / "ps-demo"
         self.assertTrue((built / "assets/flow.html").is_file())
         for rel in ("assets/gantt.html", "references/type-gantt.md", "scripts/draw_types/gantt.py"):
@@ -274,36 +274,36 @@ class ProfileTests(BundleFixture):
         parked.parent.mkdir(parents=True)
         parked.write_text("<p>parked</p>\n")
         self.assertEqual(bundle.count_files(self.root, data, self.skill), before)
-        for profile in ("core", "extended"):
+        for profile in ("basic", "extended"):
             output = self.base / profile
             package.build(self.root, output, profile=profile)
             self.assertFalse((output / "ps-demo/assets/parked.html").exists())
 
-    def test_source_skill_is_never_modified_by_a_core_build(self):
-        package.build(self.root, self.output, profile="core")
+    def test_source_skill_is_never_modified_by_a_basic_build(self):
+        package.build(self.root, self.output, profile="basic")
         self.assertTrue((self.skill / "assets/gantt.html").is_file())
         self.assertIn("gantt", (self.skill / "references/type-picker.md").read_text())
 
-    def test_report_counts_each_profile_and_core_is_smaller(self):
+    def test_report_counts_each_profile_and_basic_is_smaller(self):
         data = self.read_map()
-        core = bundle.count_files(self.root, data, self.skill, "core")
+        basic = bundle.count_files(self.root, data, self.skill, "basic")
         full = bundle.count_files(self.root, data, self.skill, "extended")
-        self.assertEqual(full - core, 3)
+        self.assertEqual(full - basic, 3)
         text = bundle.report(self.root)
-        self.assertIn("ps-demo (core)", text)
+        self.assertIn("ps-demo (basic)", text)
         self.assertIn("ps-demo (extended)", text)
 
     def test_cap_is_checked_per_profile(self):
         data = self.read_map()
-        core = bundle.count_files(self.root, data, self.skill, "core")
-        data["limits"] = {"max_files": core, "target_files": core}
+        basic = bundle.count_files(self.root, data, self.skill, "basic")
+        data["limits"] = {"max_files": basic, "target_files": basic}
         self.write_map(data)
         problems, _ = bundle.check(self.root)
         self.assertTrue(any("(extended profile)" in p for p in problems))
-        self.assertFalse(any("(core profile)" in p for p in problems))
+        self.assertFalse(any("(basic profile)" in p for p in problems))
         with self.assertRaisesRegex(ValueError, "extended profile"):
             package.build(self.root, self.output, profile="extended")
-        self.assertTrue(package.build(self.root, self.output, profile="core"))
+        self.assertTrue(package.build(self.root, self.output, profile="basic"))
 
     def test_missing_extended_file_is_reported(self):
         # The reference is the one file every type must have; a shell may be a shared template.
@@ -319,7 +319,7 @@ class ProfileTests(BundleFixture):
         parked = {p.name for p in (REPO / "extras/ps-craft/references").glob("type-*.md")}
         self.assertEqual((len(shipped), len(parked)), (20, 25))
         self.assertFalse(shipped & parked)
-        for profile, count in (("core", 10), ("extended", 20)):
+        for profile, count in (("basic", 10), ("extended", 20)):
             built = self.base / profile / "ps-craft"
             package.bundle_skill(REPO, source, built, profile=profile)
             actual = {p.name for p in (built / "references").glob("type-*.md")} - {"type-picker.md"}

@@ -120,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
         "--profile",
         choices=bundle.PROFILES,
         default="extended",
-        help="extended installs every diagram type (default); core installs the smaller set",
+        help="extended installs every diagram type (default); basic installs the smaller set",
     )
     args = parser.parse_args(argv)
     try:

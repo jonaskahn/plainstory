@@ -1,7 +1,7 @@
 """Closed type roster; names are never imported from untrusted input.
 
-The roster names every supported type. A build ships only some of them: CORE types ship in
-every build, EXTENDED types ship too but a core package prunes them, and the rest are parked
+The roster names every supported type. A build ships only some of them: BASIC types ship in
+every build, EXTENDED types ship too but a basic package prunes them, and the rest are parked
 under ``extras/`` where they ship nowhere. ``available()`` reports what this build carries.
 """
 
@@ -58,8 +58,8 @@ MERMAID = frozenset(
 )
 STRUCTURED = tuple(t for t in TYPES if t not in TEMPLATES)
 
-# Core types ship in every build: a core-only package carries exactly these and nothing else.
-CORE = (
+# Basic types ship in every build: a basic-only package carries exactly these and nothing else.
+BASIC = (
     "swimlane",
     "flowchart",
     "state",
@@ -71,8 +71,8 @@ CORE = (
     "data-flow",
     "architecture-delta",
 )
-# Extended types ship in the skill folder; a core package prunes them and a full install keeps
-# them. Listed explicitly so the tier is a decision rather than "everything not core".
+# Extended types ship in the skill folder; a basic package prunes them and a full install keeps
+# them. Listed explicitly so the tier is a decision rather than "everything not basic".
 EXTENDED = (
     "service-blueprint",
     "dp-security-matrix",
@@ -87,7 +87,7 @@ EXTENDED = (
 )
 # Parked types ship nowhere: they live only under ``extras/ps-craft`` so a full install can add
 # them later. Keeping them out of the roster's shipped tiers is what makes them unshipped.
-PARKED = tuple(t for t in TYPES if t not in CORE and t not in EXTENDED)
+PARKED = tuple(t for t in TYPES if t not in BASIC and t not in EXTENDED)
 _REFERENCES = Path(__file__).resolve().parent.parent.parent / "references"
 
 

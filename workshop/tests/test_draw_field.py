@@ -19,7 +19,7 @@ import draw_flow  # noqa: E402
 import draw_ground  # noqa: E402
 import render_diagram as DRAW  # noqa: E402
 from draw_layout import Canvas  # noqa: E402
-from draw_types import CORE, EXTENDED  # noqa: E402
+from draw_types import BASIC, EXTENDED  # noqa: E402
 
 
 def fixture(kind):
@@ -126,19 +126,19 @@ class FinishedDrawing(unittest.TestCase):
         self.assertIs(chosen, good)
 
     def test_every_shipped_example_is_clean(self):
-        for kind in CORE + EXTENDED:
+        for kind in BASIC + EXTENDED:
             with self.subTest(kind=kind):
                 self.assertEqual(DRAW.review(fixture(kind)), ([], []))
 
     def test_parked_types_have_no_fault_either(self):
-        for kind in set(DRAW.STRUCTURED) - set(CORE + EXTENDED):
+        for kind in set(DRAW.STRUCTURED) - set(BASIC + EXTENDED):
             with self.subTest(kind=kind):
                 self.assertEqual(DRAW.review(fixture(kind))[0], [])
 
 
 class References(unittest.TestCase):
     def test_each_type_reference_shows_the_input_of_its_example_page(self):
-        for kind in CORE + EXTENDED:
+        for kind in BASIC + EXTENDED:
             text = (SCRIPTS.parent / f"references/type-{kind}.md").read_text(encoding="utf-8")
             shown = json.loads(text.split("```json")[1].split("```")[0])
             spec = fixture(kind)
