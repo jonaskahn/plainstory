@@ -1,6 +1,6 @@
 {
  "files": {
-  "references/agent-style.md": "08b166387ddc",
+  "references/agent-style.md": "b8c26a263374",
   "references/capabilities/knowledge.md": "ea057b111b7f",
   "references/capabilities/quality.md": "e8d484174726",
   "references/capabilities/remote.md": "894416f81e48",
@@ -100,7 +100,7 @@
   "scripts/runtime.ps1": "281e0cb83ce5",
   "scripts/runtime.sh": "69b417664102",
   "scripts/status.py": "ed0b12cd2fb8",
-  "scripts/style_check.py": "6d3825f9f2e2",
+  "scripts/style_check.py": "fc3a1dbd2575",
   "scripts/trace.py": "0654b07b2196"
  },
  "kit_version": "0.2.1"

@@ -35,10 +35,8 @@ complete.
 2. Concrete values, not adjectives: "≤ 300 ms p95 at 50 rps", not "fast".
 3. Name the actor, the input, the output. No pronouns with unclear antecedents.
 4. Use IDs instead of restating: "per BR-002", not the rule text again.
-5. No hedges: drop "should probably", "might", "ideally", "as needed", "if possible",
-   "appropriate", "user-friendly", "etc.", "and so on", "various", "some".
-6. No filler: drop "In order to", "It is important to note", "Basically", "Please", "really",
-   "actually".
+5. No hedges: drop each Hedge word (Word lists below).
+6. No filler: drop each Filler phrase (Word lists below).
 7. Unknowns are explicit: `UNKNOWN` or a Q-NNN link. Never a vague placeholder or "TBD".
 8. Lists over paragraphs when items are parallel. Tables for decision logic.
 9. Keep required template sections. Drop an optional one that would be empty; no filler.
@@ -49,9 +47,18 @@ complete.
 12. Payload is copied, not retyped: IDs, hashes, commands, paths, field names, numbers and
     quoted source text stay exactly as the script or source gave them.
 
-## Words that need a number or a rule
-fast, slow, large, small, many, few, soon, recent, secure, scalable, robust, simple, easy,
-intuitive, flexible, reasonable, normal, standard, optimal, efficient.
+## Word lists
+
+The one home of these lists: `style_check.py` reads them from here. A Vague word needs a
+number or a rule (a BR or NFR ID) on its line; a digit inside another ID (AC-001-2) is no number.
+
+- Hedge: should probably, probably, might, maybe, hopefully, ideally, as needed, if possible,
+  as appropriate, appropriate, user-friendly, etc., and so on, various, some, somehow, tbd,
+  to be decided
+- Filler: in order to, it is important to note, it should be noted, basically, please note,
+  please, simply, just, really, actually, obviously, of course
+- Vague: fast, slow, large, small, many, few, soon, recent, secure, scalable, robust, simple,
+  easy, intuitive, flexible, reasonable, normal, standard, optimal, efficient, quickly
 
 ## Check
 `_shared/scripts/finish.py` runs `style_check.py` on the station's artifacts and reports each

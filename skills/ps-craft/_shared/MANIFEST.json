@@ -1,6 +1,6 @@
 {
  "files": {
-  "references/agent-style.md": "08b166387ddc",
+  "references/agent-style.md": "b8c26a263374",
   "references/analysis.md": "2e07b528d499",
   "references/asset-kind.md": "e24a3031eb8c",
   "references/capabilities/assets.md": "d80c424454d3",
@@ -118,7 +118,7 @@
   "scripts/runtime.sh": "69b417664102",
   "scripts/status.py": "ed0b12cd2fb8",
   "scripts/store.py": "7e4f12407563",
-  "scripts/style_check.py": "6d3825f9f2e2",
+  "scripts/style_check.py": "fc3a1dbd2575",
   "scripts/trace.py": "0654b07b2196"
  },
  "kit_version": "0.2.1"
