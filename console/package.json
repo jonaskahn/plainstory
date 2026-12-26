@@ -1,7 +1,7 @@
 {
   "name": "plainstory-console",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Read-only dashboard for a Plainstory workspace. Built and served by the ps-view skill.",
   "engines": {

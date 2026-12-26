@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - `ps-explain`, a fifth skill: ask what, why, how or what if about a feature, criterion, task, rule,
   question, decision, change request, group or tracker key ("explain FEAT-004", "why is it not
