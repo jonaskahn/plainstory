@@ -76,7 +76,7 @@
   "scripts/kitlib/paths.py": "bafa6808f8a5",
   "scripts/kitlib/progress.py": "9e06564402a5",
   "scripts/kitlib/provenance.py": "f8c5356ecbf4",
-  "scripts/kitlib/publish.py": "da54f8bbb01c",
+  "scripts/kitlib/publish.py": "803ec1b5ba2c",
   "scripts/kitlib/purpose.py": "56bdcc1f2ecb",
   "scripts/kitlib/questions.py": "2dfd04fefc76",
   "scripts/kitlib/raster.py": "ae20dbf937ef",

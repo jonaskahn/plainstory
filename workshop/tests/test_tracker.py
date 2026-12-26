@@ -377,6 +377,14 @@ class PublishToJiraTests(test_workflow.WorkflowTestCase):
         self.assertEqual((op["action"], op["key"]), ("update", "SHOP-3"))
         self.assertIn("read the issue's labels first", op["labels_how"])
 
+    def test_tasks_wait_until_their_feature_has_a_key(self):
+        from kitlib import publish
+
+        with self.assertRaisesRegex(publish.PublishError, "publish the feature first"):
+            self.token("task")
+        self.publish_feature()
+        self.assertEqual(len(self.ops("task")), 2)
+
     def test_tasks_carry_the_features_labels(self):
         self.publish_feature()
         for op in self.ops("task"):

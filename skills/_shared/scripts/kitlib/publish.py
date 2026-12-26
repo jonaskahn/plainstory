@@ -546,7 +546,7 @@ def levels_plan(base: Path, key: str, level: str, manifest: dict) -> dict:
             row["blocked_by_unpublished"] = unpublished
     attach_rows(base, rows)
     for row in rows:
-        if found.kind != "jira" and row["level"] == "task" and not row["parent"]:
+        if row["level"] == "task" and not row["parent"]:
             raise PublishError(f"{row['id']}: publish the feature first (its key is the parent)")
         title, body = content(base, row)
         row.update(
