@@ -113,7 +113,7 @@ RULE_HELP = {
     "L-003": "An ID or AC may only be defined once.",
     "L-004": "Each referenced ID must resolve to a doc, an AC, a reserved row or a tombstone.",
     "L-005": "To publish, a feature names a business objective in `bo:`.",
-    "L-006": "A feature needs at least one active acceptance criterion.",
+    "L-006": "A feature needs at least two active acceptance criteria.",
     "L-007": "Each AC needs Given, When and Then in that order, as steps or as table columns.",
     "L-008": "Each AC needs an observable detail: a number or a quoted literal.",
     "L-009": "Vague words (fast, robust, some) need an actor, threshold and condition.",
@@ -723,10 +723,10 @@ def lint_document(doc, ctx):
         if not bo_refs and ctx.gate == "publish":
             emit("L-005", "feature needs at least one BO reference to publish")
     if doc.feature_doc:
-        if len(doc.ac) < 1:
+        if len(doc.ac) < review.MIN_CRITERIA:
             emit(
                 "L-006",
-                "provide at least one active acceptance criterion",
+                f"provide at least {review.MIN_CRITERIA} active acceptance criteria",
                 doc.line("Acceptance criteria"),
             )
         acsec = doc.sec.get("Acceptance criteria")

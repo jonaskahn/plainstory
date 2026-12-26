@@ -151,6 +151,10 @@ def rules_without_example(rules: str, criteria: str) -> list[str]:
     return found
 
 
+# Lint L-006 counts the same way, so a feature is not refused only at the accept.
+MIN_CRITERIA = 2
+
+
 def _write_dor(draft_path: Path, text: str) -> None:
     """Write the readiness checklist beside the feature and refuse when a check fails."""
     _, body = frontmatter.split(text)
@@ -169,7 +173,7 @@ def _write_dor(draft_path: Path, text: str) -> None:
 
     # A business objective is checked at publish (L-005), not here.
     checks = [
-        ("At least two acceptance criteria", len(ac) >= 2),
+        ("At least two acceptance criteria", len(ac) >= MIN_CRITERIA),
         (
             "Rules have a worked example or a criterion that names them",
             not rules_without_example(rules, section("Acceptance criteria")),
