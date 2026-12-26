@@ -291,14 +291,27 @@ def feature_state(base: Path, feat: str, decs=None) -> dict[str, Any]:
     return out
 
 
+def _changing(base: Path, feat: str, row: dict[str, Any]) -> bool:
+    """An accepted feature whose text changed since its accept (an open in-place change). For its
+    group it still counts as accepted: the change is tracked on the feature, so it never sets the
+    round back and holds no other feature. Its own tasks wait for its next accept."""
+    from kitlib import increment
+
+    return row["feature"]["state"] == "stale" and increment.status(base, feat) in increment.IN_PLACE
+
+
 def group_state(base: Path, group: str, decs=None) -> dict[str, Any]:
     """The features of one group and the round the group is in."""
     feats = {f: feature_state(base, f, decs) for f in groups.features(base, group)}
+    changing = {f for f, r in feats.items() if _changing(base, f, r)}
     if not feats:
         round_ = "empty"
-    elif any(r["feature"]["state"] != "confirmed" for r in feats.values()):
+    elif any(r["feature"]["state"] != "confirmed" and f not in changing for f, r in feats.items()):
         round_ = "features"
-    elif any(r["tasks"]["state"] != "confirmed" for r in feats.values()):
+    elif any(
+        r["tasks"]["state"] != "confirmed" and not (f in changing and r["tasks"].get("by"))
+        for f, r in feats.items()
+    ):
         round_ = "tasks"
     else:
         round_ = "done"
@@ -333,7 +346,7 @@ def _open_features(base: Path, group: str | None, decs, skip: str | None = None)
         return []
     out = []
     for feat, row in group_state(base, group, decs)["features"].items():
-        if feat == skip:
+        if feat == skip or _changing(base, feat, row):
             continue
         if row["feature"]["state"] != "confirmed":
             out.append(

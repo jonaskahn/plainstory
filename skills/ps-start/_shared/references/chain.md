@@ -82,7 +82,8 @@ word: ps-ship writes them, on request (`ps-ship/references/status-sync.md`).
 
 A group's **round** is a summary, not a gate: `features` (a feature is still open), `tasks` (all
 features accepted; some feature has no confirmed tasks yet), `done` (every feature has
-confirmed tasks). A change to a feature never sets a group's round back: the round names the
+confirmed tasks). A change to a feature never sets a group's round back, and it holds no other
+feature of the group and no later group: the round names the
 group's first features and tasks, and the change is tracked on the feature (Changes, below).
 `chain.py gate tasks [--group G]` reports a whole group.
 

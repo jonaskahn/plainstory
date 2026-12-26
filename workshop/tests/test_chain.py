@@ -109,6 +109,28 @@ class ChainTests(WorkflowTestCase):
         self.assertEqual(chain.tasks_gate(self.base, "FEAT-001"), [])
         chain.confirm_tasks(self.base, "FEAT-001")
 
+    def test_a_change_to_an_accepted_feature_holds_nothing_but_itself(self):
+        self.whole()
+        self.feature_doc("FEAT-002")
+        self.accept("FEAT-002")
+        groups.order(self.base, ["general"])
+        self.feature_doc("FEAT-003", "reports")
+        groups.ensure(self.base, "reports")
+        self.draft.write_text(self.draft.read_text().replace("traceable", "auditable"))
+        self.assertEqual(chain.feature_state(self.base, "FEAT-001")["feature"]["state"], "stale")
+        self.assertEqual(chain.group_state(self.base, "general")["round"], "tasks")
+        self.assertEqual(chain.gate(self.base, "features", "reports"), [])
+        self.assertEqual(chain.tasks_gate(self.base, "FEAT-002"), [])
+        self.assertEqual(chain.tasks_gate(self.base, "FEAT-001"), ["FEAT-001: feature is stale"])
+
+    def test_a_change_keeps_a_done_round_and_a_new_feature_still_opens_it(self):
+        self.whole()
+        self.assertEqual(chain.group_state(self.base, "general")["round"], "done")
+        self.draft.write_text(self.draft.read_text().replace("traceable", "auditable"))
+        self.assertEqual(chain.group_state(self.base, "general")["round"], "done")
+        self.feature_doc("FEAT-002")
+        self.assertEqual(chain.group_state(self.base, "general")["round"], "features")
+
     def test_a_feature_is_delivered_as_soon_as_its_own_tasks_are_confirmed(self):
         self.accept_feature()
         self.feature_doc("FEAT-002")

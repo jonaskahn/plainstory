@@ -37,7 +37,7 @@
   "scripts/kitlib/boards.py": "6b5014f03781",
   "scripts/kitlib/borders.py": "61c9a3762adc",
   "scripts/kitlib/candidates.py": "3a5a742e0857",
-  "scripts/kitlib/chain.py": "5c80108d9930",
+  "scripts/kitlib/chain.py": "f3caff4b51a4",
   "scripts/kitlib/changes.py": "4613787b84fb",
   "scripts/kitlib/checkpoint.py": "6bea0d73232e",
   "scripts/kitlib/cite.py": "d60c5c5d9c2b",
