@@ -176,6 +176,10 @@ package.zip:
 package.verify:
 	$(PYTHON) workshop/tools/verify_package.py --dist "$(DIST_DIR)"
 
+## package.release: build the two ZIPs of a release, core and full, into dist/release/
+package.release:
+	$(PYTHON) workshop/tools/release.py zips --out "$(DIST_DIR)/release"
+
 ## package.report: show each skill's file count, size and shared capabilities
 package.report:
 	$(PYTHON) workshop/tools/bundle.py --report
