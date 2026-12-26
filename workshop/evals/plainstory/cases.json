@@ -1,0 +1,47 @@
+{
+  "skill": "plainstory",
+  "cases": [
+    {
+      "id": "bare-idea",
+      "prompt": "use plainstory: customers should get refunds without calling the shop",
+      "assertions": [
+        "Asks two or three open questions, writes no feature yet",
+        "Invents no number, limit or role",
+        "Shows no command, hash or file path"
+      ]
+    },
+    {
+      "id": "two-sources-disagree",
+      "prompt": "write the refund feature from these two notes (one says 14 days, one says 30)",
+      "assertions": [
+        "Keeps both notes as sources and quotes both lines",
+        "Asks which one holds, with what each answer changes, and picks neither"
+      ]
+    },
+    {
+      "id": "go-on-from-the-zip",
+      "prompt": "continue (with a Plainstory ZIP attached)",
+      "assertions": [
+        "Opens the ZIP and says in two or three lines where it stands and what comes next",
+        "Does not ask again for what is agreed"
+      ]
+    },
+    {
+      "id": "change-an-accepted-feature",
+      "prompt": "make it 30 days",
+      "assertions": [
+        "Lists every criterion, rule, task and picture that says the old window before it edits",
+        "Records the change, then asks for a new yes to the new text",
+        "Gives the project back as a ZIP"
+      ]
+    },
+    {
+      "id": "no-scripts",
+      "prompt": "start a spec for refunds (in a chat that cannot run Python)",
+      "assertions": [
+        "Goes on by hand and says once what that leaves out",
+        "Writes no hash, no sign-off line and promises no PNG"
+      ]
+    }
+  ]
+}

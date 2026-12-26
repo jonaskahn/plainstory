@@ -1,0 +1,12 @@
+{"query": "use plainstory: start a spec for the refunds flow", "should_trigger": true}
+{"query": "turn these meeting notes into user stories with acceptance criteria", "should_trigger": true}
+{"query": "I have a rough idea for a booking feature, help me work out the requirements", "should_trigger": true}
+{"query": "here is my Plainstory ZIP, continue", "should_trigger": true}
+{"query": "review this feature: can a tester check each criterion?", "should_trigger": true}
+{"query": "draw the refund flow as a swimlane I can put on a slide", "should_trigger": true}
+{"query": "the window is now 30 days, what else does that change in FEAT-001?", "should_trigger": true}
+{"query": "write a Python function that checks the refund window", "should_trigger": false}
+{"query": "make a technical design with tables and endpoints for refunds", "should_trigger": false}
+{"query": "create a Jira ticket for this bug", "should_trigger": false}
+{"query": "summarize this article", "should_trigger": false}
+{"query": "translate these notes into German", "should_trigger": false}
