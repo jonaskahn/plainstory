@@ -13,21 +13,21 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from kitlib import fsio, miniyaml, paths, workspace
+from kitlib import fsio, miniyaml, paths, project
 
 
-class GroupError(workspace.WorkspaceError):
+class GroupError(project.WorkspaceError):
     """A group name or order that cannot be used."""
 
 
 def _manifest(base: Path) -> Path:
-    return base / workspace.FLAT_MANIFEST
+    return base / project.FLAT_MANIFEST
 
 
 def _stored(base: Path) -> list[dict[str, str]]:
     try:
-        raw = workspace.load(_manifest(base)).get("groups") or []
-    except (OSError, workspace.WorkspaceError):
+        raw = project.load(_manifest(base)).get("groups") or []
+    except (OSError, project.WorkspaceError):
         raw = []
     out: list[dict[str, str]] = []
     for item in raw if isinstance(raw, list) else []:
@@ -58,7 +58,7 @@ def _save(base: Path, groups: list[dict[str, str]]) -> None:
 
 
 def _text(base: Path, groups: list[dict[str, str]]) -> str:
-    data: dict[str, Any] = workspace.load(_manifest(base))
+    data: dict[str, Any] = project.load(_manifest(base))
     data["groups"] = [
         {"name": g["name"], "goal": g["goal"]} if g.get("goal") else {"name": g["name"]}
         for g in groups

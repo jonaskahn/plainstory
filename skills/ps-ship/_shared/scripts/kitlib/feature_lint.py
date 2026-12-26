@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from kitlib import compile as compiler
-from kitlib import ids, markdown, paths, rtm, text_rules
+from kitlib import ids, markdown, paths, text_rules
 
 
 def checks(doc, ctx, emit) -> None:
@@ -66,13 +66,13 @@ def _two_texts(doc, ctx, emit) -> None:
         rule = re.split(r"\bExample:", text_rules.plain(text))[0]
         return " ".join(text_rules.WORD.findall(rule.lower()))
 
-    mine = rtm.rule_texts(doc.body)
+    mine = text_rules.rule_texts(doc.body)
     for other in ctx.docs if mine else []:
         if not other.feature_doc or other.spec_id >= doc.spec_id:
             continue
         if str(other.fm.get("status")) in ("withdrawn", "superseded"):
             continue
-        theirs = rtm.rule_texts(other.body)
+        theirs = text_rules.rule_texts(other.body)
         for rule in sorted(mine.keys() & theirs.keys()):
             here, there = key(mine[rule]), key(theirs[rule])
             if here and there and here != there:

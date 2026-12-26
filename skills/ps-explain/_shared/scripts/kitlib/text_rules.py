@@ -14,6 +14,10 @@ from dataclasses import dataclass
 
 from kitlib import cite, featdoc, frontmatter, ids, markdown, schema
 
+# Findings to weigh, never a reason to refuse a text; the second set only while it is reviewed.
+ADVICE = frozenset({"L-009", "L-015", "L-090"})
+ADVICE_IN_REVIEW = frozenset({"L-012"})
+
 # Artifact titles that name nothing.
 PLACEHOLDER_TITLES = {
     "reserved feature",
@@ -343,6 +347,21 @@ def unknowns(doc, emit):
             line = doc.parsed.body_line + body.count("\n", 0, match.start())
             emit("L-014", f"write '{match.group(0)}' as [NEEDS CLARIFICATION: Q-NNN]", line)
     return markers
+
+
+_RULE_LINE = re.compile(r"^\s*[-*]\s+(?:\*\*)?((?:BR|NFR|FR)-(?:[A-Z]+-)?\d+)\b")
+
+
+def rule_texts(body: str) -> dict[str, str]:
+    """Rules a feature states itself: ID -> its line under Business rules or Non-functional."""
+    found: dict[str, str] = {}
+    sections = markdown.sections(body)
+    for name in ("Business rules", "Non-functional"):
+        for _, line in sections[name].lines if name in sections else []:
+            match = _RULE_LINE.match(line)
+            if match:
+                found.setdefault(match.group(1), line.strip().lstrip("-* ").strip())
+    return found
 
 
 # ---- a whole feature ----------------------------------------------------------------------------

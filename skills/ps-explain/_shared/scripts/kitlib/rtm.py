@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from kitlib import featdoc, frontmatter, fsio, ids, markdown, paths, schema, tables, workspace
+from kitlib import (
+    featdoc,
+    frontmatter,
+    fsio,
+    ids,
+    markdown,
+    paths,
+    schema,
+    tables,
+    text_rules,
+    workspace,
+)
 
 
 class OwnershipError(ValueError):
@@ -248,28 +258,13 @@ def jira_keys(root: Path) -> dict[str, str]:
     return result
 
 
-_RULE_LINE = re.compile(r"^\s*[-*]\s+(?:\*\*)?((?:BR|NFR|FR)-(?:[A-Z]+-)?\d+)\b")
-
-
-def rule_texts(body: str) -> dict[str, str]:
-    """Rules a feature states itself: ID -> its line under Business rules or Non-functional."""
-    found: dict[str, str] = {}
-    sections = markdown.sections(body)
-    for name in ("Business rules", "Non-functional"):
-        for _, line in sections[name].lines if name in sections else []:
-            match = _RULE_LINE.match(line)
-            if match:
-                found.setdefault(match.group(1), line.strip().lstrip("-* ").strip())
-    return found
-
-
 def _stated_rules(entities: dict[str, Entity]) -> set[str]:
     """Rules without a card of their own: the feature line that states one defines it."""
     return {
         qualify(rule, entity.key.split(":")[0])
         for entity in entities.values()
         if entity.kind == "feature" and not entity.withdrawn
-        for rule in rule_texts(entity.body)
+        for rule in text_rules.rule_texts(entity.body)
     }
 
 

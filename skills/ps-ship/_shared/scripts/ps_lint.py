@@ -38,7 +38,6 @@ from kitlib import (  # noqa: E402
     paths,
     progress,
     review,
-    rtm,
     schema,
     tables,
     task_validation,
@@ -71,18 +70,7 @@ REVIEW = {f"L-{n:03}" for n in range(5, 16)} | {
     "L-088",
     "L-090",
 }
-WARN_ONLY = {
-    "L-009",
-    "L-015",
-    "L-041",
-    "L-044",
-    "L-064",
-    "L-065",
-    "L-067",
-    "L-070",
-    "L-088",
-    "L-090",
-}
+WARN_ONLY = {"L-041", "L-044", "L-064", "L-065", "L-067", "L-070", "L-088"} | text_rules.ADVICE
 PUBLISH = {"L-018", "L-037", "L-045"}
 TITLE_MAX = 100  # L-046 only warns: any wording, any first word
 SYNC = set()
@@ -329,7 +317,7 @@ def lint_document(doc, ctx):
         if list(GATES).index(gate) <= list(GATES).index(ctx.gate):
             if rule in WARN_ONLY:
                 sev = "warn"
-            if rule == "L-012" and ctx.gate == "review":
+            if rule in text_rules.ADVICE_IN_REVIEW and ctx.gate == "review":
                 sev = "warn"
             # Imported snapshots are immutable evidence: they are reported but never block a gate.
             if doc.path.startswith(f"{paths.SOURCES}/") and sev == "error":
@@ -714,7 +702,7 @@ def definitions_for(docs, scope):
             if doc.feature_doc:
                 # A feature defines the rules it states and the tasks it holds; neither waits for
                 # a registry row or a rebuild.
-                stated += [*rtm.rule_texts(doc.body), *markdown.task_blocks(doc.body)]
+                stated += [*text_rules.rule_texts(doc.body), *markdown.task_blocks(doc.body)]
             defined.update(ids.qualify(scope, item) for item in stated)
     return defined
 

@@ -7,6 +7,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from kitlib import featdoc, schema
+
+PLACE = "UI/UX"
+
 _HEADING = re.compile(r"^## ")
 _BULLET = re.compile(r"^\s*[-*]\s")
 
@@ -19,11 +23,24 @@ def alt_text(text: str) -> str:
 
 
 def _section(lines: list[str]) -> tuple[int, int]:
-    start = next((i for i, line in enumerate(lines) if line.strip() == "## UI/UX"), None)
+    start = next((i for i, line in enumerate(lines) if line.strip() == f"## {PLACE}"), None)
     if start is None:
         raise ValueError("the feature has no ## UI/UX section")
     end = next((i for i in range(start + 1, len(lines)) if _HEADING.match(lines[i])), len(lines))
     return start, end
+
+
+def with_place(text: str) -> str:
+    """The feature with a `## UI/UX` section in its place, empty when it had none."""
+    lines = text.split("\n")
+    if any(line.strip() == f"## {PLACE}" for line in lines):
+        return text
+    later = [f"## {n}" for n in schema.FEATURE_SECTIONS[schema.FEATURE_SECTIONS.index(PLACE) + 1 :]]
+    later += [f"## {n}" for n in (*schema.FEATURE_OPTIONAL_TAIL, featdoc.HEADING)]
+    at = next((i for i, line in enumerate(lines) if line.strip() in later), len(lines))
+    while at and not lines[at - 1].strip():
+        at -= 1
+    return "\n".join([*lines[:at], "", f"## {PLACE}", *lines[at:]]).rstrip("\n") + "\n"
 
 
 def embed(text: str, name: str, alt: str, link: str | None = None) -> str:

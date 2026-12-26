@@ -42,7 +42,7 @@ from kitlib import (  # noqa: E402
     increment,
     paths,
     recap,
-    rtm,
+    text_rules,
     tracker,
     workspace,
 )
@@ -196,7 +196,7 @@ def _parent(store: graph_query.Store, key: str) -> str:
 def _related(store: graph_query.Store, base: Path, feat: str) -> dict[str, list[str]]:
     """What helps, by kind. A rule with no file of its own is shown as the feature states it."""
     text = _read(paths.feature_doc(base, _bare(feat)))
-    rules = list(rtm.rule_texts(text).values())
+    rules = list(text_rules.rule_texts(text).values())
     out: dict[str, list[str]] = {"rule": rules} if rules else {}
     for line in graph_query.context(store, feat, False, 0):
         role, _, rest = line.partition(": ")
@@ -218,7 +218,7 @@ def _read(path: Path) -> str:
 def _stated_rules(base: Path) -> set[str]:
     """Rules some feature states in its own text: that line defines them."""
     docs = (p for p in (base / "features").rglob("*.md") if not paths.is_view(p, base))
-    return {rule for doc in docs for rule in rtm.rule_texts(_read(doc))}
+    return {rule for doc in docs for rule in text_rules.rule_texts(_read(doc))}
 
 
 def _on_tracker(base: Path, bare: str) -> dict[str, Any]:
