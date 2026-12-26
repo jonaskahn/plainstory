@@ -19,3 +19,5 @@
 {"query": "generate the implementation prompt for TASK-004-1", "should_trigger": false}
 {"query": "archive the Jira sprint", "should_trigger": false}
 {"query": "make PNG copies of the FEAT-002 diagrams", "should_trigger": true}
+{"query": "explain FEAT-004: why is it not accepted yet?", "should_trigger": false, "near_miss_of": "ps-explain"}
+{"query": "what if the refund window were 30 days, what would that touch?", "should_trigger": false, "near_miss_of": "ps-explain"}

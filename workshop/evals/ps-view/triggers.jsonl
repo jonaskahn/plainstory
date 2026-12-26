@@ -23,3 +23,4 @@
 {"query": "show me the missing links in the trace view", "should_trigger": true}
 {"query": "I want to read the purpose card and agree it in the console", "should_trigger": true}
 {"query": "agree the purpose of IDEA-refunds, yes that is the purpose", "should_trigger": false, "near_miss_of": "ps-craft"}
+{"query": "explain why Q-001 holds FEAT-001", "should_trigger": false, "near_miss_of": "ps-explain"}

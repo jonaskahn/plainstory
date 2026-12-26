@@ -20,3 +20,6 @@
 {"query": "switch this project to the compact layout", "should_trigger": true}
 {"query": "this is a small project, we only need features and plans without epics", "should_trigger": true}
 {"query": "keep the spec local, do not push it with the code", "should_trigger": true}
+{"query": "continue where we stopped yesterday", "should_trigger": true}
+{"query": "why is FEAT-001 not accepted yet", "should_trigger": false, "near_miss_of": "ps-explain"}
+{"query": "explain TASK-003-2 to me", "should_trigger": false, "near_miss_of": "ps-explain"}

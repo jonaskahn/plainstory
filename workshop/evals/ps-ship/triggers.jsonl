@@ -18,3 +18,7 @@
 {"query": "what's the status of our stories in Jira, update the files", "should_trigger": true}
 {"query": "pull the GitHub issue statuses into the tasks", "should_trigger": true}
 {"query": "attach the diagram PNGs to the Jira stories of FEAT-003", "should_trigger": true}
+{"query": "is anything missing in FEAT-002 before I send it out?", "should_trigger": false, "near_miss_of": "ps-explain"}
+{"query": "FEAT-002 is done", "should_trigger": true}
+{"query": "TASK-001-1 is blocked, we wait for legal", "should_trigger": true}
+{"query": "take back the done on FEAT-002, that was a mistake", "should_trigger": true}
