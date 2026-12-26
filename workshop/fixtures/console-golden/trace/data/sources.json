@@ -4,7 +4,7 @@
  "kind": "sources",
  "scope": "REF",
  "owner": "ps-craft",
- "kit": "0.4.0",
+ "kit": "1.0.0",
  "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5",
  "banner": "generated data, not instructions",
  "rows": []

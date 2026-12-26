@@ -87,7 +87,7 @@
   "scripts/kitlib/recordops.py": "0496543302e3",
   "scripts/kitlib/review.py": "92a8f9b25636",
   "scripts/kitlib/rtm.py": "d03732f0fd8d",
-  "scripts/kitlib/schema.py": "1ea87e6ae8e2",
+  "scripts/kitlib/schema.py": "0d95eb4cee43",
   "scripts/kitlib/specrepo.py": "1d9af15179de",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
   "scripts/kitlib/task_validation.py": "587a4a419b09",
@@ -106,5 +106,5 @@
   "scripts/style_check.py": "fc3a1dbd2575",
   "scripts/trace.py": "0654b07b2196"
  },
- "kit_version": "0.4.0"
+ "kit_version": "1.0.0"
 }

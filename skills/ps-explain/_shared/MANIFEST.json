@@ -52,7 +52,7 @@
   "scripts/kitlib/recap.py": "f3c0ef70eaae",
   "scripts/kitlib/review.py": "92a8f9b25636",
   "scripts/kitlib/rtm.py": "d03732f0fd8d",
-  "scripts/kitlib/schema.py": "1ea87e6ae8e2",
+  "scripts/kitlib/schema.py": "0d95eb4cee43",
   "scripts/kitlib/specrepo.py": "1d9af15179de",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
   "scripts/kitlib/task_validation.py": "587a4a419b09",
@@ -66,5 +66,5 @@
   "scripts/runtime.ps1": "281e0cb83ce5",
   "scripts/runtime.sh": "69b417664102"
  },
- "kit_version": "0.4.0"
+ "kit_version": "1.0.0"
 }

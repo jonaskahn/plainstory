@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
 - Two editions with the same rules and the same files:
   - **Core** is new: one small skill, `plainstory`, in a ZIP you upload to Claude, ChatGPT or Gemini.
