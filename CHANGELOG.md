@@ -2,6 +2,50 @@
 
 ## Unreleased
 
+- Before you update a project:
+  - A dry-run made by 0.2.1 has to be made again: labels, priority and the call log are part of
+    the plan the confirmation names.
+  - A draft that still says `unanswered (Q-NNN)` now counts those words as open markers: more than
+    three hold the draft, any holds its review.
+  - Tracker keys and statuses an older version wrote and never committed go in once, after you
+    looked at `git diff`: `checkpoint.py commit --skill ps-ship --subject "tracker keys" --all`.
+  - A script or habit that ran `accept`, `agree` or `decide` without a name now needs `--by`.
+- Status, from the tracker or from you:
+  - "FEAT-002 is done", "TASK-001-1 is blocked, waiting for legal": `status_sync.py set` writes
+    what you say, with or without a tracker. A task moves its feature, and a feature or change
+    request moves its tasks. A status set by mistake can be taken back the same way.
+  - The tracker is not told. An item that is published takes the tracker's status again at the
+    next sync, and the answer names those items.
+- Publishing:
+  - A feature whose status changed on the tracker can be published again. Only a feature that is
+    done asks for a change request.
+  - Publishing the tasks alone no longer drops the feature's tracker key.
+  - The keys a publish records, the picture copies and the statuses a sync writes are committed
+    with the spec, so they reach git and every other reader of the project.
+  - Jira items get their labels and priority. A space in a label becomes `-`, as Jira allows none.
+  - Jira tasks wait until their feature has a key, so no task is made without its parent.
+  - Items made through a session tool are logged before and after, like the others, so a run that
+    stops half way is seen. `tracker_apply.py close` ends a call that never went out, or one that
+    did but was never recorded.
+- Accepting:
+  - `--by` is required wherever a person confirms: accepting a split, a change, a feature, a
+    Purpose or a decision. The agent names itself only when the owner told it to decide.
+  - Lint asks for two criteria, the same number the accept asks for (L-006).
+  - An in-place change of an accepted feature no longer sends its group back to writing, and holds
+    no other feature and no later group.
+- Writing:
+  - An unknown in a feature is written one way, `[NEEDS CLARIFICATION: Q-NNN]`, and lint names any
+    other spelling (L-014).
+  - "All", "never", "at most 3" and other exact limits are no longer flagged as vague (L-009).
+  - The words the style check reads live in one list, so the rules and the check agree.
+- Commands: `/ps-start`, `/ps-craft`, `/ps-ship` and `/ps-view` had two owners, a skill and a
+  command file, and claude.ai cut the long descriptions. The files are gone: each skill is its own
+  command. `/ps-continue` stays. An update with the installer removes the old files. The marketplace
+  file no longer has a `skills` key that Claude Code does not know.
+- The console runs its actions when `ps-start` is not installed, and an action that is off names
+  the skill to install.
+- Every check runs on every supported Python: the skill-library tests, the bundle map and the
+  hygiene scan of all files.
 - Drawing on request: say "draw FEAT-004", "diagram the refunds group" or "sketch the idea", in
   `ps-start` or `ps-craft`, at any step. A feature, some of its criteria, a group, a milestone, an
   idea brief or the project. `draw_request.py target` says what the picture is of; it is drawn
