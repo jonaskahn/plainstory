@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from kitlib import frontmatter, hashing, markdown, miniyaml, paths, schema, workspace
+from kitlib.text_rules import MIN_CRITERIA, rules_without_example
 
 MARKER = re.compile(r"\[sw:approve ([A-Z]{2,5}:FEAT-\d{3}) sha256:([0-9a-f]{12})\]")
 SAFE_URL = re.compile(r"^https://[^\s]+$")
@@ -135,24 +136,6 @@ def promote(draft_path: Path, scope_id: str, manifest: Path, evidence: Evidence)
     if invalidation and result["signoff"] in (invalidation.get("signoffs") or []):
         raise ApprovalError("approval was invalidated; provide fresh evidence")
     return _record(original, result["signoff"], invalidation)
-
-
-def rules_without_example(rules: str, criteria: str) -> list[str]:
-    """Rules nobody can check by example: no `Example:` on the rule, and no criterion, table row
-    or table heading that names it. Each is returned as its first words."""
-    found = []
-    for item in re.split(r"\n(?=\s*[-*] (?:\*\*)?BR-)", rules):
-        text = item.strip().lstrip("-* ").replace("**", "")
-        if not text or text.lower().startswith("none") or re.search(r"\bExample:\s*\S", text, re.I):
-            continue
-        rule = re.match(r"BR-\d{3}", text)
-        if rule is None or not re.search(rf"\b{rule.group(0)}\b", criteria):
-            found.append(" ".join(text.split()[:6]))
-    return found
-
-
-# Lint L-006 counts the same way, so a feature is not refused only at the accept.
-MIN_CRITERIA = 2
 
 
 def _write_dor(draft_path: Path, text: str) -> None:

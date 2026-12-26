@@ -6,17 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from kitlib import cite, ids, markdown, paths, rtm, schema
 from kitlib import compile as compiler
-
-_FILLER = (
-    re.compile(r"<[^>\n]+>"),
-    re.compile(r"is exercised", re.I),
-    re.compile(r"the context of", re.I),
-    re.compile(r"per-AC result", re.I),
-    re.compile(r"observable:", re.I),
-)
-_OPTIONAL = tuple(n for n in schema.FEATURE_SECTIONS if n not in schema.FEATURE_REQUIRED)
+from kitlib import ids, markdown, paths, rtm, text_rules
 
 
 def checks(doc, ctx, emit) -> None:
@@ -24,10 +15,10 @@ def checks(doc, ctx, emit) -> None:
     if doc.feature_doc:
         _feature(doc, ctx, emit)
     if doc.tasks_raw:
-        _filler(doc.tasks_raw, doc, emit)
+        text_rules.filler(doc.tasks_raw, doc, emit)
     _links(doc, ctx, emit)
     _brief(doc, emit)
-    _repeats(doc, emit)
+    text_rules.repeats(doc, emit)
 
 
 def _brief(doc, emit) -> None:
@@ -57,24 +48,14 @@ def _brief(doc, emit) -> None:
 
 
 def _feature(doc, ctx, emit) -> None:
-    _filler(doc.body, doc, emit)
-    _then(doc, emit)
-    _frontmatter(doc, emit)
+    text_rules.filler(doc.body, doc, emit)
+    text_rules.then_repeats_given(doc, emit)
+    text_rules.listed_ids(doc, emit)
+    text_rules.empty_sections(doc, emit)
     _nones(doc, ctx, emit)
     _coverage(doc, ctx, emit)
     _size(doc, ctx, emit)
     _two_texts(doc, ctx, emit)
-
-
-# A run of words this long, in two places, was copied (L-090). Shorter runs are how people name
-# the same thing twice.
-COPIED_WORDS = 14
-_WORD = re.compile(r"[^\W_]+(?:[-.,/][^\W_]+)*", re.U)
-_CITATION = re.compile(r"\([^()]*\b[A-Z]{2,}-\d{3,}[^()]*\)|\b[A-Z]{2,}-\d{3}(?:-\d+)*\b")
-
-
-def _plain(line: str) -> str:
-    return _CITATION.sub(" ", line.replace("**", "").replace("`", ""))
 
 
 def _two_texts(doc, ctx, emit) -> None:
@@ -82,7 +63,8 @@ def _two_texts(doc, ctx, emit) -> None:
     the owner decides; then one feature keeps the text and the others name the ID."""
 
     def key(text: str) -> str:
-        return " ".join(_WORD.findall(re.split(r"\bExample:", _plain(text))[0].lower()))
+        rule = re.split(r"\bExample:", text_rules.plain(text))[0]
+        return " ".join(text_rules.WORD.findall(rule.lower()))
 
     mine = rtm.rule_texts(doc.body)
     for other in ctx.docs if mine else []:
@@ -94,7 +76,7 @@ def _two_texts(doc, ctx, emit) -> None:
         for rule in sorted(mine.keys() & theirs.keys()):
             here, there = key(mine[rule]), key(theirs[rule])
             if here and there and here != there:
-                line = _line_of(doc.raw, doc.raw.find(mine[rule][:40]))
+                line = text_rules.line_of(doc.raw, doc.raw.find(mine[rule][:40]))
                 emit(
                     "L-088",
                     f"{rule} reads differently in {other.spec_id}; ask the owner which one holds",
@@ -103,93 +85,8 @@ def _two_texts(doc, ctx, emit) -> None:
                 )
 
 
-def _units(body: str, first_line: int) -> list[tuple[str, int, list[str]]]:
-    """(section, line, words) of every prose line; pictures, code and links are left out."""
-    out = []
-    for section in markdown.iter_sections(body, first_line=first_line):
-        for number, line in section.lines:
-            if line.lstrip().startswith(("#", "![", "- diagram", ">")):
-                continue
-            words = [w.lower() for w in _WORD.findall(_plain(line))]
-            if len(words) >= COPIED_WORDS:
-                out.append((section.name, number, words))
-    return out
-
-
-def _repeats(doc, emit) -> None:
-    """L-090: the same long wording in two sections of a feature."""
-    if not doc.feature_doc or doc.snapshot:
-        return
-    seen: dict[tuple[str, ...], str] = {}
-    for section, number, words in _units(doc.body, doc.parsed.body_line):
-        runs = [tuple(words[i : i + COPIED_WORDS]) for i in range(len(words) - COPIED_WORDS + 1)]
-        hit = next((seen[r] for r in runs if seen.get(r, section) != section), None)
-        if hit:
-            emit("L-090", f"repeats {hit}; keep one and name its ID", number)
-        for run in runs:
-            seen.setdefault(run, section)
-
-
-def _filler(text: str, doc, emit) -> None:
-    for pattern in _FILLER:
-        match = pattern.search(text)
-        if match:
-            emit(
-                "L-074",
-                f"template filler {match.group(0)!r}",
-                _line_of(text, match.start()),
-                doc.spec_id,
-            )
-
-
-def _then(doc, emit) -> None:
-    for acid, ac in doc.ac.items():
-        given, then = _clause(ac.text, "Given"), _clause(ac.text, "Then")
-        if given and then and (given in then or re.search(r"\bGiven\b", then)):
-            emit("L-075", f"{acid}: Then repeats Given", ac.line, acid)
-
-
-def _frontmatter(doc, emit) -> None:
-    fm = doc.fm
-    for key in schema.DROPPED_FEATURE_KEYS:
-        if key in fm:
-            emit(
-                "L-077",
-                f"drop stored {key}; publish derives it or aliases already hold it",
-                1,
-                doc.spec_id,
-            )
-    pairs = (
-        ("br", "Business rules", "BR-"),
-        ("nfr", "Non-functional", "NFR-"),
-        ("assets", "UI/UX", "ASSET-"),
-    )
-    for key, section, prefix in pairs:
-        body_ids = _prefixed(doc.text(section) + "\n" + doc.text("Context"), prefix)
-        fm_ids = _listed(fm.get(key), prefix)
-        if body_ids != fm_ids:
-            emit(
-                "L-077",
-                f"{key}: {sorted(fm_ids) or '[]'} disagrees with {sorted(body_ids) or '[]'}",
-                doc.line(section),
-                doc.spec_id,
-            )
-    cited = {item.source for item in cite.find(doc.raw)}
-    listed = {str(item).split(":")[-1] for item in (fm.get("sources") or [])}
-    if cited != listed:
-        emit(
-            "L-077",
-            f"sources: {sorted(listed) or '[]'} does not match citations {sorted(cited) or '[]'}",
-            1,
-            doc.spec_id,
-        )
-
-
 def _nones(doc, ctx, emit) -> None:
-    """L-078: a section with nothing to say is left out, never written as None."""
-    for name in _OPTIONAL:
-        if name in doc.sec and doc.text(name).strip().lower().startswith("none"):
-            emit("L-078", f"{name} says None; drop the section", doc.line(name), doc.spec_id)
+    """L-078 for a compiled feature: a mockup in the coverage map needs its UI/UX section."""
     legacy = [str(item) for item in doc.fm.get("legacy_ids") or []]
     coverage = _load_coverage(ctx.base, doc.spec_id) if legacy else None
     if coverage is None:
@@ -332,25 +229,6 @@ def _links(doc, ctx, emit) -> None:
             emit("L-072", f"link does not resolve: {href}", 1, doc.spec_id)
 
 
-def _clause(text: str, word: str) -> str:
-    match = re.search(rf"(?im)^\s*-?\s*\*\*{word}\*\*\s*(.+)$", text)
-    if match:
-        return match.group(1).strip()
-    match = re.search(rf"(?im)^\s*{word}\s+(.+)$", text)
-    return match.group(1).strip() if match else ""
-
-
-def _prefixed(text: str, prefix: str) -> set[str]:
-    return {ref.id for ref in ids.find_refs(text) if ref.id.startswith(prefix)}
-
-
-def _listed(value, prefix: str) -> set[str]:
-    values = value if isinstance(value, list) else []
-    return {
-        str(item).split(":")[-1] for item in values if str(item).split(":")[-1].startswith(prefix)
-    }
-
-
 def _coverage_path(base: Path, feat: str) -> Path:
     return paths.coverage_file(base, feat)
 
@@ -366,7 +244,3 @@ def _load_coverage(base: Path, feat: str) -> dict | None:
     except (OSError, json.JSONDecodeError):
         return None
     return data if isinstance(data, dict) else None
-
-
-def _line_of(text: str, offset: int) -> int:
-    return text[:offset].count("\n") + 1

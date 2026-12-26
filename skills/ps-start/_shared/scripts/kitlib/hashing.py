@@ -38,6 +38,18 @@ def draft_hash(text: str) -> str:
     return body_hash(markdown.drop_section(frontmatter.parse(text).body, TASKS_SECTION))
 
 
+def tasks_hash(tasks_text: str) -> str:
+    """The hash a tasks document confirms to: its body as written, without the progress lines.
+
+    A status update writes `Status:` lines into the tasks file as work moves, so a started
+    feature always carries them. Hashing them in would make every started feature read `tasks
+    stale`, and `confirm` refuses a started feature: its confirmation could never hold.
+    """
+    body = frontmatter.parse(tasks_text).body
+    kept = [line for line in body.splitlines() if not markdown.PROGRESS_LINE.match(line)]
+    return body_hash("\n".join(kept) + "\n")
+
+
 def short(value: str, length: int = 12) -> str:
     """First characters of the hex digest, without the 'sha256:' prefix."""
     return value.removeprefix("sha256:")[:length]

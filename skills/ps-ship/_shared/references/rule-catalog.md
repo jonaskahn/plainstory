@@ -53,7 +53,7 @@ These readings follow from the rules above, not from a relaxed word list:
 
 Matched exactly, case-insensitive, at word boundaries, in Goal, Acceptance criteria and
 Business rules. A hit means: replace with actor, threshold and condition, or drop the
-hedge. The word is not forbidden elsewhere. List (mirrors `BANNED` in ps_lint.py):
+hedge. The word is not forbidden elsewhere. List (mirrors `BANNED` in `kitlib/text_rules.py`):
 
 fast, quick, slow, efficient, responsive, scalable, robust, reliable, flexible, modern,
 seamless, user-friendly, intuitive, easy, simple, straightforward, clean, nice, some,
@@ -68,7 +68,7 @@ optimize, improve, enhance, minimize, maximize.
 ## L-015 implementation terms
 
 Matched in Goal, Acceptance criteria, Business rules and BO/BR records (mirrors `IMPL` in
-ps_lint.py): sql, endpoint, microservice, kafka, redis, react, database table, json,
+`kitlib/text_rules.py`): sql, endpoint, microservice, kafka, redis, react, database table, json,
 http 500.
 
 Fix: move the choice to design notes and restate the rule as actor + observable outcome.

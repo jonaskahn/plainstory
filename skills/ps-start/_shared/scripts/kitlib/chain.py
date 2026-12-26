@@ -26,7 +26,6 @@ decision shows on the layer that has not taken it in yet (`feature_state`).
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +37,7 @@ from kitlib import (
     hashing,
     identity,
     increment,
+    markdown,
     paths,
     task_validation,
     waves,
@@ -47,9 +47,8 @@ from kitlib import (
 CONFIRMERS = ("human", "agent", "both")
 LAYERS = ("features", "tasks")
 ROUNDS = ("empty", "features", "tasks", "done")
-# Every line a status update writes into a task, and only those: progress, not the task's
-# content (kitlib/progress.py; the tracker status sync sets them).
-_PROGRESS = re.compile(r"^\s*(?:[-*]\s+)?(Status by|Status|Evidence|Checks|Blocked because)\s*:")
+# The progress lines of a task: never part of what a confirmation hashes.
+_PROGRESS = markdown.PROGRESS_LINE
 
 
 def _read(path: Path) -> tuple[dict[str, Any], str]:
@@ -107,21 +106,9 @@ def _pending(fm: dict[str, Any], wanted: list[str]) -> list[str]:
 # ---- task hashes ---------------------------------------------------------------------------
 
 
-def _texts(tasks_text: str) -> tuple[str, str]:
-    """The tasks body as written, and the same without the progress lines a status update writes."""
-    body = frontmatter.parse(tasks_text).body
-    kept = [ln for ln in body.splitlines() if not _PROGRESS.match(ln)]
-    return body, "\n".join(kept) + "\n"
-
-
 def confirmed_tasks_hash(tasks_text: str) -> str:
-    """The hash a tasks file confirms to: its body as written, without the progress lines.
-
-    A status update writes `Status:` lines into the tasks file as work moves, so a started
-    feature always carries them. Hashing them in would make every started feature read `tasks
-    stale`, and `confirm` refuses a started feature: its confirmation could never hold.
-    """
-    return hashing.body_hash(_texts(tasks_text)[1])
+    """The hash a tasks file confirms to (hashing.tasks_hash)."""
+    return hashing.tasks_hash(tasks_text)
 
 
 def _confirms(tasks_text: str, stored: str) -> bool:

@@ -1,6 +1,5 @@
 """Read-only task coverage checks shared by board, CLI and publish."""
 
-import re
 from pathlib import Path
 
 from kitlib import (
@@ -12,15 +11,10 @@ from kitlib import (
     paths,
     rtm,
     schema,
+    text_rules,
 )
 
 APPROVED = ("ready-to-publish", "published", "ready-for-dev", "in-development", "done")
-# A task says what must happen in business words; which code changes is the team's call. A
-# code file name in a task is a sign the two are mixed up.
-CODE_FILE = re.compile(
-    r"\b[\w./-]+\.(?:py|ts|tsx|js|jsx|java|kt|go|rs|dart|rb|php|cs|swift|cpp|c|h|vue|svelte"
-    r"|css|scss|sql|yaml|yml|json|toml|gradle)\b"
-)
 
 
 def asset_rows(base: Path) -> dict[str, tuple[str, str]]:
@@ -80,10 +74,6 @@ def _visual_findings(base: Path, tid: str, block, layer: str | None, feature_vis
     return out
 
 
-def _block_lines(body: str, block) -> list[str]:
-    return body.splitlines()[block.line - 1 : block.end]
-
-
 def check(base: Path, feat: str):
     """Keep the CLI's (path, findings, parsed) contract without writing files."""
     findings = []
@@ -128,45 +118,12 @@ def check(base: Path, feat: str):
     feature_visuals = {a for a in listed if kinds.get(a) in schema.VISUAL_ASSET_KINDS}
     for tid, block in blocks.items():
         layer = markdown.task_layer(block.title)
-        if layer is None:
-            findings.append(
-                f"{tid}: title needs a layer prefix, one of [{'], ['.join(schema.TASK_LAYERS)}]"
-            )
-        elif layer not in schema.TASK_LAYERS:
-            findings.append(
-                f"{tid}: unknown layer [{layer}]; use one of {', '.join(schema.TASK_LAYERS)}"
-            )
+        findings += text_rules.task_layer(tid, block)
         findings += _visual_findings(base, tid, block, layer, feature_visuals)
-        refs = ids.find_refs(block.field_line("Traces to"))
-        if not refs:
-            findings.append(f"{tid}: Traces to is empty")
-        for ref in refs:
-            if ref.id.startswith("AC-"):
-                covered.add(ref.id)
-                if ref.id not in acs or (ref.scope and ref.scope != parsed.fm.get("scope")):
-                    findings.append(f"{tid}: traces to {ref}, which is not an active criterion")
-        if not block.field_line("Do"):
-            findings.append(f"{tid}: Do is empty; list the steps that complete this piece")
-        for line in _block_lines(tp.body, block):
-            retired = markdown.RETIRED_TASK_FIELDS.match(line)
-            if retired:
-                findings.append(
-                    f"{tid}: {retired.group(1)} is no part of a task (files and technology "
-                    "are the team's call); remove it"
-                )
-        for name in ("Do", "Done when"):
-            hit = CODE_FILE.search(block.field_line(name))
-            if hit:
-                findings.append(
-                    f"{tid}: {name} names the code file {hit.group(0)}; say what must happen "
-                    "and leave files to the team"
-                )
-        said = block.field_line("Status") or ""
-        if said.strip() and markdown.status_word(said) not in markdown.TASK_PROGRESS:
-            findings.append(
-                f"{tid}: Status {said.split()[0]!r} is not a status, so it reads as not-started; "
-                "use one of not-started, in-progress, done, blocked"
-            )
+        traced, wrong = text_rules.task_traces(tid, block, acs, parsed.fm.get("scope"))
+        covered |= traced
+        findings += wrong
+        findings += text_rules.task_text(tid, block, tp.body)
     for ac in sorted(acs - covered):
         findings.append(f"{ac}: no task covers this criterion")
     number = ids.feat_number(feat)

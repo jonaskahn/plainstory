@@ -19,6 +19,11 @@ _TASK_FIELD = re.compile(
 )
 # Retired task fields: files and technology are no part of the BA's tasks.
 RETIRED_TASK_FIELDS = re.compile(r"^\s*(?:[-*]\s+)?(Touches|Stack)\s*:")
+# Every line a status update writes into a task, and only those: progress, not the task's
+# content (kitlib/progress.py; the tracker status sync sets them).
+PROGRESS_LINE = re.compile(
+    r"^\s*(?:[-*]\s+)?(Status by|Status|Evidence|Checks|Blocked because)\s*:"
+)
 # `Do:` holds ordered steps, one per following `1.` line.
 _STEP = re.compile(r"^\s*\d+[.)]\s+\S")
 # A task without a Status line reads as not started.
