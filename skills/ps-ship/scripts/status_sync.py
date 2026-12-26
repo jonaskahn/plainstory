@@ -30,6 +30,7 @@ tracker statuses), 4 the tracker could not be read.
 import argparse
 import json
 import sys
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
@@ -56,6 +57,7 @@ from kitlib import (  # noqa: E402
     tracker,
     tracker_cli,
     workspace,
+    writelog,
 )
 
 ASK = 3
@@ -208,9 +210,35 @@ def table(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def _status_files(base: Path) -> list[Path]:
+    """Every file a status can move: the features, the change requests and the last sync."""
+    return [
+        *sorted((base / "features").glob("*/FEAT-*.md")),
+        *sorted((base / "changes").glob("CR-*.md")),
+        base / paths.TRACKER_STATUS,
+    ]
+
+
+@contextmanager
+def saved(base: Path, target: str):
+    """Log what one status write changed as ps-ship's, so Finish commits it."""
+    files = _status_files(base)
+    with writelog.operation(base / paths.WRITE_LOG, "ps-ship", "status", target) as op:
+        op.found(*files)
+        yield
+        for path in files:
+            if path.is_file() and writelog.file_hash(path) != op.before[path]:
+                op.wrote(path)
+
+
 def write(root: Path, scope: str, base: Path, result: dict) -> list[str]:
     """Write each changed task status as the tracker gave it; every feature and change request
     rolls up from its tasks. Saves what was read for the in-place or change-request decision."""
+    with saved(base, scope):
+        return _write(root, scope, base, result)
+
+
+def _write(root: Path, scope: str, base: Path, result: dict) -> list[str]:
     written = []
     requests = _open_requests(base, result)
     for row in result["rows"]:

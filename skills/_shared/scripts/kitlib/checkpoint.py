@@ -277,10 +277,15 @@ def _dev_progress_inside(top: Path, name: str, absolute: Path) -> bool:
 
 
 def _pending(history_: list[writelog.Write], head: str | None) -> list[writelog.Write]:
-    """The logged writes a commit does not hold yet: those after the one the last commit has."""
+    """The logged writes a commit does not hold yet: those after the one the last commit has, or
+    from the one that wrote onto what the last commit has (a hand-written text was committed)."""
+    if head is None:
+        return history_
     for index in range(len(history_) - 1, -1, -1):
-        if head is not None and history_[index].digest == head:
+        if history_[index].digest == head:
             return history_[index + 1 :]
+        if history_[index].before == head:
+            return history_[index:]
     return history_
 
 
@@ -314,7 +319,8 @@ def _verdict(
     claimed: set[str],
 ) -> str:
     """`owned`, `left` or `unproven` for one changed file (see `select`)."""
-    pending = _pending(writes.get(rel, []), _head_digest(top, name))
+    head = _head_digest(top, name)
+    pending = _pending(writes.get(rel, []), head)
     mine = [w for w in pending if w.skill == skill]
     others = [w for w in pending if w.skill != skill]
     if rel in writelog.SHARED_STATE or rel.startswith(writelog.WORKER_OWNED):
@@ -325,6 +331,8 @@ def _verdict(
         current = writelog.file_hash(absolute) if absolute.is_file() else ""
         if others or pending[-1].digest != current:
             return "unproven"
+        if pending[0].before == (head or writelog.ABSENT):
+            return "owned"  # it wrote onto exactly what the last commit holds
         return "unproven" if _dev_progress_inside(top, name, absolute) else "owned"
     if rel in claimed:
         return "unproven" if others else "owned"

@@ -23,7 +23,7 @@ import argparse  # noqa: E402
 import json  # noqa: E402
 import subprocess  # noqa: E402
 
-from kitlib import activity, live, paths, recap, workspace  # noqa: E402
+from kitlib import activity, live, paths, recap, workspace, writelog  # noqa: E402
 
 # One row per public skill. ps-craft runs the BA line, so it takes the union of every phase
 # gate: the narrowest gate that still lets its automatic review pass. Its `status` flag saves
@@ -141,6 +141,27 @@ def _not_started(base: Path, scope: str, items: list[str]) -> list[str]:
     return out
 
 
+def _stamp_recaps(base: Path) -> list[Path]:
+    """Stamp each feature's recap. A file that still holds its last logged write gets the stamp
+    logged too, for the skill that wrote it: the kit's own front matter is not a hand edit, so
+    the checkpoint can still tell whose the file is."""
+    log = base / paths.WRITE_LOG
+    writes = {name: rows[-1] for name, rows in writelog.writes(log).items()}
+    held = {base / name: last for name, last in writes.items() if name.startswith("features/")}
+    held = {
+        path: last
+        for path, last in held.items()
+        if path.is_file() and writelog.file_hash(path) == last.digest
+    }
+    stamped = recap.stamp_all(base)
+    for path in stamped:
+        if path in held:
+            with writelog.operation(log, held[path].skill, "recap", path.stem) as op:
+                op.before[path] = held[path].digest
+                op.wrote(path)
+    return stamped
+
+
 @live.fresh_after
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -185,7 +206,7 @@ def main(argv=None):
 
     # Each feature and tasks file carries a current `recap` block (kitlib/recap.py).
     try:
-        stamped = recap.stamp_all(base)
+        stamped = _stamp_recaps(base)
         if stamped:
             report["recap"] = [p.relative_to(base).as_posix() for p in stamped]
         # The brief is the agent's part of the recap: list the ones to write or confirm.

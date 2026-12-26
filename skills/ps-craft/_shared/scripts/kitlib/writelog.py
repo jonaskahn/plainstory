@@ -18,7 +18,7 @@ from pathlib import Path
 # Only these skills write outside the project; only their lines mean "may not have landed".
 REMOTE_SKILLS = frozenset({"ps-ship"})
 # What those skills write inside the project: a failure there leaves nothing open outside it.
-LOCAL_ACTIONS = frozenset({"record", "png"})
+LOCAL_ACTIONS = frozenset({"record", "png", "status", "recap"})
 
 
 def utc_stamp(now: datetime | None = None) -> str:
@@ -164,6 +164,10 @@ def file_hash(path: Path) -> str:
     return bytes_hash(path.read_bytes())
 
 
+# `was=` of a file that did not exist before the operation wrote it.
+ABSENT = "absent"
+
+
 class Operation:
     """Collects the files one logged operation wrote, so the result can hash them."""
 
@@ -171,6 +175,13 @@ class Operation:
         self.base = log.parent.parent
         self.files: list[Path] = []
         self.gone: list[str] = []
+        self.before: dict[Path, str] = {}
+
+    def found(self, *paths: Path) -> None:
+        """Note what each file held before this operation writes it (`was=`), so a commit can
+        prove that nothing else changed in it since the last one."""
+        for path in paths:
+            self.before.setdefault(path, file_hash(path) if path.is_file() else ABSENT)
 
     def wrote(self, *paths: Path) -> None:
         self.files.extend(paths)
@@ -211,6 +222,8 @@ def operation(
                 file.relative_to(op.base).as_posix() if file.is_relative_to(op.base) else file.name
             )
             written.append(f"file={rel}@{file_hash(file)}")
+            if file in op.before:
+                written.append(f"was={rel}@{op.before[file]}")
     written += [f"gone={name}" for name in dict.fromkeys(op.gone)]
     result(log, run, 1, "ok", *written, now=now)
 
@@ -271,6 +284,8 @@ class Write:
     op: int
     digest: str
     stamp: str
+    #: what the file held before the operation wrote it; None when the operation did not say
+    before: str | None = None
 
 
 def writes(path: str | Path) -> dict[str, list[Write]]:
@@ -295,10 +310,15 @@ def writes(path: str | Path) -> dict[str, list[Write]]:
                 found.setdefault(item[5:], []).append(
                     Write(skill, entry.run, entry.op, "", entry.stamp)
                 )
+        was = dict(
+            item[4:].rsplit("@", 1)
+            for item in entry.fields[1:]
+            if item.startswith("was=") and "@" in item
+        )
         for item in entry.fields[1:]:
             if item.startswith("file=") and "@" in item:
                 name, digest = item[5:].rsplit("@", 1)
                 found.setdefault(name, []).append(
-                    Write(skill, entry.run, entry.op, digest, entry.stamp)
+                    Write(skill, entry.run, entry.op, digest, entry.stamp, was.get(name))
                 )
     return found

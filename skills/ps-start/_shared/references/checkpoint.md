@@ -21,7 +21,8 @@ commits once, by the lead; a worker never runs it.
    person may write the same workspace at once. A file another command or person changed
    stays unstaged and uncommitted. A file both the command and another writer own (a feature
    file holds the BA's text and, under `## Tasks`, the `Status:` lines the status sync writes) is staged only when the
-   command's own write to it is known. When a shared file's ownership is unclear, the
+   command's own write to it is known: a status sync logs what the file held before it wrote, so the
+   commit is proven to hold only the new statuses. When a shared file's ownership is unclear, the
    checkpoint **fails safely**: `blocked`, nothing staged, nothing committed, the reason
    naming the file. The files stay as written; the next checkpoint, or the person, settles
    them. Left out, even when the spec `.gitignore` lines that ignore them were removed:

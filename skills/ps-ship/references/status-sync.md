@@ -28,6 +28,11 @@ written to the tracker by a sync.
    Writing local files on the person's request needs no extra confirm: show the
    table it prints (`table`) and what changed (`written`).
 
+5. **Save.** Finish as in SKILL.md, with `--subject "status sync"` and each synced feature as
+   `--item`. The write is logged, so the checkpoint commits the changed statuses and
+   `.metadata/tracker-status.json`. A feature that someone edited since the last commit is left
+   for them: the checkpoint names it.
+
 ## The map
 
 Seeds per tracker kind (`kitlib/tracker.py` `SEED`) cover each default workflow (Jira
