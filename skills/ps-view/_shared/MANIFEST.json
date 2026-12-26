@@ -20,7 +20,7 @@
   "scripts/kitlib/blockers.py": "302e42653cc9",
   "scripts/kitlib/boards.py": "6b5014f03781",
   "scripts/kitlib/chain.py": "5c80108d9930",
-  "scripts/kitlib/changes.py": "d3c2eca322e2",
+  "scripts/kitlib/changes.py": "4613787b84fb",
   "scripts/kitlib/checkpoint.py": "6bea0d73232e",
   "scripts/kitlib/console_act.py": "cd31a6609f54",
   "scripts/kitlib/data_export.py": "6e54cc0b741d",

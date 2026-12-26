@@ -55,7 +55,7 @@ blocked features with their reasons; never offer them.
 
 Ask once: "Accept FEAT-001, FEAT-003 (hashes shown)? Answer yes for all listed, or name a
 subset." The answer applies to the features of the table just shown and to nothing else. For
-each accepted feature run `scripts/review.py accept ... --hash <hash shown>`; it refuses (exit
+each accepted feature run `scripts/review.py accept ... --hash <hash shown> --by …`; it refuses (exit
 2) when the draft changed since the table, so a feature edited meanwhile is excluded and
 reported, never accepted. Under `signoff: required` the table lists the evidence each feature
 still needs and a plain yes accepts nothing; use formal sign-off per feature.

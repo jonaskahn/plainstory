@@ -3,8 +3,8 @@
 
     discover.py check  IDEA-<slug> [--cwd <project>] [--scope S]
     discover.py show   IDEA-<slug>   prints the whole brief and its hash for the owner
-    discover.py agree  IDEA-<slug> --hash <hash shown> [--by human|agent|both]
-    discover.py decide IDEA-<slug> --question <q> --answer <a> [--by human|agent|both]
+    discover.py agree  IDEA-<slug> --hash <hash shown> --by human|agent|both
+    discover.py decide IDEA-<slug> --question <q> --answer <a> --by human|agent|both
 
 check: errors hold the split (Purpose sentence, Direction, Appetite, Value at full depth,
 Mockup map); warnings are points to discuss with the owner (analyst-recommended assumptions).
@@ -48,8 +48,7 @@ def main(argv=None):
     parser.add_argument(
         "--by",
         choices=["human", "agent", "both"],
-        default="human",
-        help="who confirmed: the person said yes (human), the agent decided alone (agent), both",
+        help="who confirmed (agree, decide; required): the person (human), the agent, or both",
     )
     parser.add_argument("--cwd", default=".")
     parser.add_argument("--scope")
@@ -84,6 +83,8 @@ def main(argv=None):
             print(frontmatter.parse(text).body.strip())
             print(f"\nhash {hashing.short(purpose.purpose_hash(text))}")
             return 0
+        if not args.by:
+            raise ValueError(f"{args.action} needs --by human|agent|both: who confirmed it")
         if args.action == "decide":
             path = purpose.brief_path(base, args.idea)
             if not path.is_file():

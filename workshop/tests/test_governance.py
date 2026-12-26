@@ -282,6 +282,8 @@ class AcceptTests(SoloTestCase):
             "REF:FEAT-001",
             "--manifest",
             str(self.manifest),
+            "--by",
+            "human",
             # This case exercises the accept/verify CLI contract, not the debate
             # requirement, so it uses the documented owner escape hatch.
             "--skip-debate",
@@ -291,6 +293,10 @@ class AcceptTests(SoloTestCase):
         before = self.draft.read_text()
         status = frontmatter.split(before)[0]["status"]
         self.draft.write_text(before.replace("traceable", "auditable"))
+        unnamed = [a for a in common if a not in ("--by", "human")]
+        refused = run("accept", *unnamed, "--hash", shown)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("accept needs --by", refused.stderr)
         stale = run("accept", *common, "--hash", shown)
         self.assertEqual(stale.returncode, 2)
         self.assertIn("changed since it was shown", stale.stderr)
@@ -328,6 +334,8 @@ class AcceptTests(SoloTestCase):
             "REF:FEAT-001",
             "--manifest",
             str(self.manifest),
+            "--by",
+            "human",
             "--skip-debate",
             "owner decided",
         ]
@@ -440,8 +448,26 @@ class RecordTests(SoloTestCase):
         with self.assertRaisesRegex(recordops.RecordError, "optional"):
             recordops.evidence(self.ctx, "session", "")
 
-    def test_accept_split_runs_without_role_name_or_evidence(self):
+    def test_split_and_purpose_need_who_confirmed(self):
         result = self.cli("accept-split", "--item", "Refund request|refund", "--group", "Refunds")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("--by", result.stderr)
+        self.assertEqual(list((self.base / "decisions").glob("DEC-*.md")), [])
+        discover = ROOT / "skills/ps-craft/scripts/discover.py"
+        for action in (["agree", "--hash", "x"], ["decide", "--question", "a", "--answer", "b"]):
+            said = subprocess.run(
+                [sys.executable, str(discover), action[0], "IDEA-x", *action[1:]],
+                capture_output=True,
+                text=True,
+                cwd=self.base,
+            )
+            self.assertEqual(said.returncode, 1)
+            self.assertIn(f"{action[0]} needs --by", said.stderr)
+
+    def test_accept_split_runs_without_role_name_or_evidence(self):
+        result = self.cli(
+            "accept-split", "--by", "human", "--item", "Refund request|refund", "--group", "Refunds"
+        )
         self.assertEqual(result.returncode, 0, result.stderr)
         records = sorted((self.base / "decisions").glob("DEC-*.md"))
         fm, _ = frontmatter.split(records[-1].read_text())
@@ -455,7 +481,9 @@ class RecordTests(SoloTestCase):
 
     def test_accept_split_in_required_mode_still_asks_for_an_approver(self):
         self.set_mode("required")
-        result = self.cli("accept-split", "--item", "Refund request", "--group", "Refunds")
+        result = self.cli(
+            "accept-split", "--by", "human", "--item", "Refund request", "--group", "Refunds"
+        )
         self.assertEqual(result.returncode, 3)
 
     def test_an_open_non_blocking_question_does_not_apply_its_suggestion(self):

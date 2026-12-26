@@ -129,8 +129,7 @@ def main(argv=None):
     parser.add_argument(
         "--by",
         choices=["human", "agent", "both"],
-        default="human",
-        help="who confirmed: the person said yes (human), the agent decided alone (agent), both",
+        help="who confirmed (accept, required): the person (human), the agent, or both",
     )
     parser.add_argument("--scope-id", required=True)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -158,6 +157,8 @@ def main(argv=None):
         "--session-ref", default="", help="chat or meeting evidence: session or minutes reference"
     )
     args = parser.parse_args(argv)
+    if args.command == "accept" and not args.by:
+        parser.error("accept needs --by human|agent|both: who confirmed it")
     try:
         if args.command in ("accept", "promote"):
             increment.guard(paths.base_of(args.draft), args.draft.name.split(".")[0], "re-accept")

@@ -158,7 +158,7 @@ repeat `--of`, or give `--was "<words>" --now "<words>"` to find every feature t
 Nested CR commands: `record.py change --of FEAT-NNN --title T` opens it (`changes/CR-NNN.md`, its
 tasks in its own `## Tasks` section); `chain.py check FEAT-NNN --cr CR-NNN` checks the delta and says its size;
 `chain.py rebase FEAT-NNN --cr CR-NNN` binds an open CR to features that changed since; `record.py
-accept-change --of FEAT-NNN --cr CR-NNN` accepts it; `chain.py draft FEAT-NNN --cr CR-NNN`
+accept-change --of FEAT-NNN --cr CR-NNN --by …` accepts it; `chain.py draft FEAT-NNN --cr CR-NNN`
 drafts its tasks; `chain.py confirm FEAT-NNN --tasks --cr CR-NNN --by …` and `chain.py gate
 tasks --feat FEAT-NNN --cr CR-NNN` work as for any feature. CR task numbers continue after
 every task of the feature and its other CRs, so none collides.

@@ -52,7 +52,7 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
 4. Write the slices into the brief's Proposed slices table (the console lists the idea as
    waiting for its split), then **stop: ask the owner to accept the split.** Show each slice
    with its outcome and why it ships alone.
-5. On yes: `record.py accept-split --idea IDEA-<slug> --group '<name>' --goal '<one line>' (a new group always gets its goal)
+5. On yes: `record.py accept-split --by … --idea IDEA-<slug> --group '<name>' --goal '<one line>' (a new group always gets its goal)
    --item '<Title|aliases>' ... --dry-run`, then run it. It reserves `features/<group>/FEAT-NNN.md`
    and adds a new group to the work order. It refuses while a blocking question on the
    idea is open. With `signoff: required` pass the approver's role, name and an https
@@ -64,7 +64,7 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
 When the project already runs capabilities under its own IDs, start from its legacy register:
 `scripts/baseline.py import-register`, `propose-grouping`, then per group `reserve` (legacy IDs
 stay aliases) and `brief`. Record the owner's decision with
-`record.py accept-split --from-register <group>`. Still run Discover on any group whose
+`record.py accept-split --from-register <group> --by …`. Still run Discover on any group whose
 purpose is unclear.
 
 ## Consumer check before the split

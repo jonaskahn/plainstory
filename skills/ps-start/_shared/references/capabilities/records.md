@@ -17,7 +17,7 @@ writes nothing. Exit 0 done, 2 invalid, 3 a human must supply something (for exa
 | Withdraw it (the ID and file stay) | `q withdraw Q-001 --reason ...` |
 | Record a decision | `dec new --title ... --affects FEAT-001 --decided-by-role ... --evidence-kind ... --evidence-ref ...` |
 | Reserve features with their legacy names | `reserve feat --item "Title\|LEG-100,alias"` |
-| Reserve the features of a group and record the split | `accept-split --group "name" [--goal "one line"] --item "Title\|alias" ...evidence flags...` |
+| Reserve the features of a group and record the split | `accept-split --group "name" [--goal "one line"] --item "Title\|alias" --by … ...evidence flags...` |
 | Move a feature to another group | `regroup FEAT-NNN --group "name"` |
 | Track a wording change an answer implies | `q answer ... --amend "FEAT-001\|\|current wording\|\|proposed wording"` or `amend new --feat FEAT-001 --quote ... --proposed ...` |
 | Close it once the draft carries the change | `amend apply AMD-001` (refused while the old wording remains); `amend reject AMD-001 --reason ...` |

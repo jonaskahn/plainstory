@@ -1175,7 +1175,7 @@ def nested_change(
         plan.summary.append(
             f"list {cr} under changes: in {doc_path.relative_to(ctx.base).as_posix()}"
         )
-    accept = f"accept it (record.py accept-change --of {feat} --cr {cr})"
+    accept = f"accept it (record.py accept-change --of {feat} --cr {cr} --by …)"
     if words:
         plan.summary.append(f"read its table, then {accept}")
         others = [f for f in landing.mentions(ctx.base, words[0]) if f not in feats]

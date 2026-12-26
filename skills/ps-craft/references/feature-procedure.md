@@ -21,7 +21,7 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    `_shared/scripts/record.py backup features/<group>/FEAT-NNN.md`. Then increment its content
    revision with the real edit. Impacts proposed by ingestion never increment revisions.
 4. A catalogue feature is compiled, not copied from the template. Run
-   `scripts/compile_feature.py split`, then `record.py accept-split --proposal`, then
+   `scripts/compile_feature.py split`, then `record.py accept-split --proposal --by …`, then
    `scripts/compile_feature.py compile` (or `new_feature.py --reserved FEAT-NNN --from SRC-NNNN
    --legacy Fxx.yy --bo BO-NNN`). It keeps the reserved ID, title and aliases, writes the
    coverage map, and refuses overwrite. Create a feature with no catalogue id with

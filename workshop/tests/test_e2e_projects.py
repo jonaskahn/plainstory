@@ -71,6 +71,8 @@ def agree(root, slug, scope=None):
         f"IDEA-{slug}",
         "--hash",
         digest,
+        "--by",
+        "human",
         "--cwd",
         root,
         *extra,
@@ -248,6 +250,8 @@ def single():
     run(
         "ps-start/_shared/scripts/record.py",
         "accept-split",
+        "--by",
+        "human",
         "--idea",
         "IDEA-refund",
         "--group",

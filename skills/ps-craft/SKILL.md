@@ -96,7 +96,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    one from `../ps-start/scripts/workspace.py group list`, or a new name with a one-line goal).
    No FEAT IDs yet. Fill the brief's Proposed slices table, Milestone column included. The
    console then shows the idea as waiting. **Stop: the owner accepts the split and the
-   milestones.** On yes: `record.py accept-split --idea IDEA-<slug> --group '<name>' --goal
+   milestones.** On yes: `record.py accept-split --by <who> --idea IDEA-<slug> --group '<name>' --goal
    '<one line>' --item '<Title|aliases>' --dry-run`, then run (it needs a fresh Purpose
    agreement; `--bo` only when evidence names one; decider flags only under `signoff:
    required`). Then `../ps-start/scripts/workspace.py milestone add <m> --goal '<outcome>'
@@ -114,7 +114,7 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
      --scope <S> --reserved FEAT-NNN --milestone <m from the slices table> [--tag <tag>]…`.
      Resume a draft by editing it, never by reallocating.
    - **Catalogue feature: compiled, not transcribed.** `scripts/compile_feature.py split`,
-     `record.py accept-split --proposal`, then `compile_feature.py compile`; never add a
+     `record.py accept-split --proposal --by <who>`, then `compile_feature.py compile`; never add a
      criterion, rule or NFR without a row in `FEAT-NNN.coverage.json`.
    - **Content.** Goal and Acceptance criteria always; any other section only when it has real
      content, in canonical order. Each fact once (`_shared/references/agent-style.md`, Before you

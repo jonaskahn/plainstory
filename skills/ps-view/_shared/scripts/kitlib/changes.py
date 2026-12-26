@@ -728,7 +728,8 @@ def tasks_gate(base: Path, feat: str, cr: str) -> list[str]:
     if state != "fresh":
         word = "not accepted yet" if state == "none" else "changed since it was accepted"
         problems.append(
-            f"{cr}: change request is {word}; accept it (record.py accept-change --of {feat} "
+            f"{cr}: change request is {word}; accept it (record.py accept-change "
+            f"--by … --of {feat} "
             f"--cr {cr})"
         )
         problems += [f"{cr}: {line}" for line in check(base, feat, cr)["findings"][:5]]
@@ -1118,7 +1119,7 @@ def state_of(base: Path, feat: str, cr: str) -> dict[str, Any]:
         nxt = (
             f"complete {cr} (its Delta rows and criteria), then accept it"
             if found
-            else f"accept {cr} (record.py accept-change --of {feat} --cr {cr})"
+            else f"accept {cr} (record.py accept-change --of {feat} --cr {cr} --by …)"
         )
         if accept == "stale":
             nxt = f"show {cr} again and accept it: it changed since it was accepted"

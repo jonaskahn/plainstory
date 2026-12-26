@@ -73,6 +73,8 @@ class DecisionTableTests(WorkflowTestCase):
                     "Who pays?",
                     "--answer",
                     "The shop.",
+                    "--by",
+                    "human",
                     "--cwd",
                     str(self.base),
                 ]
