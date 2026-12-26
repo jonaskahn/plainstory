@@ -319,6 +319,25 @@ class PublishTests(WorkflowTestCase):
         self.assertIn("INTENT", ctx.log.read_text())
         self.assertIn("RESULT", ctx.log.read_text())
 
+    def status(self, value):
+        self.draft.write_text(frontmatter.update(self.draft.read_text(), {"status": value}))
+
+    def test_accepted_and_started_features_publish(self):
+        self.promote()
+        for value in publish.PUBLISHABLE:
+            self.status(value)
+            self.assertEqual(publish.preconditions(self.ctx()), [], value)
+        for value in ("draft", "in-review", "withdrawn"):
+            self.status(value)
+            self.assertIn(f"{value}, not accepted", publish.preconditions(self.ctx())[-1])
+
+    def test_a_done_feature_publishes_once_and_then_changes_by_request(self):
+        self.promote()
+        self.status("done")
+        self.assertEqual(publish.preconditions(self.ctx()), [], "never published yet")
+        publish.record(self.ctx(), "PROJ-14", self.draft.read_text())
+        self.assertIn("record.py change --of FEAT-001", publish.preconditions(self.ctx())[-1])
+
     def test_registry_is_not_updated_while_preconditions_fail(self):
         before = self.ctx().registry.read_bytes()
         self.assertTrue(publish.preconditions(self.ctx()))

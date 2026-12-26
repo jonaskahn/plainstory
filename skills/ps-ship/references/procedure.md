@@ -20,8 +20,8 @@ case is an edge case named below. SKILL.md is the default path. The rules it rea
    tracker: do the remote read in references/publish-protocol.md first. Exit 0: preconditions
    pass and the plan is printed. Exit 2: blocked plan or usage error. The plan's own
    `exit_code` (1 apply, 3 drift) is explained in references/dry-run-format.md.
-4. Stop on any failed precondition: draft not accepted (ready-to-publish); approval absent, stale or
-   unverifiable; publish lint report not clean; manifest still enabling workflow
+4. Stop on any failed precondition: feature not accepted yet, or published and
+   done (references/publish-protocol.md); approval absent, stale or unverifiable; publish lint report not clean; manifest still enabling workflow
    transitions. Fix it through the owning skill (ps-craft, shared lint); never weaken a gate.
 5. Resolve identity from the registry first. Labels and entity properties only name
    candidates to verify. A duplicate candidate, or a property naming another feature, stops

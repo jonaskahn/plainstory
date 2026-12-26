@@ -28,6 +28,9 @@ from kitlib import (
 CONFIRM = re.compile(r"^PUBLISH ([A-Z]{2,5}:(?:FEAT|CR)-\d{3}) ([0-9a-f]{8})$")
 PROPERTY = "plainstory.identity"
 
+# Every accepted state publishes, and so does work under way: a published item keeps updating.
+PUBLISHABLE = ("ready-to-publish", "published", "ready-for-dev", "in-development")
+
 
 class PublishError(ValueError):
     """A precondition failed; no external write is allowed."""
@@ -76,8 +79,15 @@ def preconditions(ctx: Context, lint_report: str = "") -> list[str]:
     if lifecycle.approval_state(ctx.base, ctx.scope_id.split(":")[-1], draft) != "fresh":
         errors.append("active approval is absent, stale or invalidated")
     fm, _ = frontmatter.split(draft)
-    if fm.get("status") != "ready-to-publish":
-        errors.append("draft is not accepted (ready-to-publish)")
+    status = str(fm.get("status") or "draft")
+    if status == "done" and registry_key(ctx):
+        feat = ctx.scope_id.split(":")[-1]
+        errors.append(
+            f"{feat} is done, so its published item stays as it is: put the change in a change "
+            f"request (record.py change --of {feat}) and publish that with --cr"
+        )
+    elif status not in (*PUBLISHABLE, "done"):
+        errors.append(f"the feature is {status}, not accepted")
     report = ctx.base / ".metadata/generated/lint-report.md"
     if lint_report:
         if "0 blocking error(s)" not in lint_report:

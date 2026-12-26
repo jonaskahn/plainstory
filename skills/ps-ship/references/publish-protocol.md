@@ -5,7 +5,9 @@ confirmation of the exact plan shown.
 
 ## Preconditions (all must hold)
 
-- Draft front matter `status` is exactly `ready-to-publish` (shown as accepted).
+- Feature front matter `status` is accepted (`ready-to-publish`, `published`,
+  `ready-for-dev`) or `in-development`: a published item keeps updating after its status moves.
+  A published feature that is `done` stays as it is; its change request is published instead.
 - Approval is current: a fresh accept line or sign-off for the current draft hash when
   `signoff: optional`; a sign-off with an HTTPS evidence URL and that hash when `required`
   (`sha256:` short form). Tasks are not a precondition.
