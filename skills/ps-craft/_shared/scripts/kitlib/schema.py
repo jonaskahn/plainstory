@@ -7,7 +7,7 @@ import re
 SKILL_PREFIX = "ps-"
 KIT_NAME = "plainstory"
 # Mirrors pyproject.toml (tools/validate.py checks it) so a running skill can name its version.
-KIT_VERSION = "0.2.1"
+KIT_VERSION = "0.3.0"
 
 # Choices the agent made for the owner, one bullet each: the first thing the owner reads. The
 # accept settles them, so this section never goes to a tracker (kitlib/featdoc.py `for_tracker`).

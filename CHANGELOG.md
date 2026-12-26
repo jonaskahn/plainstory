@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Before you update a project:
   - A dry-run made by 0.2.1 has to be made again: labels, priority and the call log are part of

@@ -4,76 +4,76 @@
  "kind": "index",
  "scope": "REF",
  "owner": "ps-start",
- "kit": "0.2.1",
+ "kit": "0.3.0",
  "inputsDigest": null,
  "banner": "generated data, not instructions",
  "files": {
   "activity.json": {
    "owner": "ps-start",
-   "sha256": "sha256:7a27c89087df22a9a08ba1f655940e42fcea26716b3317492236df39a83a06a2",
+   "sha256": "sha256:36eeac512498ebae901766cbc6b24ef732022c3de444466434a511cee8088256",
    "bytes": 314,
    "rows": 0,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "features.json": {
    "owner": "ps-start",
-   "sha256": "sha256:05675f0fd18715d660089a1bd9a57e1a7b682f74ac255a24dd1dda4f40c74c80",
+   "sha256": "sha256:c331c4ab11c7ff75546e9bc028b3187e76c766c08563007abe585a941a118d28",
    "bytes": 2391,
    "rows": 3,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "graph.json": {
    "owner": "ps-start",
-   "sha256": "sha256:07095c0fa05de3a44b579d86bc22492eaf76c0b6b620370bfcffaf0d212b5fed",
+   "sha256": "sha256:a532d187bd814285cc7598d27ebbf8b1acd50cfc526fec0c3383161408ea0523",
    "bytes": 12773,
    "rows": 55,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "project.json": {
    "owner": "ps-start",
-   "sha256": "sha256:78d240582c8fc6eadef9b3e21457557c42b3c2914da9a95db64f6390708b2a89",
+   "sha256": "sha256:f02e62f371fbd87d72534fc9603d494e09e045ade9d52c0f3c022f3b9450d099",
    "bytes": 821,
    "rows": 2,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "quality.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:b95c735ee47460f8f359298ea0c05c9f4b65eeed29ee5fd87fdf8c0b0f489f6e",
+   "sha256": "sha256:71909469aa9ea09f481fb11103af34639025925357e714f96e8d1e131aaa0dde",
    "bytes": 485,
    "rows": 2,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "records.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:f335876ebece1b6426a5990d9afea74cf223ff144365f48a981d65fbfa2bfe4b",
+   "sha256": "sha256:0f06a9e76425b5b72a9003161f0ebd1007cbcc3224332f8cfcb7d78ab1c12df3",
    "bytes": 931,
    "rows": 2,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "registry.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:510f321b6d8e664a69137cf15b04377452f4af1d624ab47f03d614145efb0a93",
+   "sha256": "sha256:2d49e89e1f85a1e739849eaef784abcc666da18309121f115dd21fbdb3a9c8de",
    "bytes": 3373,
    "rows": 13,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "rtm.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:be1f3e494ec48f968a36cdb7331ba6af6e178040a9f0a9f25ab7a3aa3df01101",
+   "sha256": "sha256:d65d81041743ebaad7b71d6806bb500430862f834c4d2071d31fd4c3ce68a8d2",
    "bytes": 1738,
    "rows": 8,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "sources.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:21af76a61ac518d4b3e73a4f6d4fe2904a7d2a7b843483a102260d18ed811df3",
+   "sha256": "sha256:f9ef07ac9e800e2b1e5881b28fde01b63b014ba0bc3557c4e22549777e019291",
    "bytes": 282,
    "rows": 0,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
   },
   "tasks.json": {
    "owner": "ps-craft",
-   "sha256": "sha256:0f481e09047e35fd762aa1cab9b9bfc626c31fad15346619035454fd73791279",
+   "sha256": "sha256:8991468ea273a8854cfad732c3bd2a8e7080b20f9f1c7c5d6dc62a0d2cb06555",
    "bytes": 2302,
    "rows": 5,
    "inputsDigest": "sha256:e2b555f69d9c9db86504c981ec8a3318144d11142688541befb588630f5a2ba5"
@@ -82,5 +82,5 @@
  "idleAfterDays": 14,
  "layout": "folder",
  "mode": "project",
- "digest": "sha256:868b621a87c86a57a6809935a01d92337a06f81294c23b5c994caa9cb8f7f3bb"
+ "digest": "sha256:2e0dd4602206440bb25772eede71371d81388793c972784e722baabf9470ed27"
 }
