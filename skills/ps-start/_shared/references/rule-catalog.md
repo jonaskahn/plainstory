@@ -40,9 +40,9 @@ the gate supports one.
 
 These readings follow from the rules above, not from a relaxed word list:
 
-- A listed word carrying a number is a threshold or a count, not a hedge: `at most 150 ms`,
-  `any of the 3 levels`, `all 4 steps`. The remedy — actor, threshold, condition — is already
-  in the sentence, so L-009 does not fire; a bare count word still does.
+- Exact limits are not vague: all, always, never, every, any and 100% are not on the L-009
+  list (`agent-style.md` rule 11 keeps them). `at most 150 ms` is a limit and `support agent`
+  a role, so L-009 does not fire; a bare `most` or `support` still does.
 - A relative link inside an imported snapshot is evidence of what the source said. L-072
   reports it once per snapshot, never once per link.
 - A `## Map` row may name a folder as well as a file: the mockups sit together under
@@ -62,8 +62,8 @@ real-time, near real-time, immediately, periodically, should, may, might, could,
 ideally, preferably, where possible, if possible, as appropriate, as needed, where
 applicable, etc., and so on, and/or, tbd, tbc, appropriate, adequate, reasonable,
 sufficient, best practice, industry standard, state of the art, compliant, handle
-errors gracefully, all, always, never, every, any, ensure, 100%, support, handle,
-manage, process, provide, allow, enable, optimize, improve, enhance, minimize, maximize.
+errors gracefully, ensure, support, handle, manage, process, provide, allow, enable,
+optimize, improve, enhance, minimize, maximize.
 
 ## L-015 implementation terms
 
