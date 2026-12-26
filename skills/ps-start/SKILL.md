@@ -60,7 +60,8 @@ issue.
    the listed files, run its station. `stop` with a `menu` → ask one question with its options
    and load the picked skill with that option's `args`. `stop` → show the board, `ranking` as
    advice, ask. A task-progress request → the board (`_shared/scripts/chain.py status`); task
-   fresh statuses come from ps-ship's status sync, only when the person asks. A change to a feature → ps-craft
+   fresh statuses come from ps-ship's status sync, only when the person asks. A status the person states ("FEAT-004 is done") → ps-ship, tracker or
+   not. A change to a feature → ps-craft
    (`record.py change`). A picture asked for ("draw …", "diagram …", "illustrate …") → ps-craft,
    Draw on request, with the words as the target. Publish or "ship" → ps-ship when `workspace.py tracker get` names a
    tracker; otherwise say Markdown is delivered and offer `workspace.py tracker set --kind

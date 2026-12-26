@@ -6,8 +6,8 @@ tasks: `sync` recomputes them from the tasks, so they are never typed by hand an
 disagree with them.
 
     task      Status: line in the feature file's Tasks section: not-started, in-progress,
-              done (blocked and withdrawn too); it comes from the tracker, written by the
-              status sync (ps-ship's status_sync.py) when the person asks for it
+              done (blocked and withdrawn too); it comes from the tracker, through the status
+              sync, or from the owner's own word (both ps-ship's status_sync.py, on request)
     feature   accepted → in-development (a task started) → done (every task done and every
               criterion covered by a task)
 """
@@ -179,7 +179,9 @@ def set_task_status(
 
     `source="tracker"` is the status sync: the tracker is the record of delivery, so its word
     is written as it is, on a feature's task or a change request's, and the feature or the CR
-    rolls up. Without it a task starts (in-progress or done) only when every task it depends
+    rolls up. `source="owner"` is the owner's word about where the work stands (`owner_sets`):
+    a dependency that is not done is told, never a reason to refuse a fact. Without either a
+    task starts (in-progress or done) only when every task it depends
     on is done, and a built feature's tasks do not move again (a change to it is a CR)."""
     from kitlib import changes, identity, increment
 
@@ -188,10 +190,11 @@ def set_task_status(
     base = workspace.scope_dir(root, scope)
     feat, path, cr = task_file(base, tid)
     if source != "tracker":
-        increment.guard(base, feat, "move a task")
-        if cr:
+        if not cr:
+            increment.guard(base, feat, "move a task")
+        elif source != "owner":
             raise ValueError(f"{tid} belongs to {cr}: its status comes from the tracker")
-        if state in ("in-progress", "done"):
+        if source != "owner" and state in ("in-progress", "done"):
             unmet = unmet_dependencies(root, scope, tid)
             if unmet:
                 raise ValueError(f"{tid} waits for {', '.join(unmet)}")
@@ -204,6 +207,76 @@ def set_task_status(
     if cr:
         return changes.sync(base, feat, cr)
     return sync(root, scope, feat)
+
+
+def _owner_blocks(base: Path, item: str) -> tuple[str, str | None, dict]:
+    """What the owner's word about one item covers: its feature, its change request if it is
+    one's, and the task blocks."""
+    from kitlib import changes
+
+    if item.startswith("TASK-"):
+        feat, path, cr = task_file(base, item)
+        blocks = {
+            t: b
+            for t, b in featdoc.task_blocks(path.read_text(encoding="utf-8")).items()
+            if t == item
+        }
+    elif item.startswith("CR-"):
+        cr = item
+        feat, path = changes.locate(base, item)
+        blocks = featdoc.task_blocks(path.read_text(encoding="utf-8"))
+    elif item.startswith("FEAT-"):
+        feat, cr, blocks = item, None, task_blocks(base, item)
+    else:
+        raise ValueError(f"{item}: a status belongs to a task, a feature or a change request")
+    if cr:
+        fm, _, text = changes._read(paths.cr_file(base, cr))
+        if changes.accept_state(fm, text) != "fresh":
+            raise ValueError(f"{cr} is not accepted yet; its status is set once it is")
+    else:
+        status = status_of(paths.feature_doc(base, feat))
+        if status not in FEATURE_FOLLOWS:
+            raise ValueError(
+                f"{feat} is {status or 'not written yet'}: a status is set once it is accepted"
+            )
+    if not blocks:
+        raise ValueError(
+            f"{item} has no tasks yet, and its status follows them: write them first (ps-craft)"
+        )
+    return feat, cr, blocks
+
+
+def owner_sets(root: Path, scope: str, item: str, state: str, reason: str = "") -> dict:
+    """Write where the work stands as the owner says it: one task, or every task of a feature
+    or a change request. The feature or the change request then follows its tasks, as after a
+    sync. `in-progress` and `blocked` leave tasks that are done as they are."""
+    base = workspace.scope_dir(root, scope)
+    item = item.split(":")[-1]
+    if state not in TASK_STATES:
+        raise ValueError(f"status must be one of {', '.join(TASK_STATES)}")
+    feat, cr, blocks = _owner_blocks(base, item)
+    now = {tid: markdown.task_progress(b) for tid, b in blocks.items()}
+    keep = state in ("in-progress", "blocked") and not item.startswith("TASK-")
+    moved = [
+        tid
+        for tid, was in now.items()
+        if was not in (*INACTIVE, state) and not (keep and was == "done")
+    ]
+    last: dict = {}
+    for tid in moved:
+        last = set_task_status(root, scope, tid, state, reason, source="owner")
+    # Asked for done, and still open: a criterion no done task covers, a text not landed.
+    missing = [*(last.get("criteria_missing_evidence") or []), last.get("held") or ""]
+    waits = {tid: unmet_dependencies(root, scope, tid) for tid in moved if state in STARTED[:2]}
+    return {
+        "feature": feat,
+        "cr": cr,
+        "moved": moved,
+        "written": [f"{tid}: {now[tid]} → {state}" for tid in moved],
+        "status": status_of(paths.cr_file(base, cr) if cr else paths.feature_doc(base, feat)),
+        "waits": [f"{tid} was waiting for {', '.join(w)}" for tid, w in waits.items() if w],
+        "missing": [line for line in missing if line] if state == "done" else [],
+    }
 
 
 def counts(states) -> str:

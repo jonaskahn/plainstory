@@ -1,7 +1,7 @@
-# Status sync: from the tracker to the files
+# Status: from the tracker, or by the person's word
 
-The tracker (Jira, GitHub or GitLab) is where delivery status lives. The files take it from
-there, and only when the person asks: "sync status", "what's the status", "update status".
+With a tracker (Jira, GitHub or GitLab), that is where delivery status lives. The files take it
+from there, and only when the person asks: "sync status", "what's the status", "update status".
 Never on a schedule, never by itself, never as a side effect of another step. Nothing is
 written to the tracker by a sync.
 
@@ -32,6 +32,26 @@ written to the tracker by a sync.
    `--item`. The write is logged, so the checkpoint commits the changed statuses and
    `.metadata/tracker-status.json`. A feature that someone edited since the last commit is left
    for them: the checkpoint names it.
+
+## Set by hand
+
+The person says where the work stands: "TASK-001-1 is in progress", "FEAT-001 is done". It works
+with no tracker and before anything is published.
+
+`scripts/status_sync.py set FEAT-001=done TASK-002-1=in-progress [--reason "..."]`
+
+- **Only the person's words set a status.** Never set one because the work looks finished. Words
+  that fit two items or two statuses: ask which.
+- A task takes the status. A feature or a change request (`CR-001=done`) sets its tasks, then
+  follows them as after a sync; `in-progress` and `blocked` leave its finished tasks alone.
+- `blocked` needs `--reason`: what is missing.
+- The feature must be accepted and have tasks. Without tasks, say so and offer to write them.
+- `waits` names a task that still depended on an open one. Tell the person; the status stands.
+- `not_done_because` says why a feature is not `done` yet, such as a criterion no task covers.
+- `on_tracker` names the items that are published. The tracker is not told, and the next sync
+  takes its status again, so say that once.
+
+Then save as in step 5.
 
 ## The map
 

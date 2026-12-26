@@ -2,7 +2,7 @@
 
 Every feature and task has one closed set of states (`kitlib/schema.py`
 `STATUSES`). People and skills set the early states. The late states follow the tasks
-(`kitlib/progress.py`), so nobody types them and they never disagree with the tasks.
+(`kitlib/progress.py`), so nobody types them into a file and they never disagree with the tasks.
 Each board (`<folder>/INDEX.md`) shows every item's state and progress
 (`in-progress · 2/5 done`). A group has no status of its own: its **round** (features, tasks,
 done) is computed from its features (ps-craft's `chain.md`).
@@ -26,7 +26,8 @@ accept exists while sign-off is required).
 Status flows from the tracker to the files, when the person asks (ps-ship's status sync). Each
 tracker status maps to one task status: `not-started`, `in-progress`, `blocked` or `done`. The
 seeds per tracker are in ps-ship's `tracker.md` (Status); any other status is asked once and saved in
-`project.yaml` `tracker.status_map`. Lookups ignore case. The feature then follows its tasks
+`project.yaml` `tracker.status_map`. Lookups ignore case. Without a tracker the person states the
+status. The feature then follows its tasks
 (below). Jira snapshots are checked against the same map (lint L-044).
 
 ## Task statuses
@@ -34,8 +35,9 @@ seeds per tracker are in ps-ship's `tracker.md` (Status); any other status is as
 Every task carries `Status:` in the `## Tasks` section of its feature file (`features/<group>/FEAT-NNN.md`):
 `not-started` (the default when the line is absent), `in-progress`, `done` or `blocked` (with
 `Blocked because:`). `Status by:` names who set it. A withdrawn task stays as a `~~TASK-001-3~~`
-tombstone. The team's progress reaches these lines from the tracker (ps-ship's status
-sync, run when the person asks); the BA never types them. A hand-written word still reads right when it plainly means one
+tombstone. Progress reaches these lines through ps-ship, when the person asks: from the tracker
+(status sync) or by their own word ("TASK-001-3 is done", `status_sync.py set`). An item that is
+on the tracker takes the tracker's status again at the next sync. Nobody edits the lines by hand. A hand-written word still reads right when it plainly means one
 state: `In progress`, `building`, `WIP` read as `in-progress`. Any other word reads as
 `not-started`.
 

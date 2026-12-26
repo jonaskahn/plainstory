@@ -14,8 +14,8 @@ feature hash they were written for; a feature edit marks them stale), `tasks_sta
 under its own `## Tasks`; their IDs continue the feature's numbering.
 
 ps-craft owns the breakdown: IDs, titles, layers, traces, steps, dependencies, visuals, stop
-conditions. Progress reaches the `Status:` lines from the tracker (ps-ship's status sync);
-the sync never re-numbers, re-scopes or re-layers a task.
+conditions. Progress reaches the `Status:` lines through ps-ship: from the tracker, or as the
+person states it. It never re-numbers, re-scopes or re-layers a task.
 
 ## Shape
 
@@ -49,7 +49,7 @@ The cited criteria are the test.
   the feature has a visual.
 - `Stop and ask if:` when whoever builds it must stop, not guess.
 - `Status:` `not-started`, `in-progress`, `done` or `blocked`. New tasks start `not-started`.
-- The status sync writes `Blocked because:` (for `blocked`) and `Status by:`; never type them
+- ps-ship writes `Blocked because:` (for `blocked`) and `Status by:`; never type them
   by hand. These progress lines are outside the tasks hash.
 
 The task check refuses `Touches:` and `Stack:` lines: files and technology are the build

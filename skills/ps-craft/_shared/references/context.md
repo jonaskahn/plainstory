@@ -11,7 +11,7 @@ Each work item is a feature, written FEAT-NNN; never create a FEATURE identifier
 | --- | --- | --- |
 | ps-start | — | Detection, routing, workspace setup, guarded transitions. |
 | ps-craft | BA | Source snapshots, assets, candidate facts and conflicts; the idea brief, split and the product features' FEAT reservation; feature drafts, diagrams, RTM draft columns and the task breakdown; the only recorder of approval (the owner's accept, or a formal sign-off). |
-| ps-ship | — | The only writer to the tracker (Jira, GitHub or GitLab), at the level the user chooses, and the status sync that pulls task statuses back on request. |
+| ps-ship | — | The only writer to the tracker (Jira, GitHub or GitLab), at the level the user chooses, and the task statuses, pulled from the tracker or stated by the person, on request. |
 | ps-view | — | The local web console over the workspace data. The agent never advances an item there; the person can, through the kit's own scripts. |
 
 Knowledge, trace, lint, status, assets, visuals, data, citations and records are shared

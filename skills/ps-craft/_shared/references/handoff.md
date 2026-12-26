@@ -50,7 +50,7 @@ ps-craft ends when the tasks of the features to build are confirmed. The team bu
 accepted features and confirmed tasks, often in another repository or tool; the kit does not
 plan or write code. The hand-off is then `done`, never a `continue`: the delivery is
 reported, and publishing to a tracker stays a separate request (ps-ship). Task statuses come
-back from the tracker through ps-ship's status sync.
+back through ps-ship: from the tracker, or as the person states them.
 
 ## When the run stops
 

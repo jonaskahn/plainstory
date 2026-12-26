@@ -295,7 +295,7 @@ def transition(
         touched = increment.touched(base, key.split(":")[-1])
         if touched:
             raise ValueError(
-                f"{key.split(':')[-1]} is done on the tracker ({'; '.join(touched)}): it does "
+                f"{key.split(':')[-1]} is done ({'; '.join(touched)}): it does "
                 "not go back a station. Propose a change request and, on the person's yes, open "
                 f"it: record.py change --of {key.split(':')[-1]} --title '<the change>' (a "
                 "nested CR inside the feature)"

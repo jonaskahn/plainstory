@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Status sync: bring each published item's status FROM the tracker TO the files.
+"""Status of the work in the files: read FROM the tracker, or set by the owner's own word.
 
 Runs only when the person asks ("sync status", "what's the status", "update status"); never on
 a schedule, never by itself. Nothing is written to the tracker.
 
     status_sync.py plan [--feat FEAT-NNN ...] [--remote KEY=Status ...] [--read | --jira]
     status_sync.py sync [same options]          write the statuses onto the tasks
+    status_sync.py set TASK-001-1=done FEAT-002=in-progress ... [--reason "..."]
+                                                write what the owner says, tracker or not
     status_sync.py map "In QA=in-progress" ...  save what a tracker status means here
     status_sync.py map                          show the map in use
 
@@ -19,6 +21,10 @@ a task without an item of its own takes its feature's. Then each feature (and ch
 rolls up from its tasks. `plan` shows the table and writes nothing; `sync` writes it and saves
 what was read in `.metadata/tracker-status.json`, which decides later whether a published
 feature may still be edited in place (not done on the tracker) or needs a change request.
+
+`set` needs no tracker and no published item. A feature or a change request sets its tasks and
+then follows them. The tracker is not told: an item that is on the tracker takes the tracker's
+status again at the next sync, and the output names those (`on_tracker`).
 
 A status nobody has mapped yet stops both commands with exit 3 and a JSON question: ask the
 person once, save the answer with `map`, run again.
@@ -288,6 +294,42 @@ def _sync_changes(root: Path, scope: str, base: Path, before: dict) -> list[str]
     return said
 
 
+def owner_set(root: Path, scope: str, base: Path, pairs: list[str], reason: str = "") -> dict:
+    """The statuses the owner stated (`ITEM=status`), written onto the tasks."""
+    wanted = {}
+    for pair in pairs:
+        item, _, state = pair.partition("=")
+        item, state = item.strip().split(":")[-1], state.strip().lower()
+        if not item or state not in tracker.LOCAL_STATES:
+            raise ValueError(
+                f"set takes ITEM=status with one of {', '.join(tracker.LOCAL_STATES)}; got {pair!r}"
+            )
+        wanted[item] = state
+    if not wanted:
+        raise ValueError("name what to set: TASK-001-1=done, FEAT-001=in-progress or CR-001=done")
+    if "blocked" in wanted.values() and not reason.strip():
+        raise ValueError("blocked needs --reason (what is missing)")
+    with saved(base, scope):
+        said = [
+            progress.owner_sets(root, scope, item, state, reason) for item, state in wanted.items()
+        ]
+    moved = {tid for one in said for tid in one["moved"]}
+    named = moved | {one["feature"] for one in said if not one["cr"]}
+    out = {
+        "written": [line for one in said for line in one["written"]],
+        "features": {one["feature"]: one["status"] for one in said},
+        "waits": [line for one in said for line in one["waits"]],
+        "not_done_because": sorted({line for one in said for line in one["missing"]}),
+        "on_tracker": {item: key for item, key in registry(base).items() if item in named},
+    }
+    if out["on_tracker"]:
+        out["note"] = (
+            "The tracker was not told. The next status sync takes the tracker's status again: "
+            "change it there too if this one should stay."
+        )
+    return {name: value for name, value in out.items() if value or name == "written"}
+
+
 def read_remote(manifest: dict, base: Path, feats: list[str], runner=None) -> dict[str, str]:
     """Each item's status through `gh` / `glab`, in one status word."""
     found = tracker.of(manifest)
@@ -331,8 +373,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
-    parser.add_argument("command", choices=["plan", "sync", "map"])
-    parser.add_argument("pairs", nargs="*", help='map: "Tracker status=local status"')
+    parser.add_argument("command", choices=["plan", "sync", "set", "map"])
+    parser.add_argument(
+        "pairs", nargs="*", help='set: ITEM=status; map: "Tracker status=local status"'
+    )
+    parser.add_argument("--reason", default="", help="set: what is missing, for blocked")
     parser.add_argument("--feat", action="append", default=[])
     parser.add_argument(
         "--remote", action="append", default=[], help="KEY=Status read with a session tool"
@@ -357,6 +402,15 @@ def main(argv=None):
             print(
                 json.dumps(
                     {"saved": saved, "map": tracker.status_map(found, manifest)},
+                    indent=1,
+                    ensure_ascii=False,
+                )
+            )
+            return 0
+        if args.command == "set":
+            print(
+                json.dumps(
+                    owner_set(root, scope, base, args.pairs, args.reason),
                     indent=1,
                     ensure_ascii=False,
                 )

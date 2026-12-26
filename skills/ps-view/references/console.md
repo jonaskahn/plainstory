@@ -26,7 +26,7 @@ that changed since is refused. Marking a decision taken in starts on a feature t
 A step only the agent can record (accepting the split of an agreed idea) offers a ready request
 to copy to the agent instead of a button. A feature in delivery or done offers only **Request a
 change** (in place while not done on the tracker; once done, a change request on the person's yes). A task's status is never set here: it comes from
-the tracker (ps-ship status sync). Started with `--read-only`, from a static copy or in dev
+the tracker or from the person's word (ps-ship). Started with `--read-only`, from a static copy or in dev
 mode, the page shows no action buttons.
 
 ## Layout

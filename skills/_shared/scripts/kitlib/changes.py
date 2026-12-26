@@ -1138,7 +1138,7 @@ def state_of(base: Path, feat: str, cr: str) -> dict[str, Any]:
         waiting = sorted(t for t, b in blocks.items() if markdown.task_progress(b) != "done")
         ready = next((t for t in waiting if not unmet_dependencies(base, feat, cr, t)), None)
         nxt = (
-            f"deliver {ready or waiting[0]}: the tracker status sync (ps-ship) moves its status"
+            f"deliver {ready or waiting[0]}: a status sync or your word (ps-ship) moves its status"
             if waiting
             else "sync the status again (ps-ship): every task is done"
         )

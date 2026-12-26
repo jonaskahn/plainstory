@@ -120,8 +120,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
     carries it (`_shared/references/status-map.md`).
 11. Tasks (per feature, after every feature of the group is accepted): write the
     `## Tasks` section at the end of `features/<group>/FEAT-NNN.md`; format in `references/task-format.md`. Every new
-    task carries `Status: not-started`. Later statuses come from the tracker status sync
-    (ps-ship), never from an edit of the feature's status.
+    task carries `Status: not-started`. Later statuses come from the tracker or the
+    person's word (ps-ship), never from an edit of the feature's status.
 12. Accepted or published feature: change it only through `record.py change` (rule:
     `_shared/references/chain.md`, Changes). `scripts/cr.py check` keeps a CR current. A CR is
     not a proposed AMD: an AMD blocks review until applied or rejected

@@ -14,7 +14,7 @@
 | Task | `TASK-<feature number>-<n>` (`TASK-001-3`). One piece of work under `## Tasks`, traced to criteria, with one layer. |
 | Layer | A task's delivery area, written as a title prefix: backend, frontend, mobile, devops, data, qa, design or docs. |
 | Feature status | `draft`, `in-review`, `ready-to-publish` (shown as **accepted**), `published`, `ready-for-dev`, `in-development`, `done`, `superseded`, `withdrawn`. `in-development` and `done` follow the tasks. |
-| Task status | `not-started`, `in-progress`, `blocked`, `done` on the task's `Status:` line, written by the status sync; a withdrawn task stays as a `~~TASK-001-3~~` tombstone. |
+| Task status | `not-started`, `in-progress`, `blocked`, `done` on the task's `Status:` line, written by ps-ship from the tracker or from the person's word; a withdrawn task stays as a `~~TASK-001-3~~` tombstone. |
 | Question | `Q-NNN`, in `questions/`. `stage: spec` is a business question, answered before review; `stage: dev` is parked for the build team and holds nothing. |
 | Decision | `DEC-NNN`, in `decisions/`: what was decided, by whom, on what evidence, and which features it affects. A technical concern the owner settles becomes a DEC; one they park stays an open Q. |
 | Amendment | `AMD-NNN`. A wording change an answered question implies; it blocks the review gate until applied or rejected. |

@@ -73,7 +73,7 @@ def tracker_key(base: Path, feat: str) -> str | None:
 
 def is_done(base: Path, feat: str) -> bool:
     """Done: its tracker item was done at the last sync, or every task was (status `done`,
-    which only the sync writes), or it shipped."""
+    from the sync or by the owner's word), or it shipped."""
     return status(base, feat) in BUILT or bool(done_on_tracker(base, feat))
 
 
@@ -85,13 +85,14 @@ def touched(base: Path, feat: str) -> list[str]:
     if on_tracker:
         reasons.append(on_tracker)
     elif state in BUILT:
-        reasons.append(f"feature is {state}: every task is done on the tracker")
+        reasons.append(f"feature is {state}: every task is done")
     return reasons
 
 
-def refusal(feat: str, what: str = "change") -> str:
+def refusal(feat: str, what: str = "change", on_tracker: bool = False) -> str:
+    where = "done on the tracker" if on_tracker else "done"
     return (
-        f"{feat} is built (done on the tracker): it does not {what} in place. Propose a "
+        f"{feat} is built ({where}): it does not {what} in place. Propose a "
         f"change request and, on the person's yes, open it: record.py change --of {feat} "
         f"--title '<the change>' (a nested CR inside {feat}, with its own delta criteria and "
         "tasks)"
@@ -101,7 +102,7 @@ def refusal(feat: str, what: str = "change") -> str:
 def guard(base: Path, feat: str, what: str = "change") -> None:
     """Raise ValueError when the feature is built."""
     if is_done(base, feat):
-        raise ValueError(refusal(feat, what))
+        raise ValueError(refusal(feat, what, bool(done_on_tracker(base, feat))))
 
 
 ACCEPTED = ("ready-to-publish", "published", "ready-for-dev")

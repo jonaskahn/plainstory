@@ -174,7 +174,7 @@ def _feature_next(
         return f"take decision {tasks['pending'][0]} into the tasks of {feat}"
     waiting = sorted(t for t, s in states.items() if s != _DONE)
     if waiting:
-        return f"deliver {_ready_task(base, scope, waiting)} (its status comes from the tracker)"
+        return f"deliver {_ready_task(base, scope, waiting)} (status: from the tracker, or say it)"
     return "done"
 
 

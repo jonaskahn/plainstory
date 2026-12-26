@@ -1,6 +1,6 @@
 ---
 name: ps-ship
-description: "Publishes accepted features, their tasks and change requests to the project's tracker (Jira, GitHub or GitLab issues) after a dry-run and a fresh yes to that exact plan, with diagram PNGs attached or listed for upload; groups, milestones and tags travel as labels. Pulls task statuses back from the tracker only when asked, mapping each unknown tracker status once. Use only when explicitly asked to ship, publish, push to Jira, GitHub or GitLab, or sync or check status from the tracker. Never starts by itself. Do NOT use for writing, reviewing or changing features (use ps-craft), or bulk tracker edits."
+description: "Publishes accepted features, tasks and change requests to Jira, GitHub or GitLab after a dry-run and a fresh yes to that exact plan; groups, milestones and tags travel as labels. Pulls task statuses back from the tracker, or sets the status the person states (\"FEAT-004 is done\"), tracker or not. Use only when explicitly asked to publish, ship or push to a tracker, or to sync, check or set a status. Never starts by itself. Do NOT use for writing, reviewing or changing features (use ps-craft)."
 ---
 
 # ps-ship
@@ -20,8 +20,8 @@ Every other file only when a step or a table below names it.
 The tracker, through a session tool (`tracker-write`) or, for GitHub and GitLab, the `gh` or
 `glab` CLI run by `scripts/tracker_apply.py`; then the registry `Tracker key` and `State`, the
 RTM Tracker column and the write log (`references/field-ownership.md`). Locally also the PNG
-twins of embedded diagrams (`diagrams/FEAT-NNN.<type>.png`) and `.metadata/diagram-png.json`. A status sync writes
-only local files: task `Status:` lines, the feature roll-up and
+twins of embedded diagrams (`diagrams/FEAT-NNN.<type>.png`) and `.metadata/diagram-png.json`. A status sync, or a status
+the person states, writes only local files: task `Status:` lines, the feature roll-up and
 `.metadata/tracker-status.json` (`scripts/status_sync.py`).
 
 ## Steps
@@ -88,6 +88,11 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 Status sync, only when the person asks: `references/status-sync.md`. It reads each published
 item's status on the tracker and writes it onto the local tasks; it never writes the tracker.
 
+A status the person states ("FEAT-004 is done", "TASK-004-1 is blocked by the bank") needs no
+tracker, no published item and none of the steps above: `scripts/status_sync.py set
+FEAT-004=done`, then Finish (`references/status-sync.md`, Set by hand). Only on their words;
+never from what you conclude yourself.
+
 ## Stop when
 
 Failed precondition, remote drift since the last publish (read before the write), identity ambiguity (a marker or label names another item),
@@ -109,5 +114,5 @@ On `done`: report what was created or updated per level and what stayed local.
 | Tool capabilities | references/capabilities.md |
 | The publish lint gate, its exit codes and findings | _shared/references/capabilities/quality.md |
 | Trackers: how items land, keys, labels, status, ways to write, diagram PNGs | _shared/references/tracker.md |
-| Status from the tracker to the files, the ask-once status map | references/status-sync.md; scripts/status_sync.py --help |
+| Status from the tracker to the files, a status set by hand, the ask-once status map | references/status-sync.md; scripts/status_sync.py --help |
 | A step above is unclear or a script errors | references/procedure.md |

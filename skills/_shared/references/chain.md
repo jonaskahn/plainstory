@@ -77,8 +77,8 @@ do not hold them back.
 
 **The BA line never waits for the build** (rule: `kernel.md`, Gates). A build, a task
 status or a question parked for development (`stage: dev`) never holds a feature, an accept or tasks. Task statuses
-(`not-started`, `in-progress`, `done`, `blocked`) come from the tracker: ps-ship's status sync
-moves them (`ps-ship/references/status-sync.md`).
+(`not-started`, `in-progress`, `done`, `blocked`) come from the tracker or from the person's own
+word: ps-ship writes them, on request (`ps-ship/references/status-sync.md`).
 
 A group's **round** is a summary, not a gate: `features` (a feature is still open), `tasks` (all
 features accepted; some feature has no confirmed tasks yet), `done` (every feature has

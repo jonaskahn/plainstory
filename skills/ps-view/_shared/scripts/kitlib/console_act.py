@@ -669,7 +669,7 @@ def options(root: Path, key: str, edit: bool = True) -> dict:
         extra = _change_extra(base, item)
         out += _change_options(extra)
     elif kind == "task":
-        pass  # A task's status comes from the tracker (ps-ship status sync), never from a click.
+        pass  # A task's status comes from the tracker or the owner's word (ps-ship), never a click.
     elif kind == "idea":
         extra = {"idea": _idea(root, scope, base, item)}
         state = extra["idea"]
