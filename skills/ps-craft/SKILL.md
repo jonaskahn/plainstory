@@ -250,7 +250,7 @@ around it (`handoff.md`, "Hand back").
 | Drawing asked for by the person: target, type, saving | references/draw-on-request.md; scripts/draw_request.py --help |
 | Drawing (chip says needs or check); its style | references/illustration-need.md; references/type-picker.md; the chosen references/type-<kind>.md; scripts/drawing_style.py |
 | Source provenance, original bytes | scripts/provenance.py --help |
-| Diagram render and embed; PNG twins for the tracker (`render_diagram.py png`, exit 3 = ask) | scripts/render_diagram.py --help; scripts/embed_diagram.py --help; references/illustration-need.md (Embedding) |
+| Diagram render and embed; the PNG beside each kept picture (`render_diagram.py png`, exit 3 = ask) | scripts/render_diagram.py --help; scripts/embed_diagram.py --help; references/illustration-need.md (Embedding) |
 | Debate roles, lenses and personas picked per feature, the reviewer's reply, rounds, severity, independence | references/debate.md |
 | Formal sign-off evidence | references/approval-evidence.md |
 | Gate table by sign-off mode | _shared/references/governance.md |

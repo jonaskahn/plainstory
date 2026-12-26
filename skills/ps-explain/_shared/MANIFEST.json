@@ -15,7 +15,7 @@
   "scripts/kitlib/__init__.py": "ebd8ef1fe1e3",
   "scripts/kitlib/activity.py": "26b21bdacdc0",
   "scripts/kitlib/blockers.py": "302e42653cc9",
-  "scripts/kitlib/boards.py": "6b5014f03781",
+  "scripts/kitlib/boards.py": "b7916db8beeb",
   "scripts/kitlib/chain.py": "e4a837b2a5e9",
   "scripts/kitlib/changes.py": "4613787b84fb",
   "scripts/kitlib/checkpoint.py": "6bea0d73232e",

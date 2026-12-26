@@ -23,9 +23,10 @@ already has and `save`: what happens to the picture.
                (`record.py change --of FEAT-NNN`, then `save … --change CR-NNN`)
     beside     a feature done on the tracker: saved beside it, never shown in it
 
-`save` moves the SVG with its JSON (and `.mmd`, `.html`) out of the working folder. A feature's
-picture is also embedded when its `save` says embed, or with `--change`. "Don't keep it" is no
-command: the picture stays in the working folder, which nothing reads.
+`save` moves the SVG with its JSON (and `.mmd`, `.html`) out of the working folder and makes a PNG
+beside it (`png`; with no program for it on this machine `png` is null and `note` says so).
+A feature's picture is also embedded when its `save` says embed, or with `--change`.
+"Don't keep it" is no command: the picture stays in the working folder, which nothing reads.
 
 Exit codes: 0 done, 1 refused (a third picture of a feature, a target that is not there, a file
 outside the working folder), 2 usage or file error.
@@ -56,7 +57,16 @@ if str(_here) not in sys.path:
 
 import embed_diagram  # noqa: E402
 
-from kitlib import groups, ids, illustration, increment, labels, paths, workspace  # noqa: E402
+from kitlib import (  # noqa: E402
+    groups,
+    ids,
+    illustration,
+    increment,
+    labels,
+    paths,
+    raster,
+    workspace,
+)
 
 WORK = f"{paths.RUN}/draw"
 MAX_PICTURES = 2
@@ -180,6 +190,7 @@ def save(
     embed = is_feature and (info["save"] == "embed" or change)
     if embed:
         if not alt.strip():
+            result.update(_png(base, dest))
             result["next"] = "embed_diagram.py with --alt: say what it shows and its criteria"
             return result
         rel = dest.relative_to(base).as_posix()
@@ -191,13 +202,21 @@ def save(
                 shutil.move(str(kept), str(svg.parent / kept.name))
             raise
         result["embedded"] = True
-    elif is_feature and info["save"] == "change":
+    result.update(_png(base, dest))
+    if is_feature and info["save"] == "change" and not embed:
         result["next"] = (
             f"showing it in {feat} is a change: on the person's yes, record.py change --of "
             f"{feat}, then embed_diagram.py {feat} {dest.relative_to(base).as_posix()} "
             "--change CR-NNN --alt '…'"
         )
     return result
+
+
+def _png(base: Path, svg: Path) -> dict:
+    """The PNG beside a kept picture, or a note for the person when none could be made."""
+    if svg.parent.resolve() == (base / paths.DIAGRAMS).resolve():
+        return raster.keep(base, f"{paths.DIAGRAMS}/{svg.name}")
+    return raster.keep_beside(svg)
 
 
 def main(argv: list[str] | None = None) -> int:

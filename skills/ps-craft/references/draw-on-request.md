@@ -51,5 +51,6 @@ feature holds two pictures at most: for a third, ask which one it replaces (`sav
 until one is removed). A picture that cites two features or more is no feature's own
 (`references/illustration-need.md`, Chip).
 
-Drawing writes no PNG; ps-ship makes the tracker's copy at publish. A requested picture is
-never a gate: it holds no accept, no tasks and no publish.
+`save` puts a PNG beside the SVG and prints both: give the person both files. When `png` is null,
+pass its `note` on in your own words; the SVG is saved all the same. A picture nobody kept gets no
+PNG. A requested picture is never a gate: it holds no accept, no tasks and no publish.

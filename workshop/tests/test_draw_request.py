@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from kitlib import frontmatter, illustration
 
@@ -63,6 +64,21 @@ class DrawRequestTests(unittest.TestCase):
         self.assertFalse(picture.exists())
         chip = illustration.state(self.base, "FEAT-001")
         self.assertEqual(chip["chip"], illustration.ILLUSTRATED)
+
+    @unittest.skipUnless(draw.raster.candidates(), "nothing here makes a PNG")
+    def test_a_kept_picture_comes_with_a_png(self):
+        result = draw.save(self.base, "REF", self.drawn("project.map", ["FEAT-001"]))
+        self.assertEqual(result["png"], "diagrams/project.map.png")
+        self.assertEqual((self.base / result["png"]).read_bytes()[:8], draw.raster.PNG_MAGIC)
+
+    def test_without_a_png_program_the_svg_is_kept_and_the_person_is_told(self):
+        with mock.patch.object(draw.raster, "candidates", return_value=[]):
+            picture = self.drawn("FEAT-001.flow", ["AC-001-1", "AC-001-2"])
+            result = draw.save(self.base, "REF", picture, alt=ALT)
+        self.assertTrue(result["embedded"])
+        self.assertIsNone(result["png"])
+        self.assertIn("Only the SVG was saved", result["note"])
+        self.assertTrue((self.base / "diagrams/FEAT-001.flow.svg").is_file())
 
     def test_a_picture_that_cannot_be_shown_goes_back_to_the_working_folder(self):
         picture = self.drawn("FEAT-001.flow", ["AC-001-1", "AC-002-1"])

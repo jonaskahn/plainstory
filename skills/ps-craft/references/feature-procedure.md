@@ -71,8 +71,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
      scripts/check_offline.py, then
      `scripts/embed_diagram.py FEAT-NNN diagrams/FEAT-NNN.<type>.svg --scope-root <project> --alt "<what it shows, AC ids>"`.
      It lists the picture under UI/UX Visuals, puts the image line under it and restamps the hash.
-     No PNG now: the tracker's PNG twin is made at publish (ps-ship) or by
-     `scripts/render_diagram.py png` when the person asks (references/illustration-need.md).
+     It also makes the PNG beside the SVG; a `note:` line instead means this machine has no
+     program for it (references/illustration-need.md). Name both files to the person.
      At most two pictures per feature, each answering a different question. HTML is an optional
      companion for a type whose data table matters, never the only file.
    - **check illustration** (advisory): draw the smallest fitting

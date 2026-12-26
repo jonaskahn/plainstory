@@ -371,7 +371,7 @@ def _reviews_and_diagrams(base: Path, digest: str) -> dict[str, str]:
     out[paths.DIAGRAMS] = _board(
         paths.DIAGRAMS,
         "every picture, named after what it shows; each .svg is drawn from the .json beside it "
-        "and its .png twin goes to the tracker",
+        "and its .png twin is the copy to paste, attach or send to the tracker",
         "ps-craft",
         f"{sum(1 for p in pictures if p.suffix == '.svg')} picture(s)",
         "nothing here; pictures are drawn from ps-craft",

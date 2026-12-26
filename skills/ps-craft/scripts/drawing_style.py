@@ -44,7 +44,7 @@ from draw_common import ParagraphRequired  # noqa: E402
 from draw_page import standalone  # noqa: E402
 from draw_types import available  # noqa: E402
 
-from kitlib import live, workspace  # noqa: E402
+from kitlib import live, raster, workspace  # noqa: E402
 from kitlib.fsio import atomic_write  # noqa: E402
 
 PREVIEW = ".metadata/run/work/drawing-styles.html"
@@ -168,6 +168,8 @@ def redraw(base: Path, dry: bool = False) -> tuple[list[str], list[str]]:
             changed.append(name)
         for file, new in {} if dry else stale.items():
             atomic_write(file, new)
+        if stale and not dry and (base / raster.png_of(name)).is_file():
+            raster.keep(base, name)  # a PNG made before shows the same look as its SVG
     return changed, kept
 
 

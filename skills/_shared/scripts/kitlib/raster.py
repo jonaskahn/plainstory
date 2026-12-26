@@ -1,20 +1,21 @@
-"""PNG twins of the diagrams, for trackers that cannot show the SVG the local docs embed.
+"""PNG twins of the diagrams: a picture anyone can open, paste or attach.
 
-The docs keep `diagrams/FEAT-001.flow.svg`; Jira (and GitHub or GitLab, by hand) get
-`diagrams/FEAT-001.flow.png` beside it, made at 2x by the first converter found on this
-machine, tried in order:
+The docs keep `diagrams/FEAT-001.flow.svg`; `diagrams/FEAT-001.flow.png` lies beside it, for a
+chat, a slide or a tracker that shows no SVG. It is made at 2x by the first converter found on
+this machine, tried in order:
 
-    cairosvg (Python, if importable) · rsvg-convert · inkscape · ImageMagick (`magick`, or
-    `convert` outside Windows) · a headless Chrome, Chromium or Edge (a screenshot at the
-    SVG's own width and height, white background)
+    cairosvg (Python, if importable) · rsvg-convert · inkscape · Pillow (kitlib/pngdraw.py draws
+    the kit's own pictures) · ImageMagick (`magick`, or `convert` outside Windows) · a headless
+    Chrome, Chromium or Edge (a screenshot at the SVG's own width and height, white background)
 
 A converter that fails is skipped and the next one tried. Nothing is installed or downloaded:
 with none, `NoConverter` carries what was tried and `ask()` names the easiest install for this
 system. The SVG is never touched; drawing never depends on a PNG.
 
 A PNG is stale when it is missing, older than its SVG, or the SVG hash recorded for it in
-`.metadata/diagram-png.json` differs (or was never recorded). PNGs are made only on request
-(`render_diagram.py png`) and by ps-ship right before a publish, never on every draw.
+`.metadata/diagram-png.json` differs (or was never recorded). A PNG is made when a picture is
+kept (`keep`), on request (`render_diagram.py png`) and by ps-ship right before a publish. A try
+that nobody kept gets none.
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from kitlib import fsio, hashing, paths
+from kitlib import fsio, hashing, paths, pngdraw
 
 SCALE = 2
 TIMEOUT = 120
@@ -75,7 +76,7 @@ class NoConverter(RuntimeError):
 
 @dataclass(frozen=True)
 class Converter:
-    name: str  # cairosvg, rsvg-convert, inkscape, magick, convert, chrome
+    name: str  # cairosvg, rsvg-convert, inkscape, pillow, magick, convert, chrome
     exe: str = ""
 
 
@@ -96,12 +97,16 @@ def candidates(
     which: Callable[[str], str | None] = shutil.which,
     *,
     has_cairosvg: Callable[[], bool] = _has_cairosvg,
+    has_pillow: Callable[[], bool] = pngdraw.available,
     exists: Callable[[str], bool] = os.path.isfile,
     system: str | None = None,
 ) -> list[Converter]:
     """The converters this machine has, in the order they are tried."""
     found = [Converter("cairosvg")] if has_cairosvg() else []
-    for name in ("rsvg-convert", "inkscape", "magick", "convert"):
+    for name in ("rsvg-convert", "inkscape", "pillow", "magick", "convert"):
+        if name == "pillow":
+            found += [Converter(name)] if has_pillow() else []
+            continue
         if name == "convert" and _system(system) == "Windows":
             continue  # convert.exe is the Windows disk tool, not ImageMagick
         exe = which(name)
@@ -150,7 +155,8 @@ def printable(text: str) -> str:
     block of its own and the last value wins). The theme blocks then only define unused
     properties, so the picture comes out in light colours everywhere. Arrow heads get an
     `orient` that every converter turns (`_turned`)."""
-    text = _turned(_static_style(text))  # without the dark theme, only light values are left
+    # Without the dark theme, only light values are left.
+    text = _halos(_turned(_static_style(text)))
     values: dict[str, str] = {}
     for block in _ROOT_BLOCK.finditer(text):
         values.update({k: v.strip() for k, v in _CUSTOM.findall(block.group(1))})
@@ -197,6 +203,20 @@ def _turned(text: str) -> str:
     for name in made:
         text = text.replace(f'marker-start="url(#{name})"', f'marker-start="url(#{name}-start)"')
     return text
+
+
+_HALO = re.compile(r'<text\b([^>]*\bclass=")([^"]*\bhalo\b[^"]*)("[^>]*>.*?</text>)', re.S)
+
+
+def _halos(text: str) -> str:
+    """Each word with a halo twice: with it, then plain on top. A converter that ignores
+    `paint-order` draws the halo over the letters and the word would be gone."""
+
+    def twice(match: re.Match) -> str:
+        plain = " ".join(name for name in match[2].split() if name != "halo")
+        return f"{match[0]}<text{match[1]}{plain}{match[3]}"
+
+    return _HALO.sub(twice, text)
 
 
 _AT_BLOCK = re.compile(r"@(?:media|supports|keyframes)[^{]*\{")
@@ -297,6 +317,8 @@ def convert(
                 source.write_text(printable(svg.read_text(encoding="utf-8")), encoding="utf-8")
                 if conv.name == "cairosvg":
                     _cairosvg(source, out, scale)
+                elif conv.name == "pillow":
+                    pngdraw.draw(source.read_text(encoding="utf-8"), out, scale)
                 else:
                     done = run(
                         _command(conv, source, out, scale, work),
@@ -337,7 +359,7 @@ def ask(needs: list[str], tried: list[dict[str, str]], system: str | None = None
             ),
             "install": INSTALL.get(here, INSTALL["Linux"]),
             "install_by_system": INSTALL,
-            "any_of": "cairosvg (pip), rsvg-convert, inkscape, ImageMagick, Chrome or Edge",
+            "any_of": "cairosvg or Pillow (pip), rsvg-convert, inkscape, ImageMagick, Chrome, Edge",
             "choices": [
                 "install it, then run the same command again",
                 "skip the PNG pictures (--skip-png); the SVGs stay in the project docs",
@@ -455,6 +477,35 @@ def ensure(
     if result["left"]:
         result["ask"] = ask(result["left"], tried)["ask"]
     return result
+
+
+NO_PNG = (
+    "Only the SVG was saved: no program on this computer turns it into a PNG. "
+    "The SVG opens in any browser. Installing one ({install}) adds the PNG next time."
+)
+
+
+def keep(base: Path, svg: str) -> dict:
+    """The PNG beside a picture the person keeps: `{"png": path}`, or `{"png": None, "note": …}`
+    with a sentence for the person. The SVG is saved either way; nothing is ever installed."""
+    made = ensure(base, [svg])
+    if made["left"]:
+        return {"png": None, "note": _no_png()}
+    return {"png": png_of(svg)}
+
+
+def keep_beside(svg: Path) -> dict:
+    """`keep` for a picture saved outside the project's own diagrams folder."""
+    png = svg.with_suffix(".png")
+    try:
+        convert(svg, png)
+    except NoConverter:
+        return {"png": None, "note": _no_png()}
+    return {"png": str(png)}
+
+
+def _no_png() -> str:
+    return NO_PNG.format(install=INSTALL.get(_system(), INSTALL["Linux"]))
 
 
 def attachments(text: str, home: Path, base: Path) -> tuple[list[str], list[str]]:

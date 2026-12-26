@@ -5,9 +5,9 @@
     render_diagram.py spec.json diagrams/FEAT-001.flow.svg
     render_diagram.py png --scope-root <project> [--all | --feat FEAT-NNN] [--force]
 
-`png` makes the PNG twin of each diagram (`diagrams/FEAT-001.flow.png` beside its SVG) for the
-tracker: Jira gets the PNG, the local docs keep embedding the SVG. Drawing never makes a PNG;
-ps-ship makes the missing or stale ones before a publish, and `png` makes them by hand. It uses
+`png` makes the PNG twin of each diagram (`diagrams/FEAT-001.flow.png` beside its SVG). A picture
+that is kept gets one by itself (draw_request.py save, embed_diagram.py), and ps-ship makes the
+missing or stale ones before a publish; `png` makes them by hand. The docs embed the SVG. It uses
 the first converter on this machine (kitlib/raster.py). Without `--feat` it does every diagram.
 Exit 0 made or fresh, 2 usage or file error, 3 no converter: a JSON question on stdout (ask the
 person to install one, or to skip the PNGs; the SVGs are untouched).

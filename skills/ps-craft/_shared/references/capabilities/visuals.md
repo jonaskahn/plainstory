@@ -22,8 +22,8 @@ Only ps-craft draws. Two things start a drawing:
 
 Discover, Shape and Tasks draw nothing on their own; they read a picture when one exists.
 Publish (ps-ship) never draws: it checks the referenced pictures before the final dry run and
-makes the PNG twin of each embedded one (`diagrams/FEAT-NNN.<type>.png`) for the tracker; the
-docs keep the SVG.
+makes a missing or stale PNG twin (`diagrams/FEAT-NNN.<type>.png`) for the tracker; the docs
+keep the SVG.
 
 ## Rendering
 
@@ -34,8 +34,9 @@ ps-craft's scripts/embed_diagram.py; .html is an optional companion for the exac
 table and local navigation, never the only file. Run ps-craft's scripts/check_borders.py and
 scripts/check_offline.py on every artifact. Exit 4 means the drawing has faults a reader will
 see: shorten or split it before embedding. Every diagram kind has two versions: the SVG the
-Markdown embeds, and a PNG twin for trackers, made only before a publish or by
-`render_diagram.py png` (never on every draw). Escape external text before putting it in
+Markdown embeds, and a PNG twin, made when the picture is kept (`embed_diagram.py`,
+`draw_request.py save`), before a publish, or by `render_diagram.py png`; never for a try. No
+program for it on this machine: the SVG is saved, and the person is told so. Escape external text before putting it in
 HTML. Generated diagrams are offline.
 
 How pictures look is the person's choice, saved as `diagrams.style` in project.yaml: ps-craft's

@@ -69,22 +69,24 @@ class ConverterChoiceTests(unittest.TestCase):
     def which(self, *names):
         return lambda name: f"/usr/bin/{name}" if name in names else None
 
-    def test_the_order_is_cairosvg_rsvg_inkscape_imagemagick_then_chrome(self):
+    def test_the_order_is_cairosvg_rsvg_inkscape_pillow_imagemagick_then_chrome(self):
         found = raster.candidates(
             self.which("chromium", "convert", "magick", "inkscape", "rsvg-convert"),
             has_cairosvg=lambda: True,
+            has_pillow=lambda: True,
             exists=lambda p: False,
             system="Linux",
         )
         self.assertEqual(
             [c.name for c in found],
-            ["cairosvg", "rsvg-convert", "inkscape", "magick", "convert", "chrome"],
+            ["cairosvg", "rsvg-convert", "inkscape", "pillow", "magick", "convert", "chrome"],
         )
 
     def test_windows_convert_is_not_imagemagick_and_chrome_is_found_by_its_path(self):
         found = raster.candidates(
             self.which("convert"),
             has_cairosvg=lambda: False,
+            has_pillow=lambda: False,
             exists=lambda p: p.endswith("msedge.exe"),
             system="Windows",
         )
@@ -93,7 +95,13 @@ class ConverterChoiceTests(unittest.TestCase):
 
     def test_nothing_on_the_machine_means_no_candidates(self):
         self.assertEqual(
-            raster.candidates(self.which(), has_cairosvg=lambda: False, exists=lambda p: False), []
+            raster.candidates(
+                self.which(),
+                has_cairosvg=lambda: False,
+                has_pillow=lambda: False,
+                exists=lambda p: False,
+            ),
+            [],
         )
 
     def test_a_failing_converter_falls_through_to_the_next(self):
@@ -141,6 +149,11 @@ class ConverterChoiceTests(unittest.TestCase):
         self.assertEqual(raster.svg_size('<svg viewBox="0 0 300.4 90">'), (300, 90))
         with self.assertRaises(ValueError):
             raster.svg_size('<svg width="50%">')
+
+    def test_a_word_with_a_halo_is_drawn_again_without_it(self):
+        text = raster.printable('<svg><text class="label halo" x="1">yes</text></svg>')
+        self.assertEqual(text.count(">yes</text>"), 2)
+        self.assertLess(text.index("halo"), text.index('class="label"'))
 
     def test_css_custom_properties_are_resolved_for_converters_without_them(self):
         text = (

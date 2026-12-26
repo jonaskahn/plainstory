@@ -97,8 +97,8 @@ diagrams:
    in the report with the command that changes it.
 
 **A change later.** `set STYLE --redraw` draws every picture of the project again. No feature text
-changes, so no change request is needed. The PNG copies for the tracker are made again at the next publish;
-until then the tracker shows the old picture. A picture the new style cannot draw cleanly stays as it was
+changes, so no change request is needed. The PNG beside each picture is made again with it; the tracker
+shows the old picture until the next publish. A picture the new style cannot draw cleanly stays as it was
 and is named (exit 4): shorten its text or give it a `style` of its own.
 
 ## What holds in every style

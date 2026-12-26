@@ -23,7 +23,7 @@
 | Status sync | ps-ship's `status_sync.py`, run only when the person asks: reads each published item's status and writes it onto the local tasks. Never writes the tracker. |
 | Explain | ps-explain's read-only answer about one item, in six parts: the question, where it stands, what to do, what helps, what a change reaches and what is missing. |
 | Status map | `tracker.status_map` in `project.yaml`: the person's answer for each tracker status the seeds do not cover, asked once. |
-| PNG twin | `diagrams/FEAT-001.flow.png` beside `FEAT-001.flow.svg`: made before a publish (or by `render_diagram.py png`), attached in Jira or listed for the person to upload. The Markdown keeps the SVG. |
+| PNG twin | `diagrams/FEAT-001.flow.png` beside `FEAT-001.flow.svg`: made when the picture is kept (or by `render_diagram.py png`, or before a publish), attached in Jira or listed for the person to upload. The Markdown keeps the SVG. |
 | Material profile, map | `.metadata/material/profile.json`: what batch intake learned about the material; `analysis/material/MAP.md`: the picture Discover starts from. Never requirements. |
 | Learning, filing | The two modes of batch intake: learning reads every file; filing lets confident rules file what they know and reads only the rest. |
 | Source snapshot | `SRC-NNNN`, in `inputs/sources/`: an imported document converted to Markdown, scanned for secrets, never edited. |

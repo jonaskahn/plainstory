@@ -3,7 +3,8 @@
 
 The picture is `diagrams/FEAT-NNN.<type>.svg`, drawn from the JSON beside it, and that JSON must
 cite this feature or one of its criteria. The image line is written relative to the feature file,
-so a Markdown viewer, an editor and the console all draw it. The draft hash is restamped.
+so a Markdown viewer, an editor and the console all draw it. The draft hash is restamped. The
+PNG beside the picture is made too; without a program for it here, a `note:` line says so.
 
 An accepted feature is embedded only under its open in-place change request (`--change CR-NNN`,
 from `record.py change --of FEAT-NNN`): the hash moves, so the owner accepts it again, as for any
@@ -17,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -38,6 +38,7 @@ if str(_here) not in sys.path:
 from check_offline import check_text  # noqa: E402
 
 from kitlib import (  # noqa: E402
+    embedding,
     frontmatter,
     fsio,
     hashing,
@@ -46,12 +47,11 @@ from kitlib import (  # noqa: E402
     increment,
     live,
     paths,
+    raster,
 )
 from kitlib.borders import find_one_sided  # noqa: E402
 
 EDITABLE = {"draft", "in-review"}
-_HEADING = re.compile(r"^## ")
-_BULLET = re.compile(r"^\s*[-*]\s")
 
 
 class Refused(ValueError):
@@ -85,58 +85,6 @@ def _svg(base: Path, name: str) -> Path:
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"{name} does not exist")
     return path
-
-
-def _alt(text: str) -> str:
-    alt = " ".join(text.replace("[", "(").replace("]", ")").split())
-    if not alt:
-        raise ValueError("--alt is required: say what the picture shows and cite its criteria")
-    return alt
-
-
-def _section(lines: list[str]) -> tuple[int, int]:
-    start = next((i for i, line in enumerate(lines) if line.strip() == "## UI/UX"), None)
-    if start is None:
-        raise ValueError("the feature has no ## UI/UX section")
-    end = next((i for i in range(start + 1, len(lines)) if _HEADING.match(lines[i])), len(lines))
-    return start, end
-
-
-def embed(text: str, name: str, alt: str, link: str | None = None) -> str:
-    """The feature with the picture listed and embedded once, wherever it was before."""
-    lines = text.split("\n")
-    start, end = _section(lines)
-    file = Path(name).name
-    link = link or f"diagrams/{file}"
-    body = [
-        line
-        for line in lines[start + 1 : end]
-        if not (name in line or (line.lstrip().startswith("![") and f"diagrams/{file}" in line))
-    ]
-    first = next((i for i, line in enumerate(body) if line.startswith("Visuals:")), None)
-    gap = 0
-    if first is None:
-        while body and not body[-1].strip():
-            body.pop()
-            gap += 1
-        body += ["", "Visuals:"]
-        first = len(body) - 1
-    elif re.match(r"Visuals:\s*None\b", body[first]):
-        body[first] = "Visuals:"
-    last = first
-    while last + 1 < len(body) and (
-        _BULLET.match(body[last + 1]) or body[last + 1].lstrip().startswith("![")
-    ):
-        last += 1
-    bullets = [i for i in range(first + 1, last + 1) if _BULLET.match(body[i])]
-    at = bullets[-1] + 1 if bullets else first + 1
-    body.insert(at, f"- diagram — {alt} — {name}")
-    after = at + 1
-    while after < len(body) and body[after].lstrip().startswith("!["):
-        after += 1
-    body.insert(after, f"![{alt}]({link})")
-    body += [""] * gap
-    return "\n".join([*lines[: start + 1], *body, *lines[end:]])
 
 
 def run(
@@ -178,7 +126,7 @@ def run(
     if flaws:
         raise ValueError(f"{name} fails its checks: " + "; ".join(flaws))
     link = Path(os.path.relpath(path, feature_doc.parent)).as_posix()
-    updated = hashing.stamp(embed(text, name, _alt(alt), link))
+    updated = hashing.stamp(embedding.embed(text, name, embedding.alt_text(alt), link))
     if updated != text:
         fsio.atomic_write(feature_doc, updated)
     return str(feature_doc)
@@ -208,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(target)
+    kept = raster.keep(args.scope_root, args.picture)
+    print(kept["png"] or f"note: {kept['note']}", file=sys.stdout if kept["png"] else sys.stderr)
     print("next: ps_lint.py --gate review", file=sys.stderr)
     return 0
 

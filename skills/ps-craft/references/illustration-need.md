@@ -126,14 +126,16 @@ A picture is two files and two lines.
       ![Invite flow: member invites, system creates the account (AC-001-1 to AC-001-5)](../../diagrams/FEAT-001.flow.svg)
 
 - The alt text names the criteria it shows. It serves readers who cannot see the picture.
-- PNG twin for the tracker: `diagrams/FEAT-NNN.<type>.png` beside the SVG, made at 2x. The
-  feature keeps embedding the SVG; Jira (and GitHub or GitLab, by hand) gets the PNG. Drawing
-  never makes it: ps-ship makes the missing or stale ones right before a publish, and
+- PNG twin: `diagrams/FEAT-NNN.<type>.png` beside the SVG, made at 2x, for a chat, a slide or a
+  tracker. A kept picture gets it by itself (`embed_diagram.py`, `draw_request.py save`); a try gets
+  none. The feature keeps embedding the SVG; Jira (and GitHub or GitLab, by hand) gets the PNG.
+  ps-ship makes the missing or stale ones right before a publish, and
   `scripts/render_diagram.py png --scope-root <project> [--all | --feat FEAT-NNN]` makes them
   on request. A PNG is stale when it is older than its SVG or the SVG hash recorded in
   `.metadata/diagram-png.json` differs. PNGs and that file are committed with the SVGs, so a
-  teammate sees them. Exit 3 means no converter on this machine: show the JSON question
-  (install the named one, such as `brew install librsvg`, or skip the PNGs); never install it
+  teammate sees them. A `note` in place of the PNG means this machine has no program for it: tell
+  the person in plain words and go on, the SVG is saved. Exit 3 of `png` means the same: show the
+  JSON question (install the named one, such as `brew install librsvg`, or skip the PNGs); never install it
   yourself. The SVG stays as it is either way.
 - `scripts/illustration_check.py` prints `not embedded:` for a picture the feature does not show
   and `image not found:` for an image line with no file. Lint L-070 warns on both.

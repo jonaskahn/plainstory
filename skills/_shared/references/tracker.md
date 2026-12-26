@@ -42,9 +42,10 @@ feature level before the task level.
 ## Diagrams go as PNG
 
 The feature embeds `diagrams/FEAT-001.flow.svg`; a tracker gets its PNG twin
-`diagrams/FEAT-001.flow.png`, which sits beside the SVG and is committed with it.
-`publish.py plan` makes every missing or stale PNG the published items embed (first converter
-found: cairosvg, rsvg-convert, inkscape, ImageMagick, headless Chrome or Edge). No converter →
+`diagrams/FEAT-001.flow.png`, which sits beside the SVG since the picture was kept and is
+committed with it. `publish.py plan` makes every missing or stale PNG the published items embed
+(first converter found: cairosvg, rsvg-convert, inkscape, Pillow, ImageMagick, headless Chrome or
+Edge). No converter →
 exit 3 and a JSON question: install the one it names (`brew install librsvg`,
 `sudo apt install librsvg2-bin`, `winget install ImageMagick.ImageMagick`) and plan again, or
 plan with `--skip-png`. Never install it for the person.
