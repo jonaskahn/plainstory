@@ -221,6 +221,20 @@ class PublishToGitHubTests(test_workflow.WorkflowTestCase):
             tracker_apply.apply(ctx, levels, tracker.of(self.manifest), runner)
         self.assertFalse([c for c in runner.calls if c[0] == "POST"])
 
+    def test_publishing_only_the_tasks_keeps_the_features_key(self):
+        from kitlib import publish, rtm
+
+        ctx, levels = self.token()
+        publish.record_levels(
+            ctx.base, levels, {"REF:FEAT-001": "acme/shop#42"}, levels["draft_hash"]
+        )
+        _, tasks = self.token("task")
+        publish.record_levels(
+            ctx.base, tasks, {"REF:TASK-001-1": "acme/shop#43"}, tasks["draft_hash"]
+        )
+        row = rtm.read_table(ctx.rtm, rtm.rtm_header()).table
+        self.assertEqual(row.get("REF:FEAT-001", "Tracker [ps-ship]"), "acme/shop#42")
+
     def test_record_accepts_only_keys_of_this_tracker_and_plan(self):
         _, levels = self.token()
         token = f"PUBLISH REF:FEAT-001 {levels['short_hash']}"

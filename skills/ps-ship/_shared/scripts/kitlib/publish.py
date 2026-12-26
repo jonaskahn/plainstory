@@ -659,10 +659,10 @@ def record_levels(base: Path, plan: dict, keys: dict[str, str], draft_hash: str)
             "ps-ship",
         )
         written.append(f"{row['id']} → {key}")
-    if plan.get("level") == "change":
-        return written  # a change request's tasks: the feature's RTM row keeps its key
+    if plan["scope_id"] not in keys:
+        return written  # only tasks went out: the feature's RTM row keeps the key it has
     matrix = rtm.read_table(base / ".metadata/generated/rtm.md", rtm.rtm_header())
-    matrix.table.upsert(plan["scope_id"], {"Tracker [ps-ship]": keys.get(plan["scope_id"], "")})
+    matrix.table.upsert(plan["scope_id"], {"Tracker [ps-ship]": keys[plan["scope_id"]]})
     from kitlib import fsio
 
     fsio.atomic_write(base / ".metadata/generated/rtm.md", matrix.render())
