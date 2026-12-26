@@ -62,7 +62,7 @@
   "scripts/kitlib/specrepo.py": "1d9af15179de",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
   "scripts/kitlib/task_validation.py": "e93dd76c8508",
-  "scripts/kitlib/tracker.py": "ceac598861c4",
+  "scripts/kitlib/tracker.py": "9afe4aa19154",
   "scripts/kitlib/view_build.py": "d8bd155a2f2b",
   "scripts/kitlib/view_extract.py": "2e63b94d2342",
   "scripts/kitlib/view_server.py": "37fcf3ba9d10",

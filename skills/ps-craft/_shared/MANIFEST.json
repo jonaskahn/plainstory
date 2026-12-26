@@ -103,7 +103,7 @@
   "scripts/kitlib/specrepo.py": "1d9af15179de",
   "scripts/kitlib/tables.py": "c3fff180a4b6",
   "scripts/kitlib/task_validation.py": "e93dd76c8508",
-  "scripts/kitlib/tracker.py": "ceac598861c4",
+  "scripts/kitlib/tracker.py": "9afe4aa19154",
   "scripts/kitlib/waves.py": "46838d8f7735",
   "scripts/kitlib/wiki_rest.py": "e1ea4720827e",
   "scripts/kitlib/workspace.py": "f81bae7cad0e",

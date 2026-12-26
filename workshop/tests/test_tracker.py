@@ -8,7 +8,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from kitlib import miniyaml, progress, tracker, tracker_cli, workspace, writelog
+from kitlib import frontmatter, miniyaml, progress, tracker, tracker_cli, workspace, writelog
 from tests import test_workflow
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -314,6 +314,73 @@ class BlockedByTests(PublishToGitHubTests):
         self.assertEqual(len(links), 1)
         self.assertEqual(links[0][2], {"issue_id": 9043})
         self.assertFalse([c for c in runner.calls if "relates_to" in json.dumps(c[2] or {})])
+
+
+class PublishToJiraTests(test_workflow.WorkflowTestCase):
+    """A session tool writes Jira from `ops`, so every field the docs promise must be in it."""
+
+    promote = test_workflow.PublishTests.promote
+    cli = PublishToGitHubTests.cli
+    token = PublishToGitHubTests.token
+
+    def setUp(self):
+        super().setUp()
+        self.promote()
+        workspace.set_tracker(
+            self.root, "REF", "jira", {"site": "https://acme.atlassian.net", "project_key": "SHOP"}
+        )
+        text = self.draft.read_text()
+        self.draft.write_text(
+            frontmatter.update(
+                text,
+                {"priority": "must", "milestone": "first pilot", "tags": ["area:billing", "vip"]},
+            )
+        )
+
+    LABELS = [
+        "plainstory",
+        "proj:REF",
+        "feat:FEAT-001",
+        "group:general",
+        "milestone:first-pilot",
+        "area:billing",
+        "tag:vip",
+    ]
+
+    def ops(self, level="feature"):
+        _, levels = self.token(level)
+        confirm = f"PUBLISH REF:FEAT-001 {levels['short_hash']}"
+        code, out, err = self.cli("ops", "--level", level, "--confirm", confirm)
+        self.assertEqual(code, 0, err)
+        return json.loads(out)["operations"]
+
+    def publish_feature(self):
+        from kitlib import publish
+
+        ctx, levels = self.token()
+        publish.record_levels(ctx.base, levels, {"REF:FEAT-001": "SHOP-3"}, levels["draft_hash"])
+
+    def test_a_feature_carries_its_labels_and_priority(self):
+        from kitlib import publish
+
+        _, levels = self.token()
+        table = publish.render_levels(levels)
+        self.assertIn("labels: plainstory, proj:REF, feat:FEAT-001, group:general", table)
+        self.assertIn("priority: High", table)
+        (op,) = self.ops()
+        self.assertEqual((op["labels"], op["priority"]), (self.LABELS, "High"))
+        self.assertNotIn("labels_how", op, "a new issue has no labels to keep")
+
+    def test_an_update_adds_labels_and_never_replaces_them(self):
+        self.publish_feature()
+        (op,) = self.ops()
+        self.assertEqual((op["action"], op["key"]), ("update", "SHOP-3"))
+        self.assertIn("read the issue's labels first", op["labels_how"])
+
+    def test_tasks_carry_the_features_labels(self):
+        self.publish_feature()
+        for op in self.ops("task"):
+            self.assertEqual((op["labels"], op["parent"]), (self.LABELS, "SHOP-3"))
 
 
 class PublishToGitLabTests(PublishToGitHubTests):

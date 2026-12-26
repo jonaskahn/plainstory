@@ -58,8 +58,8 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    text itself: publish that feature again.
 3. **Plan.** `scripts/publish.py plan --root <project> --feat FEAT-NNN --scope <S> --level feature|task` → a
    dry-run table per level: `FEAT-004 → update acme/shop#45 (Feature)`,
-   `TASK-004-1 → create (Sub-task of PROJ-123)`; GitHub and GitLab rows add
-   labels and a body hash. Exit 2 = blocked. Before showing it, read each listed item that
+   `TASK-004-1 → create (Sub-task of PROJ-123)`; every row adds
+   labels and a body hash, and a Jira feature its priority. Exit 2 = blocked. Before showing it, read each listed item that
    has a key with the tracker's read tool. If it changed since the last publish, show the
    change and stop (`references/publish-protocol.md`).
    **Diagrams.** `plan` first makes the PNG twin of every diagram the items embed (missing or
@@ -73,7 +73,8 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
 5. **Apply.** One operation at a time, bound to the plan hash. No deletes, no forced
    transitions. Never retry an ambiguous create; check the remote state first.
    - Session tool: `scripts/tracker_apply.py ops ... --confirm <token>` lists the operations
-     (title, Markdown body with its marker, labels, parent); Jira bodies go through the Jira
+     (title, Markdown body with its marker, labels, priority, parent); send every field it
+     names. Jira labels on an update (`labels_how`): add them to those the issue has; Jira bodies go through the Jira
      tool's own conversion. A session tool cannot upload files: `upload_by_hand` lists the PNGs
      per issue. Jira with the REST client set (`PLAINSTORY_JIRA_*`): step 6 with `--jira`
      uploads them. Otherwise ask the person once to attach them by hand (Jira: to the issue;

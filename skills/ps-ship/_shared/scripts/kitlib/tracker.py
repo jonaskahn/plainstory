@@ -20,6 +20,7 @@ project.yaml carries one `tracker:` block (Jira until `workspace.py tracker set`
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -158,10 +159,15 @@ def marker(item_id: str) -> str:
     return MARKER.format(id=item_id)
 
 
-def labels(tracker: Tracker, item_id: str, level: str) -> list[str]:
+def labels(tracker: Tracker, item_id: str, level: str, extra: Iterable[str] = ()) -> list[str]:
+    """The kit's own labels plus `extra` (group, milestone, tags), as this tracker takes them:
+    Jira refuses a label with a space in it."""
     scope, _, ident = item_id.partition(":")
     feat = ident if ident.startswith("FEAT-") else "FEAT-" + ident.split("-")[1]
-    return [BASE_LABEL, f"proj:{scope}", f"feat:{feat}"]
+    found = [BASE_LABEL, f"proj:{scope}", f"feat:{feat}", *extra]
+    if tracker.kind == "jira":
+        found = ["-".join(label.split()) for label in found]
+    return list(dict.fromkeys(found))
 
 
 def item_type(tracker: Tracker, level: str, overrides: dict | None = None) -> str:

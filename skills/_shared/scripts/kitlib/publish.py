@@ -402,8 +402,8 @@ def attach_rows(base: Path, rows: list[dict]) -> None:
 
 
 def content(base: Path, row: dict) -> tuple[str, str]:
-    """Title and Markdown body a GitHub or GitLab issue gets for one plan row. The body ends
-    with the hidden identity marker; Jira bodies are converted by the Jira tool instead.
+    """Title and Markdown body any tracker item gets for one plan row. The body ends with the
+    hidden identity marker; the Jira tool converts the Markdown itself.
     An embedded diagram becomes a line naming its attached PNG (`raster.for_tracker`)."""
     from kitlib import tracker as tracker_lib
 
@@ -545,18 +545,15 @@ def levels_plan(base: Path, key: str, level: str, manifest: dict) -> dict:
         if unpublished:
             row["blocked_by_unpublished"] = unpublished
     attach_rows(base, rows)
-    if found.kind != "jira":
-        for row in rows:
-            if row["level"] == "task" and not row["parent"]:
-                raise PublishError(
-                    f"{row['id']}: publish the feature first (its key is the parent)"
-                )
-            title, body = content(base, row)
-            row.update(
-                title=title,
-                labels=[*tracker_lib.labels(found, row["id"], row["level"]), *extra],
-                body_hash=hashing.short(hashing.text_hash(body), 12),
-            )
+    for row in rows:
+        if found.kind != "jira" and row["level"] == "task" and not row["parent"]:
+            raise PublishError(f"{row['id']}: publish the feature first (its key is the parent)")
+        title, body = content(base, row)
+        row.update(
+            title=title,
+            labels=tracker_lib.labels(found, row["id"], row["level"], extra),
+            body_hash=hashing.short(hashing.text_hash(body), 12),
+        )
     # A published item keeps its place: only a create is filed under a parent. An update
     # changes title, body, labels and blocking links, whatever the layout says today.
     for row in rows:
@@ -746,13 +743,12 @@ def change_plan(base: Path, scope: str, cr: str, manifest: dict) -> dict:
         row["blocked_by"] = [
             k for k in (_registry_cell(base, d, tracker_lib.KEY_COLUMN) for d in waits) if k
         ]
-        if found.kind != "jira":
-            title, body = content(base, row)
-            row.update(
-                title=title,
-                labels=[*tracker_lib.labels(found, row["id"], "task"), f"cr:{cr}"],
-                body_hash=hashing.short(hashing.text_hash(body), 12),
-            )
+        title, body = content(base, row)
+        row.update(
+            title=title,
+            labels=tracker_lib.labels(found, row["id"], "task", [f"cr:{cr}"]),
+            body_hash=hashing.short(hashing.text_hash(body), 12),
+        )
     return {
         "scope_id": f"{scope}:{cr}",
         "feature": f"{scope}:{feat}",
@@ -799,7 +795,7 @@ def jira_change_ops(base: Path, plan: dict, manifest: dict) -> list[jira_port.Op
             "issuetype": {"name": row["type"]},
             "summary": f"{row['id'].split(':')[-1]} {block.title}".strip()[:250],
             "description": adf.md_to_adf(text),
-            "labels": sorted({*tracker_lib.labels(found, row["id"], "task"), f"cr:{row['cr']}"}),
+            "labels": sorted(tracker_lib.labels(found, row["id"], "task", [f"cr:{row['cr']}"])),
         }
         ops.append(jira_port.Operation("create", {"fields": fields}, idempotency_note=row["id"]))
         ops += [
@@ -936,6 +932,8 @@ def render_levels(plan: dict) -> str:
                 f"    waits on unpublished {', '.join(row['blocked_by_unpublished'])}: "
                 "publish them first, or the link is added on a later update"
             )
+        if row.get("priority"):
+            lines.append(f"    priority: {row['priority']}")
         if row.get("labels"):
             lines.append(f"    labels: {', '.join(row['labels'])} · body {row['body_hash']}")
         if row.get("attachments"):

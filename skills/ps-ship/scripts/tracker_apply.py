@@ -104,6 +104,13 @@ def operations(ctx, levels) -> list[dict]:
             ops[-1]["upload_by_hand"] = upload_note(levels.get("tracker", "jira"))
         if row.get("milestone"):
             ops[-1]["milestone"] = row["milestone"]
+        if row.get("priority"):
+            ops[-1]["priority"] = row["priority"]
+        if levels.get("tracker") == "jira" and row["action"] == "update":
+            # A Jira edit replaces the whole list, so the item's own labels would be lost.
+            ops[-1]["labels_how"] = (
+                "add these: read the issue's labels first and send both lists together"
+            )
         if row.get("changes"):
             # A change request's task: linked to the done items it changes, never their child.
             ops[-1]["cr"] = row["cr"]
