@@ -6,7 +6,7 @@ The repository holds the four skills, the shared code they copy, the console and
 skills/_shared/    shared references and scripts; the only place to edit them
 skills/ps-*/       each skill; its _shared/ is a generated copy, never edited by hand
 console/           the Svelte console that ps-view packs
-commands/          the slash commands
+commands/          extra slash commands (each skill is a command by itself)
 workshop/          tests, fixtures, evals and the tools behind make
 docs/              install, conventions, glossary, security, sources and this page
 ```

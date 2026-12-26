@@ -324,7 +324,7 @@ Usage: install.ps1 [options]
   -Help             this text
 
 Every public skill is installed: $($Skills -join ' ').
-The ps-* command wrappers in commands/ are installed beside them.
+The extra commands in commands/ (ps-continue) are installed beside them.
 
 Environment: PLAINSTORY_REPO, PLAINSTORY_BRANCH, PLAINSTORY_TAG, PLAINSTORY_VERSION,
 PLAINSTORY_REF, PLAINSTORY_URL, PLAINSTORY_ROOT, PLAINSTORY_TARGET,

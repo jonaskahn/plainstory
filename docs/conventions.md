@@ -47,8 +47,9 @@ These rules apply to every file in the kit.
   missing, ask the user to paste the issue and mark unread fields UNKNOWN. If the write
   capability is missing, stop after the dry-run.
 - Claude-specific placeholders are allowed only in `commands/*.md`, never under `skills/`.
-  Each primary wrapper matches its skill’s name and description and loads it through
-  `${CLAUDE_PLUGIN_ROOT}`. The intentional `ps-continue` alias loads ps-start with continue intent.
+  A skill is its own slash command, so no command shares a skill’s name, and a command’s
+  description stays within 500 characters (claude.ai cuts it there). `ps-continue` is the only
+  command: it loads ps-start through `${CLAUDE_PLUGIN_ROOT}` with continue intent.
 
 ## Scripts
 

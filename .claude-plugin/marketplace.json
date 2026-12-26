@@ -27,11 +27,5 @@
         "./commands/"
       ]
     }
-  ],
-  "skills": [
-    "./skills/ps-start",
-    "./skills/ps-craft",
-    "./skills/ps-ship",
-    "./skills/ps-view"
   ]
 }

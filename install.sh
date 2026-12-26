@@ -8,8 +8,9 @@
 # No Node and no Python. Agent directories match `npx skills add`
 # (vercel-labs/skills agents.ts). Every public skill is installed; there is
 # no skill picker. The agent table below is the copy this script ships with.
-# Each destination also gets the `ps-*` command wrappers from commands/, in the
-# sibling `commands/` folder, rewritten to load the skills by absolute path.
+# Each skill is its own slash command. Each destination also gets the extra
+# commands from commands/ (`ps-continue`), in the sibling `commands/` folder,
+# rewritten to load the skills by absolute path.
 set -eu
 
 REPO="${PLAINSTORY_REPO:-jonaskahn/plainstory}"
@@ -419,7 +420,7 @@ Usage: install.sh [options]
   --help            this text
 
 Every public skill is installed: ${SKILLS}.
-The ps-* command wrappers in commands/ are installed beside them.
+The extra commands in commands/ (ps-continue) are installed beside them.
 
 Environment: PLAINSTORY_REPO, PLAINSTORY_BRANCH, PLAINSTORY_TAG, PLAINSTORY_VERSION,
 PLAINSTORY_REF, PLAINSTORY_URL, PLAINSTORY_ROOT, PLAINSTORY_TARGET,
