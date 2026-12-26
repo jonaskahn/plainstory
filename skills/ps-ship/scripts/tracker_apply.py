@@ -6,6 +6,7 @@
     tracker_apply.py record --feat FEAT-001 --level feature --confirm "..."
                             --key REF:FEAT-001=acme/shop#45 [--run <run>]
     tracker_apply.py apply  --feat FEAT-001 --cr CR-001 --confirm "PUBLISH REF:CR-001 ..."
+    tracker_apply.py close  --feat FEAT-001 --run <run> [--landed ITEM] [--not-sent ITEM]
 
 `--cr CR-NNN` (in place of `--level`) publishes a change request of a feature that is done on
 the tracker, or of several: its tasks become new items, never children of a done one, each linked
@@ -29,6 +30,10 @@ create it searches for the item's hidden marker and stops if it already exists; 
 result stops the run and is never retried. `record` writes the registry and RTM rows once every
 remote write is done; `apply` records by itself. Each command first recomputes the plan from
 the files and refuses a token that no longer matches it.
+
+`close` ends the open or failed log lines of one run after someone looked on the tracker: the
+item is there (`--landed`) or it is not (`--not-sent`). It only writes the log and needs no
+token. Until then those lines hold every step back to an earlier station.
 
 Exit codes: 0 done, 1 token does not match the plan, 2 blocked or usage, 3 remote failure
 (also a diagram PNG that did not upload; the keys are recorded and it is listed).
@@ -186,6 +191,27 @@ def log_results(ctx, levels, keys: dict[str, str], run: str = "") -> None:
             writelog.result(ctx.base / paths.WRITE_LOG, entry.run, entry.op, "ok", key)
 
 
+def close(ctx, run: str, landed: list[str], not_sent: list[str]) -> dict:
+    """End the open calls of one run with what was seen on the tracker."""
+    log = ctx.base / paths.WRITE_LOG
+    waiting = {e.fields[2]: e for e, _ in writelog.open_calls(log) if e.run == run}
+    if not run or not waiting:
+        raise Refused(f"run {run or '(--run)'} has no open call in the write log")
+    said = {_full(ctx, i): ("ok", "landed, seen on the tracker") for i in landed}
+    said |= {_full(ctx, i): ("skipped", "not sent, not on the tracker") for i in not_sent}
+    unknown = sorted(set(said) - set(waiting))
+    if unknown or not said:
+        raise Refused(f"name open calls of run {run}: {', '.join(sorted(waiting))}")
+    for item, (outcome, why) in said.items():
+        writelog.result(log, run, waiting[item].op, outcome, why)
+    return {"closed": sorted(said), "still_open": sorted(set(waiting) - set(said))}
+
+
+def _full(ctx, item: str) -> str:
+    """`FEAT-001` as the log names it (`REF:FEAT-001`); a tracker key stays as it is."""
+    return f"{ctx.scope}:{item}" if item.startswith(("FEAT-", "TASK-")) else item
+
+
 def apply(ctx, levels, found, runner=None) -> dict[str, str]:
     """Run the operations in order; return item → key for every one that succeeded."""
     remote = tracker_cli.adapter(found, runner)
@@ -241,7 +267,7 @@ def apply(ctx, levels, found, runner=None) -> dict[str, str]:
 @live.fresh_after
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["ops", "apply", "record"])
+    parser.add_argument("command", choices=["ops", "apply", "record", "close"])
     parser.add_argument("--root", default=".")
     parser.add_argument("--feat", required=True)
     parser.add_argument("--scope")
@@ -252,11 +278,17 @@ def main(argv=None) -> int:
         action="store_true",
         help="Jira through the REST client (env): apply --cr; record also uploads diagram PNGs",
     )
-    parser.add_argument("--confirm", required=True, help="the PUBLISH line the user said yes to")
+    parser.add_argument("--confirm", help="the PUBLISH line the user said yes to")
     parser.add_argument("--key", action="append", default=[], help="record: ITEM=KEY")
-    parser.add_argument("--run", default="", help="record: a run `ops` printed for an older plan")
+    parser.add_argument("--run", default="", help="record, close: the run `ops` printed")
+    parser.add_argument("--landed", action="append", default=[], help="close: it is there")
+    parser.add_argument("--not-sent", action="append", default=[], help="close: it is not there")
     args = parser.parse_args(argv)
     try:
+        if args.command == "close":
+            ctx = publish.context(Path(args.root).resolve(), args.feat, args.scope)
+            print(json.dumps(close(ctx, args.run, args.landed, args.not_sent), indent=2))
+            return 0
         ctx, levels, found = _plan(args)
         if args.command == "ops":
             ops = operations(ctx, levels)

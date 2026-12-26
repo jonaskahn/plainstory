@@ -85,7 +85,8 @@ Status first and last (kernel.md): the first command on each item is `_shared/sc
    <token> --key ITEM=KEY ... [--jira]` (registry `Tracker key`, `Last published draft hash`,
    `State`, RTM Tracker column; `--jira` then uploads the plan's PNGs through the REST client,
    skipping a file already there; exit 3 lists any that did not upload). It also closes the log
-   line of each item with a key; an item without one stays open in the log.
+   line of each item with a key; an item without one stays open in the log
+   until you look on the tracker: `tracker_apply.py close --run <run> --landed|--not-sent ITEM`.
 
 Status sync, only when the person asks: `references/status-sync.md`. It reads each published
 item's status on the tracker and writes it onto the local tasks; it never writes the tracker.

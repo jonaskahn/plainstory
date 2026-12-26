@@ -8,7 +8,16 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from kitlib import frontmatter, miniyaml, progress, tracker, tracker_cli, workspace, writelog
+from kitlib import (
+    frontmatter,
+    lifecycle,
+    miniyaml,
+    progress,
+    tracker,
+    tracker_cli,
+    workspace,
+    writelog,
+)
 from tests import test_workflow
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -225,8 +234,27 @@ class PublishToGitHubTests(test_workflow.WorkflowTestCase):
         confirm = ("--level", "task", "--confirm", f"PUBLISH REF:FEAT-001 {tasks['short_hash']}")
         self.cli("ops", *confirm)
         self.cli("record", *confirm, "--key", "REF:TASK-001-1=acme/shop#4")
-        left = writelog.unfinished(ctx.base / ".metadata/write-log.md")
-        self.assertEqual([e.fields[2] for e in left], ["REF:TASK-001-2"])
+        log = ctx.base / ".metadata/write-log.md"
+        ((left, _),) = writelog.open_calls(log)
+        self.assertEqual(left.fields[2], "REF:TASK-001-2")
+        with self.assertRaisesRegex(ValueError, f"run {left.run}, no result.*close --run"):
+            lifecycle.transition(self.root, "REF:FEAT-001", "return-spec")
+        code, _, err = self.cli("close", "--run", left.run, "--not-sent", "TASK-001-1")
+        self.assertEqual(code, 2)
+        self.assertIn("REF:TASK-001-2", err)
+        code, _, err = self.cli("close", "--run", left.run, "--not-sent", "TASK-001-2")
+        self.assertEqual((code, writelog.uncertain(log)), (0, []), err)
+        with self.assertRaisesRegex(ValueError, "published requirements"):
+            lifecycle.transition(self.root, "REF:FEAT-001", "return-spec")  # its own rule, again
+
+    def test_a_failed_call_is_closed_once_it_was_looked_up(self):
+        ctx, _ = self.token()
+        log = ctx.base / ".metadata/write-log.md"
+        writelog.intent(log, "ab12", 1, "ps-ship", "update", "acme/shop#3", "plan=x")
+        writelog.result(log, "ab12", 1, "error", "ambiguous")
+        self.assertEqual([why for _, why in writelog.open_calls(log)], ["ambiguous"])
+        code, _, err = self.cli("close", "--run", "ab12", "--landed", "acme/shop#3")
+        self.assertEqual((code, writelog.uncertain(log)), (0, []), err)
 
     def test_apply_creates_logs_and_records_then_updates(self):
         ctx, levels = self.token()

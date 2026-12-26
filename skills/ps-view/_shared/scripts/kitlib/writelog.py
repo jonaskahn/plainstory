@@ -70,7 +70,7 @@ def result(
     *detail: object,
     now: datetime | None = None,
 ) -> None:
-    """Record how the operation ended; outcome is 'ok' or 'error'."""
+    """Record how the operation ended: 'ok', 'error', or 'skipped' for a call never sent."""
     _append(Path(path), [utc_stamp(now), "RESULT", f"run={run}", f"op={op}", outcome, *detail])
 
 
@@ -145,13 +145,22 @@ def uncertain(path: str | Path, skills: frozenset[str] = REMOTE_SKILLS) -> list[
         and e.fields[0] in skills
         and not set(e.fields[1:2]) & LOCAL_ACTIONS
     }
-    done = {(e.run, e.op) for e in entries if e.kind == "RESULT"}
-    failed = [
-        e
-        for e in entries
-        if e.kind == "RESULT" and (e.run, e.op) in remote and e.fields[:1] == ["error"]
-    ]
+    # The last result counts: someone who checked the remote closes a failed call later.
+    last = {(e.run, e.op): e for e in entries if e.kind == "RESULT"}
+    done = set(last)
+    failed = [e for key, e in last.items() if key in remote and e.fields[:1] == ["error"]]
     return [e for e in entries if e.kind == "INTENT" and (e.run, e.op) in remote - done] + failed
+
+
+def open_calls(path: str | Path) -> list[tuple[Entry, str]]:
+    """(intent, why it is open) of each remote call in `uncertain`, oldest first."""
+    why = {(e.run, e.op): " ".join(e.fields[1:]) for e in uncertain(path) if e.kind == "RESULT"}
+    waiting = {(e.run, e.op) for e in uncertain(path)}
+    return [
+        (e, why.get((e.run, e.op), "no result"))
+        for e in read(path)
+        if e.kind == "INTENT" and (e.run, e.op) in waiting
+    ]
 
 
 def bytes_hash(data: bytes) -> str:

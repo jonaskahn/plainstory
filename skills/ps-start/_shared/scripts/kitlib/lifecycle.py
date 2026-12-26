@@ -281,7 +281,14 @@ def transition(
         "return-review",
         "reopen-shape",
     ) and writelog.uncertain(log):
-        raise ValueError("remote write uncertainty requires recovery before local rollback")
+        calls = [
+            f"{' '.join(e.fields[1:3])} (run {e.run}, {why})" for e, why in writelog.open_calls(log)
+        ]
+        raise ValueError(
+            "remote write uncertainty requires recovery before local rollback: "
+            f"{'; '.join(calls[:3])}. Look on the tracker, then close it: ps-ship's "
+            "tracker_apply.py close --run <run> --landed|--not-sent <item>"
+        )
     current = feature(base, key)
     if current["condition"] == "unknown" or current["station"] == "inactive":
         raise ValueError("cannot transition unknown or inactive feature")

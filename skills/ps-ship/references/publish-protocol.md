@@ -60,7 +60,9 @@ Every remote call is logged first as an INTENT line, then as a RESULT line, in t
 append-only write log (the intent log): `tracker_apply.py apply` around each CLI call; for a
 session tool, `ops` before the calls and `record` after them. An INTENT with no RESULT means the call may or may not
 have landed. Reconcile identity against the tracker (registry key, then the body marker and
-labels) and stop; never retry. The write capability runs the confirmed plan one operation at a
+labels) and stop; never retry. Once someone looked on the tracker, `tracker_apply.py close
+--run <run> --landed ITEM` or `--not-sent ITEM` ends the line; until then no feature of the
+project goes back to an earlier station. The write capability runs the confirmed plan one operation at a
 time and checks that each is still part of the confirmed hash. Local index rows (registry
 Tracker key and State, RTM Tracker column) update only after every remote operation succeeds.
 
