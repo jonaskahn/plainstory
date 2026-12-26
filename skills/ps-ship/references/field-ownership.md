@@ -24,7 +24,8 @@ After every remote write succeeds, update exactly:
 - registry columns `Tracker key`, `Last published draft hash` and `State` (`published`) for each published item;
 - RTM column `Tracker [ps-ship]` for the feature.
 
-`tracker_apply.py record` (or `apply`) writes both. Nothing else changes: the feature's `status`
+`tracker_apply.py record` (or `apply`) writes both and logs the write, so Finish commits the
+registry: the keys are in the history, not only on this computer. Nothing else changes: the feature's `status`
 and the RTM `Drift` column stay as they are. A change request's tasks get registry rows
 of their own; the feature's RTM row keeps the done item's key.
 

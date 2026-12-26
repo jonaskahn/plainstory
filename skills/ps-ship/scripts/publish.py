@@ -32,7 +32,16 @@ if not (_shared / "kitlib").is_dir():
 if str(_shared) not in sys.path:
     sys.path.insert(0, str(_shared))
 
-from kitlib import featdoc, jira_diff, live, miniyaml, publish, raster  # noqa: E402
+from kitlib import (  # noqa: E402
+    featdoc,
+    jira_diff,
+    live,
+    miniyaml,
+    paths,
+    publish,
+    raster,
+    writelog,
+)
 
 ASK = 3
 
@@ -43,6 +52,11 @@ def _pngs(ctx, args) -> int | None:
         return None
     svgs = publish.diagrams_to_publish(ctx.base, ctx.scope_id, args.level, args.cr)
     made = raster.ensure(ctx.base, svgs, skip=args.skip_png)
+    if made["made"]:
+        # Logged, so Finish commits the pictures with the publish record.
+        log = ctx.base / paths.WRITE_LOG
+        with writelog.operation(log, "ps-ship", "png", ctx.scope_id) as op:
+            op.wrote(*(ctx.base / png for png in made["made"]), ctx.base / paths.DIAGRAM_PNG)
     for png in made["made"]:
         print(f"png: made {png} with {made['converter']}", file=sys.stderr)
     if made["ask"] and not args.skip_png:

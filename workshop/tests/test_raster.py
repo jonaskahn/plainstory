@@ -12,7 +12,17 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from kitlib import hashing, jira_mock, jira_rest, paths, publish, raster, review, workspace
+from kitlib import (
+    hashing,
+    jira_mock,
+    jira_rest,
+    paths,
+    publish,
+    raster,
+    review,
+    workspace,
+    writelog,
+)
 from tests import test_tracker, test_workflow
 from tests.draw_full import SCRIPTS
 from tests.support import put_tasks
@@ -320,6 +330,9 @@ class PublishPngTests(test_workflow.WorkflowTestCase):
         self.assertIn("attach (upload to the issue): diagrams/FEAT-001.flow.png", out)
         _, levels = self.levels()
         self.assertEqual(levels["rows"][0]["attachments"], ["diagrams/FEAT-001.flow.png"])
+        saved = writelog.writes(self.root / paths.WRITE_LOG)
+        for name in ("diagrams/FEAT-001.flow.png", paths.DIAGRAM_PNG):
+            self.assertEqual(saved[name][-1].skill, "ps-ship", "Finish commits it")
         # The text plan (no level) carries it too.
         code, out, _ = self.plan_cli()
         self.assertIn("diagrams/FEAT-001.flow.png", out.split("## Attachments to add")[1])

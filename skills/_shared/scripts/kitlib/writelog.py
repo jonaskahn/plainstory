@@ -17,6 +17,8 @@ from pathlib import Path
 
 # Only these skills write outside the project; only their lines mean "may not have landed".
 REMOTE_SKILLS = frozenset({"ps-ship"})
+# What those skills write inside the project: a failure there leaves nothing open outside it.
+LOCAL_ACTIONS = frozenset({"record", "png"})
 
 
 def utc_stamp(now: datetime | None = None) -> str:
@@ -138,7 +140,10 @@ def uncertain(path: str | Path, skills: frozenset[str] = REMOTE_SKILLS) -> list[
     remote = {
         (e.run, e.op)
         for e in entries
-        if e.kind == "INTENT" and e.fields[:1] and e.fields[0] in skills
+        if e.kind == "INTENT"
+        and e.fields[:1]
+        and e.fields[0] in skills
+        and not set(e.fields[1:2]) & LOCAL_ACTIONS
     }
     done = {(e.run, e.op) for e in entries if e.kind == "RESULT"}
     failed = [

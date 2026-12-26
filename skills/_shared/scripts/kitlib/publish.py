@@ -639,33 +639,36 @@ def confirmed_levels(ctx: Context, level: str) -> dict:
 
 
 def record_levels(base: Path, plan: dict, keys: dict[str, str], draft_hash: str) -> list[str]:
-    """Write the local index for every published level; the remote is already done."""
-    from kitlib import rtm
+    """Write the local index for every published level; the remote is already done. The write is
+    logged as ps-ship's, so the checkpoint that ends the command commits the registry."""
+    from kitlib import fsio, rtm, writelog
 
     written = []
-    for row in plan["rows"]:
-        key = keys.get(row["id"])
-        if not key:
-            continue
-        rtm.registry_upsert(
-            base / ".metadata/id-registry.md",
-            row["id"],
-            {
-                # Kind belongs to ps-craft; ps-ship writes only its own columns.
-                "Tracker key": key,
-                "Last published draft hash": draft_hash,
-                "State": "published",
-            },
-            "ps-ship",
-        )
-        written.append(f"{row['id']} → {key}")
-    if plan["scope_id"] not in keys:
-        return written  # only tasks went out: the feature's RTM row keeps the key it has
-    matrix = rtm.read_table(base / ".metadata/generated/rtm.md", rtm.rtm_header())
-    matrix.table.upsert(plan["scope_id"], {"Tracker [ps-ship]": keys[plan["scope_id"]]})
-    from kitlib import fsio
-
-    fsio.atomic_write(base / ".metadata/generated/rtm.md", matrix.render())
+    registry = base / paths.ID_REGISTRY
+    with writelog.operation(base / paths.WRITE_LOG, "ps-ship", "record", plan["scope_id"]) as op:
+        for row in plan["rows"]:
+            key = keys.get(row["id"])
+            if not key:
+                continue
+            rtm.registry_upsert(
+                registry,
+                row["id"],
+                {
+                    # Kind belongs to ps-craft; ps-ship writes only its own columns.
+                    "Tracker key": key,
+                    "Last published draft hash": draft_hash,
+                    "State": "published",
+                },
+                "ps-ship",
+            )
+            op.wrote(registry)
+            written.append(f"{row['id']} → {key}")
+        # Only tasks went out: the feature's RTM row keeps the key it has.
+        if plan["scope_id"] in keys:
+            matrix = rtm.read_table(base / paths.RTM, rtm.rtm_header())
+            matrix.table.upsert(plan["scope_id"], {"Tracker [ps-ship]": keys[plan["scope_id"]]})
+            fsio.atomic_write(base / paths.RTM, matrix.render())
+            op.wrote(base / paths.RTM)
     return written
 
 

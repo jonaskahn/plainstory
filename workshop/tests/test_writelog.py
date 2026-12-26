@@ -90,6 +90,14 @@ class OperationTests(unittest.TestCase):
         self.assertEqual(entries[-1].fields[:2], ["error", "RuntimeError"])
         self.assertEqual(writelog.unfinished(self.log), [])
 
+    def test_a_failed_local_record_needs_no_recovery(self):
+        with (
+            self.assertRaises(OSError),
+            writelog.operation(self.log, "ps-ship", "record", "REF:FEAT-001"),
+        ):
+            raise OSError("disk full")
+        self.assertEqual(writelog.uncertain(self.log), [])
+
     def test_only_remote_uncertainty_needs_recovery(self):
         with (
             self.assertRaises(RuntimeError),

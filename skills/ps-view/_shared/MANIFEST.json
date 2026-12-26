@@ -68,7 +68,7 @@
   "scripts/kitlib/view_server.py": "37fcf3ba9d10",
   "scripts/kitlib/waves.py": "46838d8f7735",
   "scripts/kitlib/workspace.py": "f81bae7cad0e",
-  "scripts/kitlib/writelog.py": "b629d92865f8",
+  "scripts/kitlib/writelog.py": "bbd4aaef2fc0",
   "scripts/recap.py": "9acb48f9859d",
   "scripts/runtime-pins.tsv": "171edd1c7961",
   "scripts/runtime.ps1": "281e0cb83ce5",
