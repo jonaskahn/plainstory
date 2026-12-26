@@ -90,8 +90,7 @@ group's first features and tasks, and the change is tracked on the feature (Chan
 `tasks`, `done`), the current group, and each feature with its tasks. The root
 `INDEX.md` and `features/INDEX.md` show the same to a person.
 
-`--by` is `human` (the person said yes), `agent` (the agent decided alone, shown as such) or
-`both`. Never record `human` without the person's yes.
+`--by` is always given; who may confirm: `governance.md` (Who confirmed).
 
 ## Order (waves)
 

@@ -4,7 +4,8 @@ The station skills read this once per session: ps-start, ps-craft and ps-ship (a
 `kernel.md`). ps-view skips it: it does not finish stations, approve or publish.
 
 ## Authority
-- Approval: only ps-craft records it, as the owner's finalize of the displayed review pack.
+- Approval: only ps-craft records it, as the owner's finalize of the displayed review pack
+  (who may confirm: `governance.md`, Who confirmed).
   At `depth: full` or under `signoff: required`, independent reviewers challenge the draft first
   (`--skip-debate` only with a stated reason). At `depth: light` (sign-off optional) the owner's
   accept of the shown hash is the review.

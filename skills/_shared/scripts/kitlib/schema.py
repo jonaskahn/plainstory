@@ -181,7 +181,7 @@ SIGNOFF_MODES = ("optional", "required")
 FLOW_MODES = ("auto", "guided", "step")
 # depth: light runs one critic reviewer before the accept; full runs the whole review.
 DEPTH_MODES = ("full", "light")
-# Who confirmed an agreement or an accept: the person, the agent on its own, or both together.
+# Who confirmed an agreement or an accept: the person, the agent when handed it, or both.
 CONFIRMERS = ("human", "agent", "both")
 # parallel: auto fans out when the host can run sub-agents, on requires it, off stays serial.
 # Either way one item is settled at a time (batch.py), so status reaches the console per item.

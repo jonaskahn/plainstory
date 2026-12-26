@@ -28,7 +28,7 @@ approves, advances a station or writes to a tracker.
 
 | Gate | `optional` (default) | `required` |
 | --- | --- | --- |
-| Who confirmed | Every Purpose agreement and feature accept records `confirmed_by`: `human`, `agent` or `both`. An `agent` confirmation is allowed and shown as such; it is never relabelled as the person's yes. | Same; formal sign-off still needs an approver. |
+| Who confirmed | Every Purpose agreement, split accept, feature accept, tasks confirm and question close records `confirmed_by` (`--by`, always given): `human` (the person said yes), `both` (the agent checked, the person agreed) or `agent`. `agent` only when the owner handed that decision to the agent in this session, and never for a blocking question. It is shown as `agent`, never relabelled as the person's yes. Never record `human` without the person's yes. | Same; formal sign-off still needs an approver. |
 | Clarity gate | No blocking question open on the idea before the split; no open question, conflict or clarification marker on the feature at review. | Same. |
 | Independent review | Required before acceptance at both depths; the only exception is an explicit recorded skip reason (`ps-craft` debate procedure). `depth: light` (the default): one critic reviewer. `depth: full`: delivery and quality reviewers plus the lenses and personas the feature needs. | Required at both depths, with the full set of reviewers. |
 | Review | Lint and DoR pass, then the owner confirms in plain words. `review.py accept` writes `ready-to-publish` and `self \| accept \| sha256:<12> \| <date>`. | A configured approver's evidence (role, name, https URL, matching hash) through `review.py verify` and `promote`. |

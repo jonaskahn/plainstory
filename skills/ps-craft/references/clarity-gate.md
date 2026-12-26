@@ -18,10 +18,8 @@ conflict (a `dev` question is the build team's, `_shared/references/stop-and-ask
 | Small choice | A message text nobody gave, the order of a list | Choose the plain option and list it under `## Check before you accept` (`_shared/references/stop-and-ask.md`). |
 | Non-blocking | Button text, the exact reminder hour, a default page size | May be closed as a **labelled assumption** the owner accepts: "Assumed 09:00 — owner accepted, Q-012". |
 
-A non-blocking assumption closes with who confirmed it: `human` or `both` when the owner said
-yes, `agent` when the agent decided (for example unattended). An `agent` close is allowed only
-for non-blocking items and always shows as `agent`. A blocking question needs `human` or
-`both`.
+A non-blocking assumption closes with who confirmed it (`_shared/references/governance.md`, Who
+confirmed). A blocking question needs `human` or `both`.
 
 ## A feature passes the gate when
 

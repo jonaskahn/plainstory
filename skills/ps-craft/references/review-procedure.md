@@ -19,9 +19,8 @@ Load only when a SKILL.md step is unclear or a script errors. Kernel rules are n
    `--skip-debate "<reason>"` records an exception. Show `scripts/debate.py pack` with the
    feature and current hash. Under optional
    sign-off, ask "Finalize FEAT-001 (hash …)?" and run `scripts/review.py accept --draft <file>
-   --scope-id <S> --manifest <m> --hash <hash shown> --by human` only on the owner's yes
-   (`--by both` when you checked it and they agreed; `--by agent` only when you decided alone,
-   and say so). Never record `human` without the person's yes.
+   --scope-id <S> --manifest <m> --hash <hash shown> --by …` on the owner's yes (who may
+   confirm: `_shared/references/governance.md`, Who confirmed).
    Changed content requires a new pack and acceptance. Formal evidence follows below;
    a plain yes never proves someone else's approval (`_shared/references/governance.md`).
 2. Formal sign-off (optional under `optional`, the only path under `required`): run

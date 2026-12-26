@@ -9,7 +9,8 @@
 check: errors hold the split (Purpose sentence, Direction, Appetite, Value at full depth,
 Mockup map); warnings are points to discuss with the owner (analyst-recommended assumptions).
 agree: binds the agreement to the brief's body hash and records who confirmed it (human: the
-person said yes; agent: the agent decided alone; both). Editing the brief makes it stale.
+person said yes; agent: the owner handed the agent this decision; both). Editing the
+brief makes it stale.
 `record.py accept-split --idea IDEA-<slug>` needs a fresh agreement.
 decide: adds a row to the brief's Decisions table for a question answered in the conversation,
 in place of a Q record and its DEC file. A question that stays open still gets a Q record.
