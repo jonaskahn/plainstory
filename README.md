@@ -133,6 +133,17 @@ With Node, through the skills CLI:
 npx skills add jonaskahn/plainstory -g
 ```
 
+**Claude Code plugin (full)**
+
+In Claude Code, add the marketplace, then install the plugin and its five skills:
+
+```text
+/plugin marketplace add jonaskahn/plainstory
+/plugin install plainstory@plainstory
+```
+
+Use `/ps-start` to start or continue a project.
+
 The installers need neither Python nor Node, and ask which agents to install for (Claude Code,
 Codex, Cursor and the others they find). Run them again to upgrade. The skills need Python 3.10
 or newer; the console also needs Node 24, which `ps-start` offers to install once you approve.
